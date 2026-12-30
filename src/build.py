@@ -65,8 +65,14 @@ def row(proj):
 def page():
     code = ('zh-CN','en')[lang]
     other = ('en.html','index.html')[lang]
-    title = t('刘正 Zheng Liu · 机器人与材料研究','Zheng Liu 刘正 · Robotics & Materials')
-    description = t('刘正的个人项目与研究成果，涵盖机器人学习与运动控制、无人机视觉跟随、CAD 曲面重建和复合材料传热。','Zheng Liu’s work on robot learning, motion control, UAV tracking, CAD reconstruction and heat transfer in composites.')
+    interests = t('机器人 · 飞行器 · 材料科学', 'Robotics · Flight · Materials')
+    title = t('刘正 Zheng Liu', 'Zheng Liu 刘正') + ' · ' + interests
+    description = t(
+        '刘正的机器人系统研发与材料研究项目，涵盖机构设计、嵌入式控制、机器人学习与实机部署、无人机视觉跟踪、CAD 曲面重建和复合材料传热。',
+        'Zheng Liu’s projects span mechanism design, embedded control, robot learning and deployment, UAV tracking, CAD reconstruction and heat transfer in composites.')
+    bio = t(
+        '大学里，我学的是材料科学，也带着航模队设计和试飞无人机。现在，我给轮腿机器人设计连杆、写平衡控制程序，也在研究人形机器人怎样才能更快地学会走路。',
+        'I studied materials science and led my university’s model aircraft team, where I designed and flew drones. These days I design linkages and write code to keep wheel-legged robots balanced. I’m also exploring how humanoids can learn to walk with less practice.')
     nav = ''.join(f'<a href="#{k}">{t(v)}</a>' for k,v in [('projects',('项目经历','Projects')),('awards',('成果与荣誉','Recognition')),('about',('关于我','About'))])
     brief = {'all':('全部','All'), 'robotics':('机器人','Robotics'), 'vision':('无人机','UAVs'), 'materials':('材料','Materials'), 'design':('工程设计','Design')}
     filters = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{str(k=="all").lower()}" aria-label="{t(v)}"><span>{t(v)}</span><span>{t(brief[k])}</span></button>' for k,v in categories.items())
@@ -120,9 +126,9 @@ def page():
     <div class="hero">
       <div class="wrap intro">
         <div class="identity">
-          <p class="eyebrow">{t('机械工程师','Mechanical engineer')}</p>
+          <p class="eyebrow">{interests}</p>
           <h1>{t('刘正','Zheng Liu')} <span>{t('Zheng Liu','刘正')}</span></h1>
-          <p class="bio">{t('我设计轮腿机器人的机构与控制器，研究人形机器人强化学习和无人机视觉跟踪。我也通过材料实验研究复合材料的导热与力学性能。','I build wheel-legged robots, study how humanoids learn to walk and test how drones track people indoors. I also study how composites conduct heat and withstand loads.')}</p>
+          <p class="bio">{bio}</p>
           <div class="links">
             <a class="primary" href="#projects">{t('浏览项目','View projects')} {icon('down')}</a>
             <a class="secondary" href="mailto:{email}">{icon('mail')} {t('邮件联系','Email me')}</a>
@@ -172,8 +178,13 @@ def page():
     <section id="about" class="wrap split">
       <h2>{t('关于我','About me')}</h2>
       <div>
-        <h3>{t('工程经历','Engineering experience')}</h3>
-        <div class="degree role"><time>{t('2026.08 至今','Aug 2026 – present')}</time><h4>{t('机械工程师','Mechanical Engineer')}</h4><p>{t('轮腿机器人设计与控制、无人机视觉跟随、扫描网格与 CAD 曲面重建','Wheel-legged robots, vision-based UAV following and CAD surface reconstruction')}</p></div>
+        <h3>{t('最近在做什么','What I’m working on')}</h3>
+        <div class="degree current-work">
+          <time>{t('2026.08 至今','Aug 2026 – present')}</time>
+          <p>{t('做轮腿机器人时，我先在仿真里检查腿部机构的运动轨迹，再到样机上调试平衡控制器、部署强化学习策略。','For my wheel-legged robot, I check how the legs move in simulation, then tune the balance controller and deploy a learned policy on the prototype.')}</p>
+          <p>{t('做无人机视觉跟随时，我遇到一个问题。画面里的人变小了，是走远了，还是坐下了？我用人体关键点估算肩宽，观察它与检测框高度的比例怎样随姿态变化。','While working on drone tracking, I ran into a question. If someone looks smaller in the frame, did they walk away or sit down? I used body keypoints to estimate shoulder width and tracked how its ratio to the bounding box height changed with posture.')}</p>
+          <p>{t('我还用 Python 和 C# 写了工具，把三维扫描网格重建为 Fusion 360 和 SOLIDWORKS 中的原生曲面。','I also wrote tools in Python and C# to turn 3D scans into native surfaces in Fusion 360 and SOLIDWORKS.')}</p>
+        </div>
         <h3>{t('教育背景','Education')}</h3>
         <div class="schools">{degrees}</div>
         <h3>{t('专业技能','Technical skills')}</h3>

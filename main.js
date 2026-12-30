@@ -51,6 +51,9 @@ function syncPage() {
     active.append(one('article', dialog));
     if (dialog.open) dialog.close();
     active = null;
+    // Restore focus before another project can be selected.
+    if (opener?.isConnected) opener.focus({preventScroll: true});
+    opener = null;
   }
   if (!projects.includes(target)) return;
   active = target;
@@ -99,10 +102,6 @@ if (dialog.showModal) {
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
         event.clientY < box.top || event.clientY > box.bottom) closeProject();
-  });
-  dialog.addEventListener('close', () => {
-    if (!active && opener?.isConnected) opener.focus({preventScroll: true});
-    opener = null;
   });
 }
 window.addEventListener('hashchange', syncPage);

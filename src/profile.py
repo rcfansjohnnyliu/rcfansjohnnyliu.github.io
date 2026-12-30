@@ -38,7 +38,9 @@ schools = [
 ]
 
 skills = [
-    (('机器人与视觉','Robotics & vision'), 'MuJoCo, Gymnasium, PyTorch, SAC, PPO, LQR, ONNX Runtime, OpenCV, RKNN'),
-    (('设计与编程','Design & software'), ('Fusion 360、SOLIDWORKS、非线性有限元分析、Python、C#、Linux、CAN 总线','Fusion 360, SOLIDWORKS, nonlinear FEA, Python, C#, Linux, CAN bus')),
+    (('机构与建模','Design & CAD'), ('连杆机构设计、非线性有限元分析、曲面拟合、Fusion 360、SOLIDWORKS、Python、C#','Linkage design, nonlinear FEA, surface fitting, Fusion 360, SOLIDWORKS, Python, C#')),
+    (('嵌入式与控制','Embedded control'), ('Linux、CAN 总线、执行器参数辨识、卡尔曼滤波、逆运动学、LQR','Linux, CAN bus, actuator identification, Kalman filtering, inverse kinematics, LQR')),
+    (('机器人学习','Robot learning'), 'MuJoCo, Gymnasium, PyTorch, SAC, PPO, ONNX Runtime'),
+    (('计算机视觉','Computer vision'), ('人体姿态估计、光流跟踪、OpenCV、RKNN','Human pose estimation, optical flow tracking, OpenCV, RKNN')),
     (('材料实验','Materials'), ('复合材料制备、SEM、XRD、瞬态热线法、压缩试验、有效介质建模','Composite fabrication, SEM, XRD, transient hot-wire testing, compression testing, effective medium modeling')),
 ]

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>刘正 Zheng Liu · 机器人与材料研究</title>
-  <meta name="description" content="刘正的个人项目与研究成果，涵盖机器人学习与运动控制、无人机视觉跟随、CAD 曲面重建和复合材料传热。">
+  <title>刘正 Zheng Liu · 机器人 · 飞行器 · 材料科学</title>
+  <meta name="description" content="刘正的机器人系统研发与材料研究项目，涵盖机构设计、嵌入式控制、机器人学习与实机部署、无人机视觉跟踪、CAD 曲面重建和复合材料传热。">
   <meta name="author" content="Zheng Liu">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://rcfansjohnnyliu.github.io/">
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/en.html">
-  <meta property="og:title" content="刘正 Zheng Liu · 机器人与材料研究">
-  <meta property="og:description" content="刘正的个人项目与研究成果，涵盖机器人学习与运动控制、无人机视觉跟随、CAD 曲面重建和复合材料传热。">
+  <meta property="og:title" content="刘正 Zheng Liu · 机器人 · 飞行器 · 材料科学">
+  <meta property="og:description" content="刘正的机器人系统研发与材料研究项目，涵盖机构设计、嵌入式控制、机器人学习与实机部署、无人机视觉跟踪、CAD 曲面重建和复合材料传热。">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/balance.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -34,9 +34,9 @@
     <div class="hero">
       <div class="wrap intro">
         <div class="identity">
-          <p class="eyebrow">机械工程师</p>
+          <p class="eyebrow">机器人 · 飞行器 · 材料科学</p>
           <h1>刘正 <span>Zheng Liu</span></h1>
-          <p class="bio">我设计轮腿机器人的机构与控制器，研究人形机器人强化学习和无人机视觉跟踪。我也通过材料实验研究复合材料的导热与力学性能。</p>
+          <p class="bio">大学里，我学的是材料科学，也带着航模队设计和试飞无人机。现在，我给轮腿机器人设计连杆、写平衡控制程序，也在研究人形机器人怎样才能更快地学会走路。</p>
           <div class="links">
             <a class="primary" href="#projects">浏览项目 <svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
             <a class="secondary" href="mailto:johnny_liu020908@163.com"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> 邮件联系</a>
@@ -194,12 +194,17 @@
     <section id="about" class="wrap split">
       <h2>关于我</h2>
       <div>
-        <h3>工程经历</h3>
-        <div class="degree role"><time>2026.08 至今</time><h4>机械工程师</h4><p>轮腿机器人设计与控制、无人机视觉跟随、扫描网格与 CAD 曲面重建</p></div>
+        <h3>最近在做什么</h3>
+        <div class="degree current-work">
+          <time>2026.08 至今</time>
+          <p>做轮腿机器人时，我先在仿真里检查腿部机构的运动轨迹，再到样机上调试平衡控制器、部署强化学习策略。</p>
+          <p>做无人机视觉跟随时，我遇到一个问题。画面里的人变小了，是走远了，还是坐下了？我用人体关键点估算肩宽，观察它与检测框高度的比例怎样随姿态变化。</p>
+          <p>我还用 Python 和 C# 写了工具，把三维扫描网格重建为 Fusion 360 和 SOLIDWORKS 中的原生曲面。</p>
+        </div>
         <h3>教育背景</h3>
         <div class="schools"><div class="degree"><time>2026.06</time><h4>河北工业大学</h4><p>材料物理 · 工学学士</p></div><div class="degree"><time>2026.05</time><h4>亚利桑那大学</h4><p>材料科学与工程 · 理学学士</p></div></div>
         <h3>专业技能</h3>
-        <dl class="skills"><div><dt>机器人与视觉</dt><dd>MuJoCo, Gymnasium, PyTorch, SAC, PPO, LQR, ONNX Runtime, OpenCV, RKNN</dd></div><div><dt>设计与编程</dt><dd>Fusion 360、SOLIDWORKS、非线性有限元分析、Python、C#、Linux、CAN 总线</dd></div><div><dt>材料实验</dt><dd>复合材料制备、SEM、XRD、瞬态热线法、压缩试验、有效介质建模</dd></div></dl>
+        <dl class="skills"><div><dt>机构与建模</dt><dd>连杆机构设计、非线性有限元分析、曲面拟合、Fusion 360、SOLIDWORKS、Python、C#</dd></div><div><dt>嵌入式与控制</dt><dd>Linux、CAN 总线、执行器参数辨识、卡尔曼滤波、逆运动学、LQR</dd></div><div><dt>机器人学习</dt><dd>MuJoCo, Gymnasium, PyTorch, SAC, PPO, ONNX Runtime</dd></div><div><dt>计算机视觉</dt><dd>人体姿态估计、光流跟踪、OpenCV、RKNN</dd></div><div><dt>材料实验</dt><dd>复合材料制备、SEM、XRD、瞬态热线法、压缩试验、有效介质建模</dd></div></dl>
         <h3>联系我</h3>
         <div class="contact"><a href="mailto:johnny_liu020908@163.com">johnny_liu020908@163.com</a>
           <button type="button" id="copy" hidden aria-label="复制邮箱"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg></button>

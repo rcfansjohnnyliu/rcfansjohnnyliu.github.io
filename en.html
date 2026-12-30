@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zheng Liu 刘正 · Robotics &amp; Materials</title>
-  <meta name="description" content="Zheng Liu’s work on robot learning, motion control, UAV tracking, CAD reconstruction and heat transfer in composites.">
+  <title>Zheng Liu 刘正 · Robotics · Flight · Materials</title>
+  <meta name="description" content="Zheng Liu’s projects span mechanism design, embedded control, robot learning and deployment, UAV tracking, CAD reconstruction and heat transfer in composites.">
   <meta name="author" content="Zheng Liu">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://rcfansjohnnyliu.github.io/">
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/en.html">
-  <meta property="og:title" content="Zheng Liu 刘正 · Robotics &amp; Materials">
-  <meta property="og:description" content="Zheng Liu’s work on robot learning, motion control, UAV tracking, CAD reconstruction and heat transfer in composites.">
+  <meta property="og:title" content="Zheng Liu 刘正 · Robotics · Flight · Materials">
+  <meta property="og:description" content="Zheng Liu’s projects span mechanism design, embedded control, robot learning and deployment, UAV tracking, CAD reconstruction and heat transfer in composites.">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/balance.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -34,9 +34,9 @@
     <div class="hero">
       <div class="wrap intro">
         <div class="identity">
-          <p class="eyebrow">Mechanical engineer</p>
+          <p class="eyebrow">Robotics · Flight · Materials</p>
           <h1>Zheng Liu <span>刘正</span></h1>
-          <p class="bio">I build wheel-legged robots, study how humanoids learn to walk and test how drones track people indoors. I also study how composites conduct heat and withstand loads.</p>
+          <p class="bio">I studied materials science and led my university’s model aircraft team, where I designed and flew drones. These days I design linkages and write code to keep wheel-legged robots balanced. I’m also exploring how humanoids can learn to walk with less practice.</p>
           <div class="links">
             <a class="primary" href="#projects">View projects <svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
             <a class="secondary" href="mailto:johnny_liu020908@163.com"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Email me</a>
@@ -194,12 +194,17 @@
     <section id="about" class="wrap split">
       <h2>About me</h2>
       <div>
-        <h3>Engineering experience</h3>
-        <div class="degree role"><time>Aug 2026 – present</time><h4>Mechanical Engineer</h4><p>Wheel-legged robots, vision-based UAV following and CAD surface reconstruction</p></div>
+        <h3>What I’m working on</h3>
+        <div class="degree current-work">
+          <time>Aug 2026 – present</time>
+          <p>For my wheel-legged robot, I check how the legs move in simulation, then tune the balance controller and deploy a learned policy on the prototype.</p>
+          <p>While working on drone tracking, I ran into a question. If someone looks smaller in the frame, did they walk away or sit down? I used body keypoints to estimate shoulder width and tracked how its ratio to the bounding box height changed with posture.</p>
+          <p>I also wrote tools in Python and C# to turn 3D scans into native surfaces in Fusion 360 and SOLIDWORKS.</p>
+        </div>
         <h3>Education</h3>
         <div class="schools"><div class="degree"><time>2026.06</time><h4>Hebei University of Technology</h4><p>B.Eng. in Materials Physics</p></div><div class="degree"><time>2026.05</time><h4>The University of Arizona</h4><p>B.S. in Materials Science and Engineering</p></div></div>
         <h3>Technical skills</h3>
-        <dl class="skills"><div><dt>Robotics &amp; vision</dt><dd>MuJoCo, Gymnasium, PyTorch, SAC, PPO, LQR, ONNX Runtime, OpenCV, RKNN</dd></div><div><dt>Design &amp; software</dt><dd>Fusion 360, SOLIDWORKS, nonlinear FEA, Python, C#, Linux, CAN bus</dd></div><div><dt>Materials</dt><dd>Composite fabrication, SEM, XRD, transient hot-wire testing, compression testing, effective medium modeling</dd></div></dl>
+        <dl class="skills"><div><dt>Design &amp; CAD</dt><dd>Linkage design, nonlinear FEA, surface fitting, Fusion 360, SOLIDWORKS, Python, C#</dd></div><div><dt>Embedded control</dt><dd>Linux, CAN bus, actuator identification, Kalman filtering, inverse kinematics, LQR</dd></div><div><dt>Robot learning</dt><dd>MuJoCo, Gymnasium, PyTorch, SAC, PPO, ONNX Runtime</dd></div><div><dt>Computer vision</dt><dd>Human pose estimation, optical flow tracking, OpenCV, RKNN</dd></div><div><dt>Materials</dt><dd>Composite fabrication, SEM, XRD, transient hot-wire testing, compression testing, effective medium modeling</dd></div></dl>
         <h3>Contact</h3>
         <div class="contact"><a href="mailto:johnny_liu020908@163.com">johnny_liu020908@163.com</a>
           <button type="button" id="copy" hidden aria-label="Copy email"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg></button>

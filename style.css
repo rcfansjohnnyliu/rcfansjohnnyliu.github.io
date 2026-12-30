@@ -162,7 +162,8 @@ article .eyebrow { margin-top: 0; }
 .patent small { display: block; color: var(--muted); margin-top: .55rem; font-size: .91rem; }
 .awards li, .skills div { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; margin-bottom: 1rem; }
 .awards time { line-height: 1.8rem; }
-.role { margin-bottom: 2.6rem; }
+.current-work { margin-bottom: 2.6rem; }
+.current-work p { margin-top: .75rem; }
 .schools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: 2.6rem; }
 .degree h4 { margin: .55rem 0 .25rem; font-size: 1.09rem; }
 .skills { margin-bottom: 2.5rem; }
