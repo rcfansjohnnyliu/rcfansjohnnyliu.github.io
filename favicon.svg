@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <title>Zheng Liu · ZL</title>
-  <rect width="256" height="256" rx="58" fill="#080b11"/>
-  <g transform="translate(22 68) scale(1.2)" fill="#f7faff">
-    <path d="M4 21 Q1 21 3.2 18.8 L19 3 Q22 0 26 0 H95 C106 0 109.5 10 102 17.5 L42 77.5 Q40.5 79 43 79 H77 Q80 79 78 81 L62 97 Q59 100 55 100 H9 C-2 100 -5.5 90 2 82.5 L62 22.5 Q63.5 21 61 21 Z"/>
-    <path d="M125.2 4 Q127 0 131 0 H151 Q154 0 152.65 3 L119.8 76 Q118.45 79 122 79 H148 Q150 79 148.5 80.5 L131 98 Q129 100 126 100 H85 Q82 100 83.35 97 Z"/>
-    <path fill="#31d8ff" d="M160 79 H179 Q181 79 179.5 80.5 L162 98 Q160 100 157 100 H138 Q136 100 137.5 98.5 L155 81 Q157 79 160 79 Z"/>
+  <defs>
+    <linearGradient id="ice" x1=".12" y1="0" x2=".79" y2="1"><stop stop-color="#129fff"/><stop offset=".49" stop-color="#1559f4"/><stop offset="1" stop-color="#0b22aa"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#ice)"/>
+  <g fill="#fff" transform="translate(128 128) scale(1.13 1.26) translate(-96 -50)">
+    <path d="M5 21 Q1 21 4 18 L19 3 Q22 0 26 0 H96 C105 0 109 9 102 16 L41 77 Q39 79 42 79 H59 Q63 79 60 82 L45 97 Q42 100 38 100 H8 C-1 100 -5 91 2 84 L63 23 Q65 21 62 21 Z"/>
+    <path transform="translate(7 0)" d="M153 3 Q156 0 160 0 H184 Q188 0 185 3 L111 77 Q109 79 112 79 H181 Q185 79 182 82 L167 97 Q164 100 160 100 H60 Q56 100 59 97 Z"/>
   </g>
 </svg>
