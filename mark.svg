@@ -1,19 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="2.4 -3.2 205.2 106.4">
   <title>Zheng Liu · ZL</title>
   <defs>
-    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="69" y1="-14" x2="119" y2="112">
-      <stop offset="0" stop-color="#57dcff"/>
-      <stop offset="0.22" stop-color="#138aff"/>
-      <stop offset="0.39" stop-color="#1655f6"/>
-      <stop offset="0.5" stop-color="#1241e3"/>
-      <stop offset="0.51" stop-color="#2ba8ff"/>
-      <stop offset="0.59" stop-color="#1760f1"/>
-      <stop offset="0.83" stop-color="#1129c6"/>
-      <stop offset="1" stop-color="#071995"/>
+    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="82" y1="-11" x2="119" y2="110">
+      <stop offset="0" stop-color="#84e6ff"/>
+      <stop offset="0.17" stop-color="#43c8ff"/>
+      <stop offset="0.31" stop-color="#68caff"/>
+      <stop offset="0.33" stop-color="#4399fa"/>
+      <stop offset="0.57" stop-color="#307ef8"/>
+      <stop offset="0.63" stop-color="#56b8ff"/>
+      <stop offset="0.77" stop-color="#40adff"/>
+      <stop offset="1" stop-color="#496df1"/>
     </linearGradient>
-  </defs>
-  <g fill="url(#ice)">
-    <path id="Z" d="M10.5 21 Q6.5 21 9.5 18 L24.5 3 Q27.5 0 31.5 0 H111.5 C120.5 0 124.5 9 117.5 16 L56.5 77 Q54.5 79 57.5 79 H88.5 Q92.5 79 89.5 82 L74.5 97 Q71.5 100 67.5 100 H19 C10 100 6 91 13 84 L74 23 Q76 21 73 21 Z"/>
-    <path id="L" d="M168.5 12 Q171.5 9 175.5 9 H200.5 Q204.5 9 201.5 12 L136.5 77 Q134.5 79 137.5 79 H197.5 Q201.5 79 198.5 82 L183.5 97 Q180.5 100 176.5 100 H88.5 Q80.5 100 87.5 93 Z"/>
+    <linearGradient id="reflex" gradientUnits="userSpaceOnUse" x1="3" y1="22" x2="195" y2="81">
+      <stop offset="0" stop-color="#ecffff" stop-opacity="0.74"/>
+      <stop offset="0.18" stop-color="#9be9ff" stop-opacity="0.27"/>
+      <stop offset="0.4" stop-color="#979bf6" stop-opacity="0.21"/>
+      <stop offset="0.62" stop-color="#43ceff" stop-opacity="0.16"/>
+      <stop offset="0.72" stop-color="#8cf5ff" stop-opacity="0.26"/>
+      <stop offset="0.88" stop-color="#567dff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ccb9ff" stop-opacity="0.36"/>
+    </linearGradient>
+    <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="1" y1="8" x2="202" y2="63">
+      <stop offset="0" stop-color="#2a8dea"/>
+      <stop offset="0.17" stop-color="#497ac5"/>
+      <stop offset="0.22" stop-color="#85edff"/>
+      <stop offset="0.26" stop-color="#7f91db"/>
+      <stop offset="0.57" stop-color="#5e9cee"/>
+      <stop offset="0.7" stop-color="#acfaff"/>
+      <stop offset="0.78" stop-color="#339ef5"/>
+      <stop offset="0.92" stop-color="#a1b6ff"/>
+      <stop offset="1" stop-color="#2563cb"/>
+    </linearGradient>
+    <clipPath id="inset"><path d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/></clipPath></defs>
+  <g transform="translate(1 -.35) scale(1 .972)">
+    <g clip-path="url(#inset)" transform="translate(-2 3.6)"><path d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z" fill="none" stroke="url(#side)" stroke-width="8.6" stroke-opacity=".8"/><path d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z" fill="none" stroke="#407acc" stroke-width="1.35"/></g>
+    <g fill="url(#ice)"><path id="Z" d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z"/>
+    <path id="L" d="M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/></g>
+    <g clip-path="url(#inset)"><path fill="url(#reflex)" d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/><path fill="#ffffff" opacity=".19" d="M-10 0H219 V-5 Q144 31 71 27 Q34 30 -10 49 Z M-12 109 Q68 80 134 63 Q168 54 216 12 V33 Q173 65 91 84 Q33 95 -12 110Z"/>
+      <path fill="none" stroke="#edffff" stroke-width="8.6" stroke-opacity=".19" d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/>
+      <path fill="none" stroke="url(#side)" stroke-width="5" stroke-opacity="0.76" d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/>
+      <path fill="none" stroke="#ffffff" stroke-width="2.8" stroke-opacity="0.86" d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/>
+      <path fill="none" stroke="#3784d3" stroke-width="1" stroke-opacity="0.87" d="M 9.2 24.5 Q 5.2 24.5 8.2 21.5 L 26.7 3 Q 29.7 0 33.7 0 H 114.5 C 123.5 0 127.5 9 120.5 16 L 63 73.5 Q 61 75.5 64 75.5 H 89.3 Q 93.3 75.5 90.3 78.5 L 71.8 97 Q 68.8 100 64.8 100 H 16 C 7 100 3 91 10 84 L 67.5 26.5 Q 69.5 24.5 66 24.5 Z M 164.2 13.6 Q 167.2 10.6 171.2 10.6 H 201.7 Q 205.7 10.6 202.7 13.6 L 142.8 73.5 Q 140.8 75.5 143.8 75.5 H 198.8 Q 202.8 75.5 199.8 78.5 L 181.3 97 Q 178.3 100 174.3 100 H 85.8 Q 77.8 100 84.8 93 Z"/>
+    </g>
   </g>
 </svg>

@@ -78,8 +78,8 @@ def skill_page(home, lang, site):
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{intro}">
   <meta property="og:image" content="{site}images/skills.png">
-  <link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=6">
+  <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=7">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="skills.css">
   <script src="skills.js" defer></script>
