@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills 作品展示 · 刘正</title>
+  <meta name="description" content="我把设计和调试中常做的检查整理成 AI 工作流。试着改一改安装板孔径，或找出关节扭矩余量最小的工况。">
+  <link rel="canonical" href="https://rcfansjohnnyliu.github.io/skills.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://rcfansjohnnyliu.github.io/skills.html">
+  <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/skills-en.html">
+  <meta property="og:title" content="Skills 作品展示 · 刘正">
+  <meta property="og:description" content="我把设计和调试中常做的检查整理成 AI 工作流。试着改一改安装板孔径，或找出关节扭矩余量最小的工况。">
+  <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/skills.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skills.css">
+  <script src="skills.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#library">跳到作品目录</a>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand"><img width="49" height="31" src="mark.svg?v=2" alt="">Zheng Liu</a>
+      <nav aria-label="主导航"><a href="index.html#projects">项目经历</a><a href="skills.html" aria-current="page">Skills</a><a href="index.html#awards">成果与荣誉</a><a href="index.html#about">关于我</a></nav>
+      <div class="actions">
+        <a id="language" href="skills-en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <a class="social" href="https://github.com/rcfansjohnnyliu" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="s-intro"><div><h1>Skills</h1><p>我把设计和调试中常做的检查整理成 AI 工作流。试着改一改安装板孔径，或找出关节扭矩余量最小的工况。</p></div>
+      <a href="#library">浏览全部 32 项 ↓</a></div>
+    <div id="workbench" hidden>
+      <div class="switch"><div role="group" aria-label="交互示例">
+        <button data-mode="cad" aria-pressed="true">参数化设计</button>
+        <button data-mode="drive" aria-pressed="false">执行器选型</button></div>
+        <button id="reset">重置参数</button></div>
+      <div class="bench">
+        <div class="viewer">
+          <canvas role="img"></canvas>
+          <button id="pose" aria-pressed="false">俯视图</button>
+        </div>
+        <div class="settings">
+          <div id="cad"><h2>电机安装板</h2>
+            <p>调整板宽，四个安装孔始终距相邻两边 8 mm。</p>
+            <label>板宽<output for="width">80 mm</output>
+          <input type="range" id="width" min="65" max="105" value="80" data-unit=" mm"></label><label>中心孔径<output for="bore">22 mm</output>
+          <input type="range" id="bore" min="12" max="34" value="22" data-unit=" mm"></label></div>
+          <div id="drive" hidden><h2>关节扭矩余量</h2>
+            <p>两段工况共用一条电机曲线。改变减速比，观察哪个点先超过连续扭矩。</p>
+            <label>减速比<output for="gear">6 ∶ 1</output>
+          <input type="range" id="gear" min="4" max="10" value="6" data-unit=" ∶ 1"></label><label>输出负载<output for="load">100%</output>
+          <input type="range" id="load" min="70" max="140" value="100" data-unit="%"></label></div>
+          <div class="computed" aria-live="polite"><span></span><strong></strong><p></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine" hidden>浏览器交互示例采用合成参数。几何与扭矩在本地计算，未做热验证或实机测试。</p>
+    <section id="library">
+      <h2>作品目录</h2>
+      <p>展开条目查看用途和示例。启用相应技能后，提供示例中提到的资料，再发送请求。</p>
+      <div class="find" hidden><div class="picks" role="group" aria-label="作品来源"><button type="button" data-filter="all" aria-pressed="true">全部 <span>32</span></button><button type="button" data-filter="own" aria-pressed="false">个人自建 <span>26</span></button><button type="button" data-filter="ext" aria-pressed="false">二次开发 <span>6</span></button></div>
+        <input type="search" id="query" aria-label="搜索作品" placeholder="搜索名称、用途或关键词"></div>
+      <p id="none" role="status" hidden>没有匹配的作品。请换个关键词或选择全部。</p>
+      <div class="family" data-kind="cad"><div><h3>机械设计与 CAD <small>15</small></h3>
+          <p>从 CAD Engineering Agent 的任务分解、原生建模到交付复核，以及单独的外壳设计流程。</p></div><div><details id="mechanical-design-automation">
+          <summary><strong>机构方案与样机</strong><code>mechanical-design-automation</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>用目标行程、负载和动作时间比较传动方案。先找出最吃力的姿态，再列出首件要测的参数。</p></div>
+            <div class="request"><h4>示例请求</h4><p>机身质量 8 kg，左右两腿对称支撑，目标是 2 秒内升高 80 mm。比较丝杆与连杆两条路线，列出估算所缺的杆长和效率，给出首件应测的三项数据。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#mechanical-design-automation">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="mechanical-cad-workflow">
+          <summary><strong>从需求到可验收的装配</strong><code>mechanical-cad-workflow</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>更换电机时，先锁定不能动的安装面和轴线，再列出要改的零件，以及保存后需要复测的尺寸。</p></div>
+            <div class="request"><h4>示例请求</h4><p>根据附件中的装配和新电机图纸制定改型方案。保持安装面和轴线，分别列出改动件、保留项、原生回读和 STEP 复查计划。先不要改文件。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#mechanical-cad-workflow">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="product-enclosure-design">
+          <summary><strong>外壳分件与装配设计</strong><code>product-enclosure-design</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>拆盖换电池时，工具和插头能否一起通过？结合电池、线束和机构姿态，推演分件方式与拆装顺序。</p></div>
+            <div class="request"><h4>示例请求</h4><p>参照附件里电池、线束和收腿姿态，比较侧抽与下抽电池方案。逐处说明谁定位、谁压紧、哪里要留缝，并列出换电时工具的进入方向。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#product-enclosure-design">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="design-intake">
+          <summary><strong>建模任务分流</strong><code>design-intake</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>照片、旧图纸和实测值互相冲突时，逐孔核对版本和基准，列出还需要补测的尺寸。</p></div>
+            <div class="request"><h4>示例请求</h4><p>把附件中的支架资料按版本整理。给每个关键孔标出可信来源、基准和冲突，建议先做哪一步，列出最少需要补测的尺寸。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#design-intake">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="autonomous-research">
+          <summary><strong>机械产品资料溯源</strong><code>autonomous-research</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>同系列电机的法兰可能不同。根据铭牌后缀找原厂图册，逐项记录止口、孔距和图纸页码。</p></div>
+            <div class="request"><h4>示例请求</h4><p>按上传的铭牌核对型号后缀，查原厂安装图与 CAD 下载入口。给出止口、孔距及对应页码，单列相邻型号不可混用的参数。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#autonomous-research">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="measured-reconstruction">
+          <summary><strong>按图纸与实测重建</strong><code>measured-reconstruction</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>实物有磨损时，把标称值、实测值和公差分开记录，沿尺寸链找出还不能确定的位置。</p></div>
+            <div class="request"><h4>示例请求</h4><p>按附件的主视图和 A-A 剖面整理轴承座。以底面和定位孔建基准，把标称、实测、公差和推导尺寸分列，标出无法闭合的尺寸链。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#measured-reconstruction">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="image-to-cad">
+          <summary><strong>照片里的几何线索</strong><code>image-to-cad</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>用照片中已知长度的边建立比例，估算可见轮廓和孔位，标明需要补拍的视角。</p></div>
+            <div class="request"><h4>示例请求</h4><p>面板正面宽 120 mm。用两张附件照片估算开孔中心距，标出用作尺度的边和可见轮廓。深度不明的地方给出补拍角度。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#image-to-cad">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="mesh-to-cad">
+          <summary><strong>从扫描网格恢复特征</strong><code>mesh-to-cad</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>扫描网格有缺口时，先拟合轴线、圆柱和截面，再用残差和覆盖范围判断哪些特征能重建。</p></div>
+            <div class="request"><h4>示例请求</h4><p>分析这份毫米制扫描网格。先恢复主轴，再比较两个轴颈的圆柱拟合，报告覆盖范围和残差，把缺失的倒角保留为待测项。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#mesh-to-cad">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="assembly-layout">
+          <summary><strong>装配基准与空间布局</strong><code>assembly-layout</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>细化零件前，先放好支座、关节轴线和电池，用包围盒筛查不同姿态下可能发生的干涉。</p></div>
+            <div class="request"><h4>示例请求</h4><p>用附件中三个零件的外廓建立布局。以底板中心为原点，给出左右支座的实例位姿，并筛查两个指定姿态下的包围盒重叠。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#assembly-layout">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="parametric-part-design">
+          <summary><strong>可编辑零件参数化</strong><code>parametric-part-design</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>把板宽、厚度和孔位置写成可编辑参数。修改尺寸后独立计算包围盒和体积，供重建时比对。</p><a href="#workbench" data-open="cad">打开交互示例 ↑</a></div>
+            <div class="request"><h4>示例请求</h4><p>为 80 × 50 × 10 mm 安装板定义 22 mm 中心孔和四个直径 6 mm 的通孔，角孔距相邻两边均为 8 mm。把板宽改成 90 mm，重新计算体积。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#parametric-part-design">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="fusion-native-build">
+          <summary><strong>Fusion 原生建模</strong><code>fusion-native-build</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>在 Fusion 内构建零件，保存后重开 F3D，逐项核对实体、尺寸与装配位置。</p></div>
+            <div class="request"><h4>示例请求</h4><p>在已批准的 Fusion 作业副本上生成法兰。保存后重新打开，核对孔径、厚度、实体数和实例位置，把未测项目单独列出。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#fusion-native-build">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="solidworks-native-build">
+          <summary><strong>SOLIDWORKS 原生建模</strong><code>solidworks-native-build</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>生成原生零件和装配后，从交付目录重开装配，检查缺失引用、实例数量与位置偏差。</p></div>
+            <div class="request"><h4>示例请求</h4><p>按已签发的 SOLIDWORKS 作业生成底座和两个垫块。在交付副本中重开装配，列出零件路径、实例数量、定位偏差和缺失引用。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#solidworks-native-build">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="mechanical-verification">
+          <summary><strong>模型整体几何核对</strong><code>mechanical-verification</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>通过文件指纹确认报告对应的模型版本，将预测体积、外形和装配位姿与实际测量分开。</p></div>
+            <div class="request"><h4>示例请求</h4><p>核对附件中支架的版本、外形尺寸、体积和装配位姿。将文件指纹与报告对应起来，指出哪些数值来自预测，哪些来自重开测量。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#mechanical-verification">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="cad-geometry-validation">
+          <summary><strong>关键特征逐项验收</strong><code>cad-geometry-validation</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>改动部分安装孔后，按照同一组基准检查其余孔位和定位面，分别记录超差项和缺测项。</p></div>
+            <div class="request"><h4>示例请求</h4><p>按图纸 A、B 基准核对修订前后四个孔的坐标与孔径。将原生重开、STEP 重导入分栏，列出超差值和未测特征。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#cad-geometry-validation">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="review-and-delivery">
+          <summary><strong>审核节点与交付</strong><code>review-and-delivery</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>打包前核对模型、图纸与审核记录，排除旧版本，列出尚未重开、试装或审批的项目。</p></div>
+            <div class="request"><h4>示例请求</h4><p>检查当前任务的 G1、G2、G3 状态，列出仍有效的模型、图纸和回执。把待审核、未重开与未试装项目分开，不代替我审批。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#review-and-delivery">直达链接</a><span role="status"></span></div></div>
+          </div></details></div></div><div class="family" data-kind="robot"><div><h3>机器人调试 <small>10</small></h3>
+          <p>这些离线检查器的选题参考了 <a href="https://github.com/LocoWiki/LocoWiki/tree/646fad790c1a9e5990bd6a8ae722c7370ec9feff">LocoWiki</a>。下方结果来自合成输入。</p></div><div><details id="joint-actuator-sizing">
+          <summary><strong>关节执行器选型</strong><code>joint-actuator-sizing</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>把输出轴工况换算到电机轴，在扭矩曲线上逐点计算连续余量，找出最容易过载的区间。</p><p class="sample"><b>合成样例运行结果</b> 在两处工况中，第二点只剩 0.059 N·m 连续余量。热状态尚未验证。</p><a href="#workbench" data-open="drive">打开交互示例 ↑</a></div>
+            <div class="request"><h4>示例请求</h4><p>使用示例电机曲线，按 90% 效率、6 倍减速比，算出两个工况的电机转速和连续扭矩余量。给出最不利点和温升评估缺少的数据。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#joint-actuator-sizing">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="actuator-log-identification">
+          <summary><strong>执行器时延与摩擦辨识</strong><code>actuator-log-identification</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>仿真跑在台架前面时，用一段轨迹拟合时延、增益和摩擦，再用另一段轨迹验证。</p><p class="sample"><b>合成样例运行结果</b> 拟合时延为 1 个采样点（2 ms），增益为 1.20。</p></div>
+            <div class="request"><h4>示例请求</h4><p>用第一段轨迹辨识指令时延、增益和摩擦，第二段仅用于验证。报告留出误差和激励不足的参数。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#actuator-log-identification">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="robot-model-parity">
+          <summary><strong>跨格式机器人模型对照</strong><code>robot-model-parity</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>统一 CAD 和仿真模型的坐标与单位，逐个刚体比较质心、惯量和关节方向。</p><p class="sample"><b>合成样例运行结果</b> 两组总质量均为 2 kg，质心、惯量和关节轴均在设定公差内。</p></div>
+            <div class="request"><h4>示例请求</h4><p>对齐 CAD 与 URDF 刚体组。先检查单位和固定关节合并，再比较质心、惯量和关节正方向，把未提供的碰撞数据单列。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#robot-model-parity">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="legged-contact-review">
+          <summary><strong>足端接触与步态复核</strong><code>legged-contact-review</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>切换步态时发生拖脚，按腿对齐触地与离地事件，找出哪条腿最先偏离计划。</p><p class="sample"><b>合成样例运行结果</b> 四条腿各对齐两个事件，8 次时间差均为 0 ms。</p></div>
+            <div class="request"><h4>示例请求</h4><p>对齐四条腿的计划与实测接触事件，按腿列出提前或滞后的毫秒数，检查腿序是否互换。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#legged-contact-review">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="moveit-plan-triage">
+          <summary><strong>MoveIt 抓取失败定位</strong><code>moveit-plan-triage</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>抓到零件却抬不起来时，按接近、附着、抬升的顺序检查碰撞和规划记录。</p><p class="sample"><b>合成样例运行结果</b> 接近时夹具为空，抬升时已附着工件。两个阶段都未观察到失败。</p></div>
+            <div class="request"><h4>示例请求</h4><p>比较空夹具和附着工件后的规划记录。找到首次失败的阶段，区分逆解、碰撞与时间参数化，并列出最小复现输入。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#moveit-plan-triage">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="ros2-runtime-triage">
+          <summary><strong>ROS 2 通信与时序</strong><code>ros2-runtime-triage</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>订阅节点可见却收不到数据时，先对比通信策略，再核对回放时钟、坐标变换和回调周期。</p><p class="sample"><b>合成样例运行结果</b> 两端的策略均为 reliable 和 volatile，未记录到周期超时。</p></div>
+            <div class="request"><h4>示例请求</h4><p>检查雷达发布端和订阅端的可靠性与持久性，再对照回放时钟、TF 时间窗和回调周期，指出第一处异常。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#ros2-runtime-triage">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="lio-log-audit">
+          <summary><strong>激光雷达与 IMU 对时</strong><code>lio-log-audit</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>转弯时点云出现双墙，逐帧检查激光扫描时段内的惯性数据是否完整。</p><p class="sample"><b>合成样例运行结果</b> 扫描窗口为 10 至 50 ms，IMU 覆盖完整，窗口内未检出空窗。</p></div>
+            <div class="request"><h4>示例请求</h4><p>核对每帧扫描的起止时间和 IMU 覆盖，找出最大空窗，说明哪些证据支持时间同步异常。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#lio-log-audit">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="robot-rl-task-check">
+          <summary><strong>训练前的任务检查</strong><code>robot-rl-task-check</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>并行训练时只重置一个环境，对比其他环境的观测与动作，定位意外联动。</p><p class="sample"><b>合成样例运行结果</b> 重置环境 A 后，环境 B 的观测与动作未发生意外变化。</p></div>
+            <div class="request"><h4>示例请求</h4><p>对比局部重置前后两个环境的观测和动作，检查未重置环境是否变化，再区分任务终止和时间截断。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#robot-rl-task-check">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="robot-rl-triage">
+          <summary><strong>强化学习训练诊断</strong><code>robot-rl-triage</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>奖励上升而跟踪变差时，在相同步数上比较两次训练，找出首次异常并安排对照实验。</p><p class="sample"><b>合成样例运行结果</b> 第 500 步，候选组比基线奖励高 1、误差低 0.05。</p></div>
+            <div class="request"><h4>示例请求</h4><p>按相同训练步数比较两次运行的奖励和跟踪误差，定位首次非有限值，提出下一轮只改一个变量的实验。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#robot-rl-triage">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="robot-policy-parity">
+          <summary><strong>策略导出与部署核对</strong><code>robot-policy-parity</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>部署后机器人偏航时，逐帧比对训练端与推理端的观测、原始动作和目标值，定位首次分歧。</p><p class="sample"><b>合成样例运行结果</b> 三个阶段各比较 4 个数值，12 个数值均一致。</p></div>
+            <div class="request"><h4>示例请求</h4><p>用一段非对称输入比较训练端与部署端的观测、原始动作和关节目标。报告首次差异，区分归一化、关节顺序与输出裁剪。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#robot-policy-parity">直达链接</a><span role="status"></span></div></div>
+          </div></details></div></div><div class="family" data-kind="writing"><div><h3>创意写作 <small>01</small></h3>
+          <p></p></div><div><details id="original-story-studio">
+          <summary><strong>原创中文短篇工作室</strong><code>original-story-studio</code></summary>
+          <div class="entry"><div><h4>适用场景</h4>
+            <p>拿同一个悬念分别写短篇开场和有声试读稿，比较两种媒介里视角与信息揭晓的时机。</p></div>
+            <div class="request"><h4>示例请求</h4><p>写一段原创故事。旧货店每天收到一张明天开的收据。设定店主和送货员各自隐瞒的事实，给出 300 字开篇和 30 秒有声版。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#original-story-studio">直达链接</a><span role="status"></span></div></div>
+          </div></details></div></div><div class="family" data-kind="ext"><div><h3>二次开发 <small>06</small></h3>
+          <p>我在 codex-engineering 的六个现有技能中加入了专项检查。下方只介绍我补充的部分。</p></div><div><details id="control-robotics-engineering">
+          <summary><strong>闭环控制回放</strong><code>codex-engineering:control-robotics-engineering</code></summary>
+          <div class="entry"><div><h4>我的改动</h4>
+            <p>对齐状态估计、预测控制和执行器限幅，定位一次控制周期里的首次偏差。</p></div>
+            <div class="request"><h4>示例请求</h4><p>把同一次回放的估计、求解与执行记录按时间排齐。哪一段最先错过截止时间？</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#control-robotics-engineering">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="embedded-engineering">
+          <summary><strong>总线报文追踪</strong><code>codex-engineering:embedded-engineering</code></summary>
+          <div class="entry"><div><h4>我的改动</h4>
+            <p>加入按序列号追踪采样、接收、解码和控制读取的步骤，区分丢包与排队。</p></div>
+            <div class="request"><h4>示例请求</h4><p>从这段总线记录抽一帧，核对字节序和比例，再按序号找出第一次积压。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#embedded-engineering">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="sensor-instrumentation-engineering">
+          <summary><strong>力传感器补偿复核</strong><code>codex-engineering:sensor-instrumentation-engineering</code></summary>
+          <div class="entry"><div><h4>我的改动</h4>
+            <p>增加坐标变换和重力补偿检查，分开零偏、工具自重与接触力。</p></div>
+            <div class="request"><h4>示例请求</h4><p>对照两组空载姿态和标定矩阵，检查驱动与控制端是否重复扣除了工具自重。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#sensor-instrumentation-engineering">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="uav-px4-autopilot-engineering">
+          <summary><strong>飞行轨迹误差定位</strong><code>codex-engineering:uav-px4-autopilot-engineering</code></summary>
+          <div class="entry"><div><h4>我的改动</h4>
+            <p>把仿真模型、规划参考和飞控跟踪放在同一时间轴上，逐段排查误差。</p></div>
+            <div class="request"><h4>示例请求</h4><p>对齐参考轨迹和仿真日志，标出跟踪误差首次放大的时刻，列出需要核对的模型参数。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#uav-px4-autopilot-engineering">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="scientific-literature-research">
+          <summary><strong>机器人论文复现评估</strong><code>codex-engineering:scientific-literature-research</code></summary>
+          <div class="entry"><div><h4>我的改动</h4>
+            <p>补充论文版本、作者代码、第三方实现与评测条件的对应关系。</p></div>
+            <div class="request"><h4>示例请求</h4><p>给出论文和两个实现，按代码版本、机器人结构与评测场景列出可比较的结果。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#scientific-literature-research">直达链接</a><span role="status"></span></div></div>
+          </div></details><details id="systems-engineering-vv">
+          <summary><strong>赛规变更与验收</strong><code>codex-engineering:systems-engineering-vv</code></summary>
+          <div class="entry"><div><h4>我的改动</h4>
+            <p>加入赛季、公告和条款版本追踪，把修改项转为具体的验收任务。</p></div>
+            <div class="request"><h4>示例请求</h4><p>比较两版赛规和补充公告。列出尺寸限制变化、适用姿态和要重做的检查。</p>
+            <div><button type="button" data-copy hidden>复制示例</button>
+            <a href="#systems-engineering-vv">直达链接</a><span role="status"></span></div></div>
+          </div></details></div></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Zheng Liu</span>
+    <a href="https://github.com/rcfansjohnnyliu"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub</a>
+    <a href="#top">回到顶部<svg class="icon icon-up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

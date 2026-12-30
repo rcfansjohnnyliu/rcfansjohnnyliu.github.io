@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills · Zheng Liu</title>
+  <meta name="description" content="From mounting holes to joint torque, these are the AI workflows I use to check designs and debug robots.">
+  <link rel="canonical" href="https://rcfansjohnnyliu.github.io/skills-en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://rcfansjohnnyliu.github.io/skills.html">
+  <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/skills-en.html">
+  <meta property="og:title" content="Skills · Zheng Liu">
+  <meta property="og:description" content="From mounting holes to joint torque, these are the AI workflows I use to check designs and debug robots.">
+  <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/skills.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skills.css">
+  <script src="skills.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#library">Skip to the library</a>
+  <header>
+    <div class="wrap nav">
+      <a href="en.html" class="brand"><img width="49" height="31" src="mark.svg?v=2" alt="">Zheng Liu</a>
+      <nav aria-label="Main"><a href="en.html#projects">Projects</a><a href="skills-en.html" aria-current="page">Skills</a><a href="en.html#awards">Recognition</a><a href="en.html#about">About</a></nav>
+      <div class="actions">
+        <a id="language" href="skills.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文页面">中文</a>
+        <a class="social" href="https://github.com/rcfansjohnnyliu" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="s-intro"><div><h1>Skills</h1><p>From mounting holes to joint torque, these are the AI workflows I use to check designs and debug robots.</p></div>
+      <a href="#library">Browse all 32 workflows ↓</a></div>
+    <div id="workbench" hidden>
+      <div class="switch"><div role="group" aria-label="Interactive examples">
+        <button data-mode="cad" aria-pressed="true">Part design</button>
+        <button data-mode="drive" aria-pressed="false">Actuator sizing</button></div>
+        <button id="reset">Reset</button></div>
+      <div class="bench">
+        <div class="viewer">
+          <canvas role="img"></canvas>
+          <button id="pose" aria-pressed="false">Top view</button>
+        </div>
+        <div class="settings">
+          <div id="cad"><h2>Motor mount</h2>
+            <p>Change the width. Bolt centres stay 8 mm from both adjacent edges.</p>
+            <label>Width<output for="width">80 mm</output>
+          <input type="range" id="width" min="65" max="105" value="80" data-unit=" mm"></label><label>Bore<output for="bore">22 mm</output>
+          <input type="range" id="bore" min="12" max="34" value="22" data-unit=" mm"></label></div>
+          <div id="drive" hidden><h2>Joint torque margin</h2>
+            <p>Two duty points share one motor curve. Change gearing to see which one crosses the continuous rating first.</p>
+            <label>Reduction<output for="gear">6 ∶ 1</output>
+          <input type="range" id="gear" min="4" max="10" value="6" data-unit=" ∶ 1"></label><label>Output load<output for="load">100%</output>
+          <input type="range" id="load" min="70" max="140" value="100" data-unit="%"></label></div>
+          <div class="computed" aria-live="polite"><span></span><strong></strong><p></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine" hidden>Interactive browser examples use synthetic inputs. Geometry and torque are calculated locally. Thermal and hardware tests are outside the demo.</p>
+    <section id="library">
+      <h2>Skill library</h2>
+      <p>Open a workflow to see an example. Enable the corresponding skill and attach the referenced files before sending the request.</p>
+      <div class="find" hidden><div class="picks" role="group" aria-label="Origin"><button type="button" data-filter="all" aria-pressed="true">All <span>32</span></button><button type="button" data-filter="own" aria-pressed="false">My workflows <span>26</span></button><button type="button" data-filter="ext" aria-pressed="false">Extensions <span>6</span></button></div>
+        <input type="search" id="query" aria-label="Search workflows" placeholder="Search workflows"></div>
+      <p id="none" role="status" hidden>No matches. Try a different keyword or select All.</p>
+      <div class="family" data-kind="cad"><div><h3>Mechanical design & CAD <small>15</small></h3>
+          <p>Workflows for CAD Engineering Agent, from task planning to native builds and verification, plus enclosure design.</p></div><div><details id="mechanical-design-automation">
+          <summary><strong>Mechanism selection</strong><code>mechanical-design-automation</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Compare lead screws and linkages before building a prototype.</p></div>
+            <div class="request"><h4>Example request</h4><p>Start with an 8 kg body supported by two legs. Compare ways to lift it 80 mm in 2 s. List missing dimensions and three measurements for the prototype.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#mechanical-design-automation">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="mechanical-cad-workflow">
+          <summary><strong>Assembly revisions</strong><code>mechanical-cad-workflow</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Keep mounting interfaces fixed when changing a component.</p></div>
+            <div class="request"><h4>Example request</h4><p>Plan a motor swap from the assembly and drawing. Preserve the mounting face and axis. Identify affected parts and list native and STEP checks.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#mechanical-cad-workflow">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="product-enclosure-design">
+          <summary><strong>Serviceable enclosures</strong><code>product-enclosure-design</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Plan enclosure splits and check tool access during a battery change.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare side and bottom battery removal. Identify locating surfaces, fasteners, cable clearance and tool paths with the legs folded.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#product-enclosure-design">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="design-intake">
+          <summary><strong>Drawing intake</strong><code>design-intake</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Decide which dimensions can be trusted across conflicting revisions.</p></div>
+            <div class="request"><h4>Example request</h4><p>Sort the bracket drawings and measurements by revision. Record the source and datum for each hole and list the missing measurements.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#design-intake">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="autonomous-research">
+          <summary><strong>Part identification</strong><code>autonomous-research</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Resolve variants using manufacturer drawings and revision history.</p></div>
+            <div class="request"><h4>Example request</h4><p>Match the motor label to the correct flange drawing. Cite the pilot and hole spacing by page and flag dimensions that differ on adjacent models.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#autonomous-research">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="measured-reconstruction">
+          <summary><strong>Measured reconstruction</strong><code>measured-reconstruction</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Keep nominal dimensions, wear and tolerances separate.</p></div>
+            <div class="request"><h4>Example request</h4><p>Reconstruct the bearing block from the front and section views. Use the bottom and locating hole as datums and flag gaps in the dimension chain.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#measured-reconstruction">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="image-to-cad">
+          <summary><strong>Geometry from photos</strong><code>image-to-cad</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Estimate visible dimensions against a known scale.</p></div>
+            <div class="request"><h4>Example request</h4><p>Use the 120 mm panel edge to estimate hole spacing in two photos. Mark reference edges and request an extra view for depth.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#image-to-cad">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="mesh-to-cad">
+          <summary><strong>Scan reconstruction</strong><code>mesh-to-cad</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Recover editable surfaces from incomplete scans.</p></div>
+            <div class="request"><h4>Example request</h4><p>Fit the main axis and two journals in this mesh in millimetres. Report coverage and residuals. Leave missing chamfers unresolved.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#mesh-to-cad">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="assembly-layout">
+          <summary><strong>Assembly layout</strong><code>assembly-layout</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Set joint axes and reserve space before detailing each part.</p></div>
+            <div class="request"><h4>Example request</h4><p>Place two supports relative to the base centre. Check bounding box overlaps in the two supplied poses and report instance transforms.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#assembly-layout">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="parametric-part-design">
+          <summary><strong>Parametric parts</strong><code>parametric-part-design</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Define editable extrusions, bores and independent volume checks.</p><a href="#workbench" data-open="cad">Open interactive example ↑</a></div>
+            <div class="request"><h4>Example request</h4><p>Define an 80 × 50 × 10 mm plate with a 22 mm centre bore and four 6 mm through holes 8 mm from each adjacent edge. Increase width to 90 mm and recompute the volume.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#parametric-part-design">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="fusion-native-build">
+          <summary><strong>Native Fusion builds</strong><code>fusion-native-build</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Check saved F3D geometry after reopening the file.</p></div>
+            <div class="request"><h4>Example request</h4><p>Build a flange in the approved Fusion working copy. Reopen it and verify bore, thickness, solid count and component positions. Flag unmeasured features.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#fusion-native-build">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="solidworks-native-build">
+          <summary><strong>Native SOLIDWORKS builds</strong><code>solidworks-native-build</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Catch broken component links before delivery.</p></div>
+            <div class="request"><h4>Example request</h4><p>Build a base with two spacers in a working copy. Reopen the delivered assembly and check references, instance counts and position errors.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#solidworks-native-build">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="mechanical-verification">
+          <summary><strong>Model verification</strong><code>mechanical-verification</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Match geometry reports to the exact model revision.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare revision, dimensions, volume and assembly pose. Match each report to the file fingerprint and separate predicted from measured values.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#mechanical-verification">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="cad-geometry-validation">
+          <summary><strong>Feature inspection</strong><code>cad-geometry-validation</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Check protected features after a local edit.</p></div>
+            <div class="request"><h4>Example request</h4><p>Check diameters and coordinates for four holes relative to datums A and B. Separate native and STEP measurements. Flag missing or out-of-tolerance results.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#cad-geometry-validation">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="review-and-delivery">
+          <summary><strong>Release review</strong><code>review-and-delivery</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Identify stale models and incomplete checks before handover.</p></div>
+            <div class="request"><h4>Example request</h4><p>Check the review stages and list the valid models, drawings and reports. Separate approval, reopening and fit checks that remain open.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#review-and-delivery">Permalink</a><span role="status"></span></div></div>
+          </div></details></div></div><div class="family" data-kind="robot"><div><h3>Robotics <small>10</small></h3>
+          <p><a href="https://github.com/LocoWiki/LocoWiki/tree/646fad790c1a9e5990bd6a8ae722c7370ec9feff">LocoWiki</a> informed the choice of topics for these offline checkers. Results use synthetic inputs.</p></div><div><details id="joint-actuator-sizing">
+          <summary><strong>Joint actuator sizing</strong><code>joint-actuator-sizing</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Find the duty point with the least continuous torque headroom.</p><p class="sample"><b>Synthetic test result</b> The second point has 0.059 N·m of continuous margin. Thermal behaviour is unverified.</p><a href="#workbench" data-open="drive">Open interactive example ↑</a></div>
+            <div class="request"><h4>Example request</h4><p>Compare two duty points against the motor curve at 90% efficiency and a 6:1 reduction. Report the limiting speed and margin. List the missing thermal data.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#joint-actuator-sizing">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="actuator-log-identification">
+          <summary><strong>Actuator identification</strong><code>actuator-log-identification</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Separate command delay from gain and friction effects.</p><p class="sample"><b>Synthetic test result</b> Fitted delay is one sample (2 ms), with gain 1.20.</p></div>
+            <div class="request"><h4>Example request</h4><p>Fit delay, gain and friction on the first trajectory only. Validate on the second and identify any parameters with insufficient excitation.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#actuator-log-identification">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="robot-model-parity">
+          <summary><strong>Robot model parity</strong><code>robot-model-parity</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Check whether a CAD export changed mass properties or joint direction.</p><p class="sample"><b>Synthetic test result</b> Both models total 2 kg. Centre of mass, inertia and joint axes match within tolerance.</p></div>
+            <div class="request"><h4>Example request</h4><p>Align the CAD and URDF bodies. Account for units and merged fixed joints, then compare centre of mass, inertia and axis signs.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#robot-model-parity">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="legged-contact-review">
+          <summary><strong>Foot contact timing</strong><code>legged-contact-review</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Locate the first foot to deviate from the gait plan.</p><p class="sample"><b>Synthetic test result</b> Two events match on each leg. All eight timing errors are 0 ms.</p></div>
+            <div class="request"><h4>Example request</h4><p>Align planned and measured contact events on all four legs. Report timing errors in milliseconds and check for swapped leg labels.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#legged-contact-review">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="moveit-plan-triage">
+          <summary><strong>MoveIt planning failures</strong><code>moveit-plan-triage</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Diagnose a failed lift after a successful approach.</p><p class="sample"><b>Synthetic test result</b> The part is attached at lift and absent on approach. Neither stage reports failure.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare planning logs before and after attaching the part. Locate the first failure and distinguish IK, collision and timing problems.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#moveit-plan-triage">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="ros2-runtime-triage">
+          <summary><strong>ROS 2 runtime checks</strong><code>ros2-runtime-triage</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Explain missing messages and transform errors during playback.</p><p class="sample"><b>Synthetic test result</b> Both endpoints use reliable and volatile. No overruns were recorded.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare offered and requested QoS, replay clocks, TF windows and callback periods. Identify the first inconsistency.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#ros2-runtime-triage">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="lio-log-audit">
+          <summary><strong>LiDAR and IMU timing</strong><code>lio-log-audit</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Check inertial coverage of each scan before investigating map drift.</p><p class="sample"><b>Synthetic test result</b> IMU data covers the scan from 10 to 50 ms without any detected gaps.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare scan windows and IMU timestamps. Identify the largest gap and report what the data can establish about synchronization.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#lio-log-audit">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="robot-rl-task-check">
+          <summary><strong>Parallel reset checks</strong><code>robot-rl-task-check</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Catch changes leaking between training environments.</p><p class="sample"><b>Synthetic test result</b> Resetting A left the monitored state of B unchanged.</p></div>
+            <div class="request"><h4>Example request</h4><p>Reset only environment A. Compare observations and actions in B and separate task termination from time limits.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#robot-rl-task-check">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="robot-rl-triage">
+          <summary><strong>Training diagnostics</strong><code>robot-rl-triage</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Investigate rising rewards alongside worsening tracking.</p><p class="sample"><b>Synthetic test result</b> At step 500 the candidate gained 1 reward unit and cut error by 0.05.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare rewards and tracking errors at common steps. Locate the first nonfinite value and propose a single-variable experiment.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#robot-rl-triage">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="robot-policy-parity">
+          <summary><strong>Policy deployment parity</strong><code>robot-policy-parity</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Locate the first discrepancy between training and inference.</p><p class="sample"><b>Synthetic test result</b> All 12 values match across the three stages, four per stage.</p></div>
+            <div class="request"><h4>Example request</h4><p>Replay asymmetric inputs. Compare observations, raw actions and joint targets. Trace the first mismatch to scaling, ordering or clipping.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#robot-policy-parity">Permalink</a><span role="status"></span></div></div>
+          </div></details></div></div><div class="family" data-kind="writing"><div><h3>Writing <small>01</small></h3>
+          <p></p></div><div><details id="original-story-studio">
+          <summary><strong>Short fiction studio</strong><code>original-story-studio</code></summary>
+          <div class="entry"><div><h4>When to use it</h4>
+            <p>Test a story opening in print and in audio.</p></div>
+            <div class="request"><h4>Example request</h4><p>Every day a shop receives a receipt dated tomorrow. Define what each character is hiding. Write a short opening and a 30-second reading script.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#original-story-studio">Permalink</a><span role="status"></span></div></div>
+          </div></details></div></div><div class="family" data-kind="ext"><div><h3>Extensions <small>06</small></h3>
+          <p>I added checks to six existing codex-engineering skills. The descriptions cover my additions.</p></div><div><details id="control-robotics-engineering">
+          <summary><strong>Control loop replay</strong><code>codex-engineering:control-robotics-engineering</code></summary>
+          <div class="entry"><div><h4>My changes</h4>
+            <p>Align estimation, predictive control and actuator limits in one control cycle.</p></div>
+            <div class="request"><h4>Example request</h4><p>Line up estimator, solver and actuator logs. Which stage first missed its deadline?</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#control-robotics-engineering">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="embedded-engineering">
+          <summary><strong>Bus frame tracing</strong><code>codex-engineering:embedded-engineering</code></summary>
+          <div class="entry"><div><h4>My changes</h4>
+            <p>Trace sequence numbers from sampling to consumption to distinguish queueing from packet loss.</p></div>
+            <div class="request"><h4>Example request</h4><p>Decode a frame, check byte order and scale, then find the first queue buildup by sequence number.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#embedded-engineering">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="sensor-instrumentation-engineering">
+          <summary><strong>Force compensation</strong><code>codex-engineering:sensor-instrumentation-engineering</code></summary>
+          <div class="entry"><div><h4>My changes</h4>
+            <p>Separate sensor offset, tool weight and contact force across coordinate frames.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare two unloaded poses and the calibration matrix. Check whether the driver and controller both subtract tool weight.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#sensor-instrumentation-engineering">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="uav-px4-autopilot-engineering">
+          <summary><strong>Flight tracking review</strong><code>codex-engineering:uav-px4-autopilot-engineering</code></summary>
+          <div class="entry"><div><h4>My changes</h4>
+            <p>Compare model assumptions, planned motion and flight tracking on one timeline.</p></div>
+            <div class="request"><h4>Example request</h4><p>Align the reference trajectory with the simulation log. Locate the onset of tracking error and list model parameters to check.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#uav-px4-autopilot-engineering">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="scientific-literature-research">
+          <summary><strong>Reproduction review</strong><code>codex-engineering:scientific-literature-research</code></summary>
+          <div class="entry"><div><h4>My changes</h4>
+            <p>Map paper versions to author code, independent implementations and evaluation conditions.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare two implementations with the paper. Match code revisions, robot geometry and test conditions before comparing results.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#scientific-literature-research">Permalink</a><span role="status"></span></div></div>
+          </div></details><details id="systems-engineering-vv">
+          <summary><strong>Competition rule changes</strong><code>codex-engineering:systems-engineering-vv</code></summary>
+          <div class="entry"><div><h4>My changes</h4>
+            <p>Trace rule revisions and notices to specific acceptance tests.</p></div>
+            <div class="request"><h4>Example request</h4><p>Compare the rules and addendum. Identify changed dimensions, applicable poses and tests to repeat.</p>
+            <div><button type="button" data-copy hidden>Copy request</button>
+            <a href="#systems-engineering-vv">Permalink</a><span role="status"></span></div></div>
+          </div></details></div></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Zheng Liu</span>
+    <a href="https://github.com/rcfansjohnnyliu"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub</a>
+    <a href="#top">Back to top<svg class="icon icon-up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

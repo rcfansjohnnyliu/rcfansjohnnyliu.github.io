@@ -312,3 +312,13 @@ footer a:last-child { margin-left: auto; }
   .figure, dialog[open] { animation: appear .23s ease-out; }
   @keyframes appear { from { opacity: .25; transform: translateY(5px); } }
 }
+
+@media (max-width: 52rem) {
+  nav { gap: 1.25rem; }
+}
+@media (max-width: 45rem) {
+  nav { justify-content: space-between; gap: .4rem; }
+}
+@media (max-width: 22rem) {
+  nav { font-size: .8rem; }
+}

@@ -1,4 +1,4 @@
-"""Generate index.html and en.html with Python 3.10+ and the standard library."""
+"""Generate bilingual home and Skills pages with Python 3.10+ and the standard library."""
 from pathlib import Path
 from html import escape
 from projects import projects, categories
@@ -74,6 +74,7 @@ def page():
         '大学里，我学的是材料科学，也带着航模队设计和试飞无人机。现在，我给轮腿机器人设计连杆、写平衡控制程序，也在研究人形机器人怎样才能更快地学会走路。',
         'I studied materials science and led my university’s model aircraft team, where I designed and flew drones. These days I design linkages and write code to keep wheel-legged robots balanced. I’m also exploring how humanoids can learn to walk with less practice.')
     nav = ''.join(f'<a href="#{k}">{t(v)}</a>' for k,v in [('projects',('项目经历','Projects')),('awards',('成果与荣誉','Recognition')),('about',('关于我','About'))])
+    nav = nav.replace('</a>', '</a><a href="'+t('skills.html','skills-en.html')+'">Skills</a>', 1)
     brief = {'all':('全部','All'), 'robotics':('机器人','Robotics'), 'vision':('无人机','UAVs'), 'materials':('材料','Materials'), 'design':('工程设计','Design')}
     filters = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{str(k=="all").lower()}" aria-label="{t(v)}"><span>{t(v)}</span><span>{t(brief[k])}</span></button>' for k,v in categories.items())
     figures = [
@@ -208,5 +209,8 @@ def page():
 </html>"""
 
 if __name__ == '__main__':
+    from skill_page import skill_page
     for lang, filename in enumerate(['index.html','en.html']):
         (base / filename).write_text(page(),encoding='utf-8',newline='\n')
+        name = t('skills.html', 'skills-en.html')
+        (base / name).write_text(skill_page(page(), lang, site), encoding='utf-8', newline='\n')
