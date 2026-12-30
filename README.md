@@ -28,8 +28,12 @@ Check both pages in the local preview. Commit the generated HTML with the source
 
 ## Skills 作品页
 
-[中文](https://rcfansjohnnyliu.github.io/skills.html) · [English](https://rcfansjohnnyliu.github.io/skills-en.html)
+[个人作品](https://rcfansjohnnyliu.github.io/skills.html) · [English](https://rcfansjohnnyliu.github.io/skills-en.html) · [全部工具](https://rcfansjohnnyliu.github.io/catalog.html) · [公开下载仓库](https://github.com/rcfansjohnnyliu/skills)
 
-编辑 `src/skills.json` 中的双语简介、示例请求与可选的合成样例结果。每项使用稳定的英文标识作为直达链接。扩展项归入 `ext`，只描述自行添加的内容并保留上游名称。执行 `python -B src/build.py` 更新四个静态页面。
+编辑 `src/skills.json` 中的双语简介、示例请求与可选的合成样例结果。每项使用稳定的英文标识作为直达链接。扩展项归入 `ext`，只描述自行添加的内容并保留上游名称。执行 `python -B src/build.py` 更新中英文主页和个人作品页。
+
+个人作品页只列自建技能与个人扩展。按领域选择任务，也可以直接搜索。交互示例可从参数化零件和电机选型的详情打开。单项下载使用 `src/packages.json` 中的 ZIP 数据，解压后可查看文件。
+
+`catalog.html` 是公开技能仓库的独立目录，包含 PCB 等上游工具的使用指南和来源。发布新版下载包时一同更新单项 ZIP、目录以及 `skill-menu.js`，保留各项的固定链接。
 
 `skills.js` 在浏览器本地绘制安装板和扭矩曲线。体积按矩形板减去一个中心孔与四个角孔计算。扭矩示例采用 90% 效率，输出转速为 100 和 200 rpm，标称输出扭矩为 3 和 4 N·m。按减速比换算到电机轴后，对连续扭矩曲线分段线性插值。页面不调用 CAD 软件，也不连接硬件。

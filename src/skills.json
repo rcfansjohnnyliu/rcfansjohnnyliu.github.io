@@ -14,7 +14,19 @@
       "机身质量 8 kg，左右两腿对称支撑，目标是 2 秒内升高 80 mm。比较丝杆与连杆两条路线，列出估算所缺的杆长和效率，给出首件应测的三项数据。",
       "Start with an 8 kg body supported by two legs. Compare ways to lift it 80 mm in 2 s. List missing dimensions and three measurements for the prototype."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "比较丝杆和连杆传动",
+      "Choose a linkage or lead screw"
+    ],
+    "needs": [
+      "要带动的重量、行程、完成时间",
+      "Load, travel and cycle time"
+    ],
+    "topic": "design",
+    "area": "mechanical",
+    "package": "mechanical-design-automation",
+    "tags": "减速 电机 机构选型 机械设计"
   },
   {
     "id": "mechanical-cad-workflow",
@@ -31,7 +43,19 @@
       "根据附件中的装配和新电机图纸制定改型方案。保持安装面和轴线，分别列出改动件、保留项、原生回读和 STEP 复查计划。先不要改文件。",
       "Plan a motor swap from the assembly and drawing. Preserve the mounting face and axis. Identify affected parts and list native and STEP checks."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "换了电机，支架该改哪里？",
+      "Adapt a bracket to a new motor"
+    ],
+    "needs": [
+      "原装配图、新电机图和不能改动的接口",
+      "Assembly, replacement motor and fixed interfaces"
+    ],
+    "topic": "design",
+    "area": "mechanical",
+    "package": "mechanical-cad-workflow",
+    "tags": "改型 装配"
   },
   {
     "id": "product-enclosure-design",
@@ -48,7 +72,19 @@
       "参照附件里电池、线束和收腿姿态，比较侧抽与下抽电池方案。逐处说明谁定位、谁压紧、哪里要留缝，并列出换电时工具的进入方向。",
       "Compare side and bottom battery removal. Identify locating surfaces, fasteners, cable clearance and tool paths with the legs folded."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "设计方便换电池的外壳",
+      "Design a serviceable enclosure"
+    ],
+    "needs": [
+      "外形尺寸、线束位置和拆装动作",
+      "Dimensions, cable locations and service steps"
+    ],
+    "topic": "design",
+    "area": "mechanical",
+    "package": "product-enclosure-design",
+    "tags": "护罩 外观 检修"
   },
   {
     "id": "design-intake",
@@ -65,7 +101,19 @@
       "把附件中的支架资料按版本整理。给每个关键孔标出可信来源、基准和冲突，建议先做哪一步，列出最少需要补测的尺寸。",
       "Sort the bracket drawings and measurements by revision. Record the source and datum for each hole and list the missing measurements."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "确认该用哪一版图纸",
+      "Choose the right drawing revision"
+    ],
+    "needs": [
+      "各版本的图纸、照片或测量值",
+      "Drawing revisions, photos or measurements"
+    ],
+    "topic": "measure",
+    "area": "mechanical",
+    "package": "design-intake",
+    "tags": "建模准备"
   },
   {
     "id": "autonomous-research",
@@ -82,7 +130,19 @@
       "按上传的铭牌核对型号后缀，查原厂安装图与 CAD 下载入口。给出止口、孔距及对应页码，单列相邻型号不可混用的参数。",
       "Match the motor label to the correct flange drawing. Cite the pilot and hole spacing by page and flag dimensions that differ on adjacent models."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "根据铭牌找电机安装图",
+      "Find the correct motor drawing"
+    ],
+    "needs": [
+      "包含完整型号的铭牌照片",
+      "Nameplate with the full model number"
+    ],
+    "topic": "measure",
+    "area": "mechanical",
+    "package": "autonomous-research",
+    "tags": "查型号 图纸 法兰"
   },
   {
     "id": "measured-reconstruction",
@@ -99,7 +159,19 @@
       "按附件的主视图和 A-A 剖面整理轴承座。以底面和定位孔建基准，把标称、实测、公差和推导尺寸分列，标出无法闭合的尺寸链。",
       "Reconstruct the bearing block from the front and section views. Use the bottom and locating hole as datums and flag gaps in the dimension chain."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "对比图纸与实物尺寸",
+      "Compare drawings with measurements"
+    ],
+    "needs": [
+      "标注了尺寸的图纸和测量记录",
+      "Dimensioned drawings and measurements"
+    ],
+    "topic": "measure",
+    "area": "mechanical",
+    "package": "measured-reconstruction",
+    "tags": "抄数 测量"
   },
   {
     "id": "image-to-cad",
@@ -116,7 +188,19 @@
       "面板正面宽 120 mm。用两张附件照片估算开孔中心距，标出用作尺度的边和可见轮廓。深度不明的地方给出补拍角度。",
       "Use the 120 mm panel edge to estimate hole spacing in two photos. Mark reference edges and request an extra view for depth."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "从照片估算安装孔间距",
+      "Measure hole spacing from a photo"
+    ],
+    "needs": [
+      "照片和一个已知的实际长度",
+      "Photos and one known length"
+    ],
+    "topic": "measure",
+    "area": "mechanical",
+    "package": "image-to-cad",
+    "tags": "看图建模 逆向 图片 测量"
   },
   {
     "id": "mesh-to-cad",
@@ -133,7 +217,19 @@
       "分析这份毫米制扫描网格。先恢复主轴，再比较两个轴颈的圆柱拟合，报告覆盖范围和残差，把缺失的倒角保留为待测项。",
       "Fit the main axis and two journals in this mesh in millimetres. Report coverage and residuals. Leave missing chamfers unresolved."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "用扫描网格还原零件",
+      "Rebuild a part from a scan"
+    ],
+    "needs": [
+      "STL、OBJ 或 PLY 网格及其单位",
+      "An STL, OBJ or PLY mesh and its units"
+    ],
+    "topic": "measure",
+    "area": "mechanical",
+    "package": "mesh-to-cad",
+    "tags": "逆向 STL 点云 扫描建模"
   },
   {
     "id": "assembly-layout",
@@ -150,7 +246,19 @@
       "用附件中三个零件的外廓建立布局。以底板中心为原点，给出左右支座的实例位姿，并筛查两个指定姿态下的包围盒重叠。",
       "Place two supports relative to the base centre. Check bounding box overlaps in the two supplied poses and report instance transforms."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "检查装配后会不会碰撞",
+      "Check for assembly interference"
+    ],
+    "needs": [
+      "各零件外形、转轴位置和活动范围",
+      "Part outlines, axes and travel"
+    ],
+    "topic": "design",
+    "area": "mechanical",
+    "package": "assembly-layout",
+    "tags": "空间 干涉"
   },
   {
     "id": "parametric-part-design",
@@ -167,7 +275,19 @@
       "为 80 × 50 × 10 mm 安装板定义 22 mm 中心孔和四个直径 6 mm 的通孔，角孔距相邻两边均为 8 mm。把板宽改成 90 mm，重新计算体积。",
       "Define an 80 × 50 × 10 mm plate with a 22 mm centre bore and four 6 mm through holes 8 mm from each adjacent edge. Increase width to 90 mm and recompute the volume."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "改板宽时保持孔到边的距离",
+      "Keep hole offsets fixed as a plate changes"
+    ],
+    "needs": [
+      "板的尺寸、孔径和边距",
+      "Plate dimensions, bore sizes and edge offsets"
+    ],
+    "topic": "model",
+    "area": "mechanical",
+    "package": "parametric-part-design",
+    "tags": "CAD 参数建模 孔距 打孔"
   },
   {
     "id": "fusion-native-build",
@@ -184,7 +304,19 @@
       "在已批准的 Fusion 作业副本上生成法兰。保存后重新打开，核对孔径、厚度、实体数和实例位置，把未测项目单独列出。",
       "Build a flange in the approved Fusion working copy. Reopen it and verify bore, thickness, solid count and component positions. Flag unmeasured features."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "在 Fusion 里生成可编辑零件",
+      "Build editable Fusion parts"
+    ],
+    "needs": [
+      "已确认的零件尺寸和 Fusion 任务文件",
+      "Approved dimensions and a Fusion task file"
+    ],
+    "topic": "model",
+    "area": "mechanical",
+    "package": "fusion-native-build",
+    "tags": "Fusion360"
   },
   {
     "id": "solidworks-native-build",
@@ -201,7 +333,19 @@
       "按已签发的 SOLIDWORKS 作业生成底座和两个垫块。在交付副本中重开装配，列出零件路径、实例数量、定位偏差和缺失引用。",
       "Build a base with two spacers in a working copy. Reopen the delivered assembly and check references, instance counts and position errors."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "打包不丢引用的 SOLIDWORKS 装配体",
+      "Deliver a SOLIDWORKS assembly with intact links"
+    ],
+    "needs": [
+      "装配任务、模板和目标软件版本",
+      "Assembly task, templates and software version"
+    ],
+    "topic": "model",
+    "area": "mechanical",
+    "package": "solidworks-native-build",
+    "tags": "SW SLDASM"
   },
   {
     "id": "mechanical-verification",
@@ -218,7 +362,19 @@
       "核对附件中支架的版本、外形尺寸、体积和装配位姿。将文件指纹与报告对应起来，指出哪些数值来自预测，哪些来自重开测量。",
       "Compare revision, dimensions, volume and assembly pose. Match each report to the file fingerprint and separate predicted from measured values."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "检查导出模型有没有变形或错位",
+      "Check a model after export"
+    ],
+    "needs": [
+      "设计尺寸、模型版本和测量报告",
+      "Design dimensions, model revisions and measurements"
+    ],
+    "topic": "check",
+    "area": "mechanical",
+    "package": "mechanical-verification",
+    "tags": "STEP 校验"
   },
   {
     "id": "cad-geometry-validation",
@@ -235,7 +391,19 @@
       "按图纸 A、B 基准核对修订前后四个孔的坐标与孔径。将原生重开、STEP 重导入分栏，列出超差值和未测特征。",
       "Check diameters and coordinates for four holes relative to datums A and B. Separate native and STEP measurements. Flag missing or out-of-tolerance results."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "检查改动后哪些孔位超差",
+      "Check hole positions after a revision"
+    ],
+    "needs": [
+      "孔位图、定位基准和允许误差",
+      "Hole pattern, reference datums and tolerances"
+    ],
+    "topic": "check",
+    "area": "mechanical",
+    "package": "cad-geometry-validation",
+    "tags": "验收 孔距 尺寸"
   },
   {
     "id": "review-and-delivery",
@@ -252,7 +420,19 @@
       "检查当前任务的 G1、G2、G3 状态，列出仍有效的模型、图纸和回执。把待审核、未重开与未试装项目分开，不代替我审批。",
       "Check the review stages and list the valid models, drawings and reports. Separate approval, reopening and fit checks that remain open."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "交付前排除过期文件",
+      "Check files before handover"
+    ],
+    "needs": [
+      "各版图纸、模型和审批记录",
+      "Drawing versions, models and approvals"
+    ],
+    "topic": "check",
+    "area": "mechanical",
+    "package": "review-and-delivery",
+    "tags": "打包"
   },
   {
     "id": "joint-actuator-sizing",
@@ -272,7 +452,19 @@
     "sample": [
       "在两处工况中，第二点只剩 0.059 N·m 连续余量。热状态尚未验证。",
       "The second point has 0.059 N·m of continuous margin. Thermal behaviour is unverified."
-    ]
+    ],
+    "task": [
+      "这台电机能带动关节吗？",
+      "Can this motor drive the joint?"
+    ],
+    "needs": [
+      "关节负载和电机的转速扭矩曲线",
+      "Joint duty cycle and motor torque curve"
+    ],
+    "topic": "actuator",
+    "area": "robot",
+    "package": "joint-actuator-sizing",
+    "tags": "电机选型 力矩 负载"
   },
   {
     "id": "actuator-log-identification",
@@ -292,7 +484,19 @@
     "sample": [
       "拟合时延为 1 个采样点（2 ms），增益为 1.20。",
       "Fitted delay is one sample (2 ms), with gain 1.20."
-    ]
+    ],
+    "task": [
+      "电机响应总慢半拍，慢在哪里？",
+      "Find the cause of a slow motor response"
+    ],
+    "needs": [
+      "带时间的指令、转速和扭矩记录",
+      "Timestamped commands, speed and torque"
+    ],
+    "topic": "actuator",
+    "area": "robot",
+    "package": "actuator-log-identification",
+    "tags": "时延"
   },
   {
     "id": "robot-model-parity",
@@ -312,7 +516,19 @@
     "sample": [
       "两组总质量均为 2 kg，质心、惯量和关节轴均在设定公差内。",
       "Both models total 2 kg. Centre of mass, inertia and joint axes match within tolerance."
-    ]
+    ],
+    "task": [
+      "定位仿真模型的重心和转向差异",
+      "Check mass and axis changes after import"
+    ],
+    "needs": [
+      "原始和导出模型的质量、关节参数",
+      "Body and joint data from both models"
+    ],
+    "topic": "sim",
+    "area": "robot",
+    "package": "robot-model-parity",
+    "tags": "URDF"
   },
   {
     "id": "legged-contact-review",
@@ -332,7 +548,19 @@
     "sample": [
       "四条腿各对齐两个事件，8 次时间差均为 0 ms。",
       "Two events match on each leg. All eight timing errors are 0 ms."
-    ]
+    ],
+    "task": [
+      "定位机器人走路拖脚的原因",
+      "Find which foot lands late"
+    ],
+    "needs": [
+      "计划触地时刻和各脚受力记录",
+      "Planned contacts and foot force logs"
+    ],
+    "topic": "motion",
+    "area": "robot",
+    "package": "legged-contact-review",
+    "tags": "步态"
   },
   {
     "id": "moveit-plan-triage",
@@ -352,7 +580,19 @@
     "sample": [
       "接近时夹具为空，抬升时已附着工件。两个阶段都未观察到失败。",
       "The part is attached at lift and absent on approach. Neither stage reports failure."
-    ]
+    ],
+    "task": [
+      "抓住零件却抬不起来，问题出在哪？",
+      "Diagnose a failed robotic lift"
+    ],
+    "needs": [
+      "规划日志和各阶段的场景记录",
+      "Planning logs and scene snapshots"
+    ],
+    "topic": "motion",
+    "area": "robot",
+    "package": "moveit-plan-triage",
+    "tags": "MoveIt"
   },
   {
     "id": "ros2-runtime-triage",
@@ -372,7 +612,19 @@
     "sample": [
       "两端的策略均为 reliable 和 volatile，未记录到周期超时。",
       "Both endpoints use reliable and volatile. No overruns were recorded."
-    ]
+    ],
+    "task": [
+      "能看到设备却收不到 ROS 2 消息",
+      "Diagnose missing ROS 2 messages"
+    ],
+    "needs": [
+      "通信设置、回放时钟和运行日志",
+      "Endpoint configuration, clocks and runtime logs"
+    ],
+    "topic": "sensors",
+    "area": "hardware",
+    "package": "ros2-runtime-triage",
+    "tags": "ROS2"
   },
   {
     "id": "lio-log-audit",
@@ -392,7 +644,19 @@
     "sample": [
       "扫描窗口为 10 至 50 ms，IMU 覆盖完整，窗口内未检出空窗。",
       "IMU data covers the scan from 10 to 50 ms without any detected gaps."
-    ]
+    ],
+    "task": [
+      "解决雷达转弯时的点云重影",
+      "Investigate double walls in LiDAR scans"
+    ],
+    "needs": [
+      "雷达扫描时间和惯性传感器记录",
+      "Scan and IMU timestamps"
+    ],
+    "topic": "sensors",
+    "area": "hardware",
+    "package": "lio-log-audit",
+    "tags": "激光雷达 IMU 同步"
   },
   {
     "id": "robot-rl-task-check",
@@ -412,7 +676,19 @@
     "sample": [
       "重置环境 A 后，环境 B 的观测与动作未发生意外变化。",
       "Resetting A left the monitored state of B unchanged."
-    ]
+    ],
+    "task": [
+      "重置一个环境为什么影响其他环境？",
+      "Detect unintended resets in parallel training"
+    ],
+    "needs": [
+      "重置前后的观测与动作",
+      "Observations and actions around the reset"
+    ],
+    "topic": "sim",
+    "area": "robot",
+    "package": "robot-rl-task-check",
+    "tags": "强化学习"
   },
   {
     "id": "robot-rl-triage",
@@ -432,7 +708,19 @@
     "sample": [
       "第 500 步，候选组比基线奖励高 1、误差低 0.05。",
       "At step 500 the candidate gained 1 reward unit and cut error by 0.05."
-    ]
+    ],
+    "task": [
+      "训练分数提高，动作却越来越差",
+      "Investigate rising rewards and worse tracking"
+    ],
+    "needs": [
+      "两次训练的曲线和评估记录",
+      "Training and evaluation logs from two runs"
+    ],
+    "topic": "sim",
+    "area": "robot",
+    "package": "robot-rl-triage",
+    "tags": "强化学习"
   },
   {
     "id": "robot-policy-parity",
@@ -452,7 +740,19 @@
     "sample": [
       "三个阶段各比较 4 个数值，12 个数值均一致。",
       "All 12 values match across the three stages, four per stage."
-    ]
+    ],
+    "task": [
+      "找出仿真正常、上机偏航的原因",
+      "Trace drift after policy deployment"
+    ],
+    "needs": [
+      "同一组输入在训练端和部署端的输出",
+      "Outputs from training and deployment for identical inputs"
+    ],
+    "topic": "sim",
+    "area": "robot",
+    "package": "robot-policy-parity",
+    "tags": "ONNX 部署"
   },
   {
     "id": "original-story-studio",
@@ -469,7 +769,19 @@
       "写一段原创故事。旧货店每天收到一张明天开的收据。设定店主和送货员各自隐瞒的事实，给出 300 字开篇和 30 秒有声版。",
       "Every day a shop receives a receipt dated tomorrow. Define what each character is hiding. Write a short opening and a 30-second reading script."
     ],
-    "sample": null
+    "sample": null,
+    "task": [
+      "把同一个悬念写成短篇和有声开场",
+      "Turn one premise into a story and an audio script"
+    ],
+    "needs": [
+      "一句设定和主要人物的关系",
+      "A premise and character relationships"
+    ],
+    "topic": "other",
+    "area": "research",
+    "package": "original-story-studio",
+    "tags": ""
   },
   {
     "id": "control-robotics-engineering",
@@ -485,7 +797,19 @@
     "prompt": [
       "把同一次回放的估计、求解与执行记录按时间排齐。哪一段最先错过截止时间？",
       "Line up estimator, solver and actuator logs. Which stage first missed its deadline?"
-    ]
+    ],
+    "task": [
+      "查出控制循环哪一步先超时",
+      "Find the first late control stage"
+    ],
+    "needs": [
+      "估计、求解和执行时间记录",
+      "Estimation, solver and actuation timestamps"
+    ],
+    "topic": "motion",
+    "area": "robot",
+    "package": "control-loop-replay",
+    "tags": "MPC 控制器"
   },
   {
     "id": "embedded-engineering",
@@ -501,7 +825,19 @@
     "prompt": [
       "从这段总线记录抽一帧，核对字节序和比例，再按序号找出第一次积压。",
       "Decode a frame, check byte order and scale, then find the first queue buildup by sequence number."
-    ]
+    ],
+    "task": [
+      "区分总线丢包和数据积压",
+      "Distinguish bus drops from queueing"
+    ],
+    "needs": [
+      "带序号的总线报文和接收记录",
+      "Numbered bus frames and receive logs"
+    ],
+    "topic": "sensors",
+    "area": "hardware",
+    "package": "robot-bus-trace",
+    "tags": "CAN 嵌入式 丢包"
   },
   {
     "id": "sensor-instrumentation-engineering",
@@ -517,7 +853,19 @@
     "prompt": [
       "对照两组空载姿态和标定矩阵，检查驱动与控制端是否重复扣除了工具自重。",
       "Compare two unloaded poses and the calibration matrix. Check whether the driver and controller both subtract tool weight."
-    ]
+    ],
+    "task": [
+      "排查力传感器的空载读数",
+      "Explain force readings with no load"
+    ],
+    "needs": [
+      "工具重量、标定数据和空载读数",
+      "Tool weight, calibration and unloaded readings"
+    ],
+    "topic": "sensors",
+    "area": "hardware",
+    "package": "force-compensation-review",
+    "tags": "标定"
   },
   {
     "id": "uav-px4-autopilot-engineering",
@@ -533,7 +881,19 @@
     "prompt": [
       "对齐参考轨迹和仿真日志，标出跟踪误差首次放大的时刻，列出需要核对的模型参数。",
       "Align the reference trajectory with the simulation log. Locate the onset of tracking error and list model parameters to check."
-    ]
+    ],
+    "task": [
+      "无人机什么时候开始偏航？",
+      "Locate the start of a flight deviation"
+    ],
+    "needs": [
+      "计划航线与仿真飞行日志",
+      "Reference path and simulation logs"
+    ],
+    "topic": "motion",
+    "area": "robot",
+    "package": "flight-tracking-review",
+    "tags": "PX4 飞控"
   },
   {
     "id": "scientific-literature-research",
@@ -549,7 +909,19 @@
     "prompt": [
       "给出论文和两个实现，按代码版本、机器人结构与评测场景列出可比较的结果。",
       "Compare two implementations with the paper. Match code revisions, robot geometry and test conditions before comparing results."
-    ]
+    ],
+    "task": [
+      "判断两份论文复现结果能不能直接比",
+      "Check whether two reproductions are comparable"
+    ],
+    "needs": [
+      "论文、代码版本和实验条件",
+      "Paper, code versions and test conditions"
+    ],
+    "topic": "other",
+    "area": "research",
+    "package": "robot-reproduction-review",
+    "tags": ""
   },
   {
     "id": "systems-engineering-vv",
@@ -565,6 +937,18 @@
     "prompt": [
       "比较两版赛规和补充公告。列出尺寸限制变化、适用姿态和要重做的检查。",
       "Compare the rules and addendum. Identify changed dimensions, applicable poses and tests to repeat."
-    ]
+    ],
+    "task": [
+      "赛规更新后，哪些项目要重新验收？",
+      "Find which tests a rule change affects"
+    ],
+    "needs": [
+      "两版规则及补充通知",
+      "Rule revisions and notices"
+    ],
+    "topic": "other",
+    "area": "research",
+    "package": "competition-rules-review",
+    "tags": ""
   }
 ]

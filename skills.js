@@ -166,6 +166,7 @@ function refresh(){
 }
 function select(id){
   mode=id;
+  if(!one('#workbench').hidden)sessionStorage.setItem('skillDemo',id);
   all('[data-mode]').forEach(btn=>{
     const active=btn.dataset.mode===id;
     btn.setAttribute('aria-pressed',active);
@@ -183,48 +184,5 @@ one('#reset').onclick=()=>{
   if(mode==='cad')topView=false;
   refresh();
 };
-one('#workbench').hidden=one('.fine').hidden=false;
 new ResizeObserver(draw).observe(canvas);
-refresh();
-
-const search=one('#query'),lang=one('#language'),target=lang.getAttribute('href');
-function filter(kind){
-  const q=search.value.trim().toLowerCase();
-  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===kind));
-  for(const section of all('.family')){
-    const extended=section.dataset.kind==='ext';
-    const include=kind==='all'||(kind==='ext')===extended;
-    let count=0;
-    for(const row of section.querySelectorAll('details')){
-      row.hidden=!include||!row.textContent.toLowerCase().includes(q);
-      if(!row.hidden)count++;
-    }
-    section.hidden=count===0;
-    section.querySelector('small').textContent=String(count).padStart(2,'0');
-  }
-  one('#none').hidden=!!one('.family:not([hidden])');
-}
-function jump(){
-  const current=document.getElementById(location.hash.slice(1));
-  if(current?.matches('details')){
-    search.value='';filter('all');current.open=true;
-    requestAnimationFrame(()=>current.scrollIntoView({block:'start',behavior:'instant'}));
-  }
-  lang.href=target+(current?location.hash:'');
-}
-one('.find').hidden=false;
-all('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
-search.oninput=()=>filter(one('[data-filter][aria-pressed=true]').dataset.filter);
-window.addEventListener('hashchange',jump);
-jump();
-if(navigator.clipboard?.writeText)for(const b of all('[data-copy]')){
-  b.hidden=false;
-  b.onclick=async()=>{
-    const s=b.parentElement.querySelector('span');
-    try{
-      await navigator.clipboard.writeText(b.closest('.request').querySelector('p').textContent);
-      s.textContent=t('已复制','Copied');
-    }catch{ s.textContent=t('请选中文字复制','Select the text to copy') }
-    setTimeout(()=>s.textContent='',2400);
-  };
-}
+window.showExample=id=>select(id==='drive'?'drive':'cad');

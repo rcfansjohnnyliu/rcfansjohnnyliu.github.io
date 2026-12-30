@@ -18,46 +18,45 @@ def skill_page(home, lang, site):
     header = header.replace(f'id="language" href="{t("en.html","index.html")}"', f'id="language" href="{other}"')
     footer = home[home.index('<footer'):home.index('</footer>')+9]
     title = t('Skills 作品展示 · 刘正', 'Skills · Zheng Liu')
-    intro = t('我把设计和调试中常做的检查整理成 AI 工作流。试着改一改安装板孔径，或找出关节扭矩余量最小的工况。',
+    intro = t('按使用场景选择并下载我的机械设计、机器人调试、研究和写作技能。',
               'From mounting holes to joint torque, these are the AI workflows I use to check designs and debug robots.')
-    groups = {'cad':t('机械设计与 CAD','Mechanical design & CAD'), 'robot':t('机器人调试','Robotics'),
-              'writing':t('创意写作','Writing'), 'ext':t('二次开发','Extensions')}
-    nf = sum(r['group'] == 'ext' for r in data)
-    def choice(key, label, count):
-        return f'<button type="button" data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label} <span>{count}</span></button>'
-    filters = choice('all',t('全部','All'),len(data)) + choice('own',t('个人自建','My workflows'),len(data)-nf) + choice('ext',groups['ext'],nf)
-
-    def entry(r):
-        name, kind = r['id'],r['group']
-        extension = kind == 'ext'
-        summary, label, prompt = [escape(r[k][lang]) for k in ('summary','title','prompt')]
-        sample = ''
-        if r.get('sample'):
-            sample = f'<p class="sample"><b>{t("合成样例运行结果","Synthetic test result")}</b> {escape(r["sample"][lang])}</p>'
-        link = ''
-        if name in ('parametric-part-design','joint-actuator-sizing'):
-            link = f'<a href="#workbench" data-open="{("cad" if kind=="cad" else "drive")}">{t("打开交互示例","Open interactive example")} ↑</a>'
-        source = 'codex-engineering:' + name if extension else name
-        return f"""<details id="{name}">
-          <summary><strong>{label}</strong><code>{source}</code></summary>
-          <div class="entry"><div><h4>{t('我的改动','My changes') if extension else t('适用场景','When to use it')}</h4>
-            <p>{summary}</p>{sample}{link}</div>
-            <div class="request"><h4>{t('示例请求','Example request')}</h4><p>{prompt}</p>
-            <div><button type="button" data-copy hidden>{t('复制示例','Copy request')}</button>
-            <a href="#{name}">{t('直达链接','Permalink')}</a><span role="status"></span></div></div>
-          </div></details>"""
-
-    blocks = ''
-    for key,label in groups.items():
-        part = [r for r in data if r['group']==key]
-        notes = {'ext':t('我在 codex-engineering 的六个现有技能中加入了专项检查。下方只介绍我补充的部分。',
-                         'I added checks to six existing codex-engineering skills. The descriptions cover my additions.'),
-                 'robot':t('这些离线检查器的选题参考了 LocoWiki。下方结果来自合成输入。','LocoWiki informed the choice of topics for these offline checkers. Results use synthetic inputs.'),
-                 'cad':t('从 CAD Engineering Agent 的任务分解、原生建模到交付复核，以及单独的外壳设计流程。',
-                         'Workflows for CAD Engineering Agent, from task planning to native builds and verification, plus enclosure design.')}
-        note = notes.get(key,'').replace('LocoWiki','<a href="https://github.com/LocoWiki/LocoWiki/tree/646fad790c1a9e5990bd6a8ae722c7370ec9feff">LocoWiki</a>')
-        blocks += f"""<div class="family" data-kind="{key}"><div><h3>{label} <small>{len(part):02}</small></h3>
-          <p>{note}</p></div><div>{''.join(map(entry,part))}</div></div>"""
+    catalog = {
+        'mechanical': (('机械与 CAD','Mechanical design & CAD'),('量尺寸、画零件、检查装配','Measure, model and check assemblies'), {
+            'measure':(('从照片、扫描件或图纸量尺寸','Recover dimensions'),('估孔距、比实测、查安装图','Photos, scans, drawings and motor specs')),
+            'design':(('设计机构、支架与外壳','Plan a mechanism or enclosure'),('选传动、看干涉、留拆装空间','Compare drives and check clearances')),
+            'model':(('生成可编辑的三维模型','Build editable parts'),('参数化零件、Fusion 和 SOLIDWORKS','Parametric parts, Fusion and SOLIDWORKS')),
+            'check':(('复查尺寸和交付文件','Inspect before delivery'),('查孔位、比版本、整理交付包','Hole checks, exports and file versions'))}),
+        'robot': (('机器人与控制','Robotics & control'),('选电机、查运动异常、对比仿真和实机','Size motors and diagnose motion or simulation issues'), {
+            'actuator':(('挑选和测试电机','Choose and test motors'),('看扭矩余量，查动作延迟','Check torque margin and lag')),
+            'motion':(('排查运动异常','Diagnose motion issues'),('走路拖脚、抓取失败、航线偏差','Late contacts, failed lifts and path drift')),
+            'sim':(('核对仿真、训练与部署','Check simulation and deployment'),('查模型差异、训练波动和部署偏航','Model differences, training and drift'))}),
+        'hardware': (('传感器与通信','Sensors & communications'),('查消息丢失、测力漂移、点云重影','Investigate missing messages, force offsets or LiDAR timing'),{'sensors':(('',''),('',''))}),
+        'research': (('研究与写作','Research & writing'),('比论文复现结果、核对赛规、写短篇','Compare papers, review rules or write a story'),{'other':(('',''),('',''))})
+    }
+    areas={a:dict(title=t(*title_),desc=t(*desc),topics={k:dict(title=t(*v[0]),desc=t(*v[1])) for k,v in topics.items()}) for a,(title_,desc,topics) in catalog.items()}
+    packs=json.loads(Path(__file__).with_name('packages.json').read_text('utf8'))
+    cards=[]
+    assert set(packs)=={r['id'] for r in data}
+    for r in data:
+        name=r['id']
+        added=r['group']=='ext'
+        install=t('解压后，将同名文件夹放进项目的 .agents/skills/ 目录。用 Codex 重新打开项目，提供上面的材料，再发送示例。','Unzip the folder into .agents/skills/ in your project. Reopen the project in Codex, attach the inputs and try the example.')
+        card={k:r[k] for k in ('id','area','topic','tags','package')}
+        if r['area']=='mechanical' and name!='product-enclosure-design':
+            install+=t(' 执行建模命令还需配置 CAD 运行环境。',' CAD commands require the additional runtime.')
+            card['runtime']='https://github.com/rcfansjohnnyliu/skills/blob/main/README_M2.md'
+        card.update(packs[name])
+        card.update(title=r['title'][lang],task=r['task'][lang],input=r['needs'][lang],
+                    name=('codex-engineering:' if added else '')+name,kind='extension' if added else 'self',
+                    benefit=r['summary'][lang],prompt=r['prompt'][lang],install=install,
+                    sample=(r.get('sample') or ['',''])[lang],loco=r['group'] in ('robot','ext'),
+                    link='https://github.com/rcfansjohnnyliu/skills/tree/main/.agents/skills/'+r['package'],
+                    credit=t('个人自建','My workflow'))
+        cards.append(card)
+    script_data=json.dumps(dict(areas=areas,items=cards),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    menu=Path(__file__).with_name('menu.html').read_text('utf8')
+    extra='<a href="catalog.html#pcb">'+t('PCB 与电子工具 →','PCB & electronics (中文) →')+'</a><a href="catalog.html">'+t('浏览全部工具 →','All tools (中文) →')+'</a><a href="https://github.com/rcfansjohnnyliu/skills">GitHub ↗</a>'
+    menu=menu.replace('%%SEARCH%%',t('搜索技能','Search skills')).replace('%%HINT%%',t('搜任务，例如孔距、电机、写故事','Search tasks, e.g. motor or CAD')).replace('%%EXTRA%%',extra)
 
     def slider(id_, label, low, high, value, unit):
         return f"""<label>{label}<output for="{id_}">{value}{unit}</output>
@@ -83,13 +82,14 @@ def skill_page(home, lang, site):
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="skills.css">
   <script src="skills.js" defer></script>
+  <script src="skill-menu.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#library">{t('跳到作品目录','Skip to the library')}</a>
   {header}
   <main class="wrap">
-    <div class="s-intro"><div><h1>Skills</h1><p>{intro}</p></div>
-      <a href="#library">{t('浏览全部','Browse all')} {len(data)} {t('项','workflows')} ↓</a></div>
+    {menu}
+    <script id="skill-data" type="application/json">{script_data}</script>
     <div id="workbench" hidden>
       <div class="switch"><div role="group" aria-label="{t('交互示例','Interactive examples')}">
         <button data-mode="cad" aria-pressed="true">{t('参数化设计','Part design')}</button>
@@ -113,14 +113,6 @@ def skill_page(home, lang, site):
     </div>
     <p class="fine" hidden>{t('浏览器交互示例采用合成参数。几何与扭矩在本地计算，未做热验证或实机测试。',
         'Interactive browser examples use synthetic inputs. Geometry and torque are calculated locally. Thermal and hardware tests are outside the demo.')}</p>
-    <section id="library">
-      <h2>{t('作品目录','Skill library')}</h2>
-      <p>{t('展开条目查看用途和示例。启用相应技能后，提供示例中提到的资料，再发送请求。','Open a workflow to see an example. Enable the corresponding skill and attach the referenced files before sending the request.')}</p>
-      <div class="find" hidden><div class="picks" role="group" aria-label="{t('作品来源','Origin')}">{filters}</div>
-        <input type="search" id="query" aria-label="{t('搜索作品','Search workflows')}" placeholder="{t('搜索名称、用途或关键词','Search workflows')}"></div>
-      <p id="none" role="status" hidden>{t('没有匹配的作品。请换个关键词或选择全部。','No matches. Try a different keyword or select All.')}</p>
-      {blocks}
-    </section>
   </main>
   {footer}
 </body>
