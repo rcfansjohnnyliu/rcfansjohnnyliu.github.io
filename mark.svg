@@ -1,3 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" fill="#174eeb">
-  <path d="M8 3h23l-4 7L11 24h9l-4 7H0l4-7 16-14H4zM35 3h8L31 24h11l-4 7H19z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 66 196 124" fill="url(#light)">
+  <title>Zheng Liu · ZL</title>
+  <defs>
+    <linearGradient id="light" x1="0" y1="0" x2=".46" y2="1">
+      <stop offset="0" stop-color="#5cdeff"/>
+      <stop offset="0.26" stop-color="#168bff"/>
+      <stop offset="0.48" stop-color="#1439ed"/>
+      <stop offset="0.58" stop-color="#234cfa"/>
+      <stop offset="0.61" stop-color="#2ab4fa"/>
+      <stop offset="0.78" stop-color="#1442f0"/>
+      <stop offset="1" stop-color="#1222be"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(128 128) scale(1.1) translate(-81 -50)">
+    <path d="M4 21 Q1 21 3.2 18.8 L19 3 Q22 0 26 0 H95 C106 0 109.5 10 102 17.5 L42 77.5 Q40.5 79 43 79 H77 Q80 79 78 81 L62 97 Q59 100 55 100 H9 C-2 100 -5.5 90 2 82.5 L62 22.5 Q63.5 21 61 21 Z"/>
+    <path d="M125.2 4 Q127 0 131 0 H151 Q154 0 152.65 3 L119.8 76 Q118.45 79 122 79 H164 Q167 79 165 81 L149 97 Q146 100 142 100 H85 Q82 100 83.35 97 Z"/>
+  </g>
 </svg>
