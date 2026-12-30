@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/en.html">
   <meta property="og:title" content="Zheng Liu 刘正 · Robotics · Flight · Materials">
   <meta property="og:description" content="Zheng Liu’s projects span mechanism design, embedded control, robot learning and deployment, UAV tracking, CAD reconstruction and heat transfer in composites.">
-  <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/balance.webp">
+  <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/wheel/s-face.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=7">
@@ -43,16 +43,16 @@
             <a class="secondary" href="mailto:johnny_liu020908@163.com"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Email me</a>
           </div>
         </div>
-        <div class="showcase" role="group" aria-label="Project concept renders">
-          <div class="stage"><div class="figure" data-title="Wheel-legged robot">
-              <a class="model" href="#wheel" aria-label="Wheel-legged robot · Open project"><img src="images/balance.webp" alt="Wheel-legged robot · Concept render" fetchpriority="high"></a>
-            </div><div class="figure" data-title="Tracking UAV" hidden>
+        <div class="showcase" role="group" aria-label="Project views">
+          <div class="stage"><div class="figure" data-title="Wheel-legged robot · R5" data-kind="CAD render">
+              <a class="model" href="#wheel" aria-label="Wheel-legged robot · R5 · Open project"><img src="images/wheel/s-face.webp" alt="Wheel-legged robot · R5 · CAD render" fetchpriority="high"></a>
+            </div><div class="figure" data-title="Tracking UAV" data-kind="Concept" hidden>
               <a class="model" href="#uav" aria-label="Tracking UAV · Open project"><img src="images/vision.webp" alt="Tracking UAV · Concept render" loading="lazy"></a>
-            </div><div class="figure" data-title="Boron nitride lattice" hidden>
+            </div><div class="figure" data-title="Boron nitride lattice" data-kind="Concept" hidden>
               <a class="model" href="#epoxy" aria-label="Boron nitride lattice · Open project"><img src="images/bn.webp" alt="Boron nitride lattice · Concept render" loading="lazy"></a>
             </div></div>
           <div class="controls">
-            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">Wheel-legged robot</span><span class="concept">Concept</span></div>
+            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">Wheel-legged robot · R5</span><span class="concept">CAD render</span></div>
             <div class="arrows" hidden>
               <button type="button" data-direction="-1" aria-label="Previous illustration"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
               <button type="button" data-direction="1" aria-label="Next illustration"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -120,17 +120,17 @@
     </details>
     <details class="project" id="wheel" data-group="robotics">
       <summary aria-labelledby="wheel-name" aria-describedby="wheel-lead">
-        <span class="art wheel"><img loading="lazy" src="images/joints.webp" alt=""><span class="field">Motion control</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-        <span class="title" id="wheel-name">Wheel-legged robot control</span>
-        <span class="summary" id="wheel-lead">I designed serial and parallel legs, then tuned balance on a five-bar prototype. Time in torque saturation fell from 77.3% to 6.7%.</span>
+        <span class="art wheel"><img loading="lazy" src="images/wheel/m-final.webp" alt=""><span class="field">Robotics</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+        <span class="title" id="wheel-name">Wheel-legged robots</span>
+        <span class="summary" id="wheel-lead">A brace I added to the hip blocked a squat. Follow three wheel-legged designs through the changes that came out of each check.</span>
       </summary>
       <article>
-        <p class="eyebrow">Motion control</p>
-        <h2 id="wheel-heading">Wheel-legged robot control</h2>
-        <p class="meta">Mechanical design · Simulation · Hardware deployment</p>
-        <ul class="tags"><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul>
-        <h3>How can a robot balance while changing leg length?</h3>
-        <p>I designed belt-driven hips and four-bar knee linkages for the serial legs. The parallel version uses four servos for two five-bar legs and an independent hub motor for each wheel.</p><p>I compared bracket ribs in nonlinear FEA. Under 30 N with four fixed mounting holes, dual longitudinal ribs reduced peak deflection from 7.6 to 3.3 mm. Adding board standoffs changed the preferred layout.</p><p>In MuJoCo I closed the five-bar linkage and checked wheel centers against CAD. Inverse kinematics and a 1 kHz joint PD loop tracked wheel targets. I ran a short PPO training trial in Gymnasium with PyTorch.</p><p>I implemented Linux CAN on a KICKPI K7C (RK3576) and integrated motors, bus servos, an IMU and an ELRS receiver. I tuned a five-state variable-leg-length LQR with Kalman filtering and inverse kinematics for standing up, height adjustment, differential steering and jumping.</p><p>After calibrating the IMU and identifying actuator dynamics, I deployed policy inference at 50 Hz using ONNX Runtime. Rescheduling sensor reads brought control-loop latency down to 10 ms.</p>
+        <p class="eyebrow">Robotics</p>
+        <h2 id="wheel-heading">Wheel-legged robots</h2>
+        <p class="meta">Parallel servos · Serial servos · Serial motors</p>
+        <ul class="tags"><li>SOLIDWORKS</li><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul><div class="journal"><a href="wheel-en.html">Read the design journal →</a><div><a href="wheel-en.html#parallel">Parallel servos ↗</a><a href="wheel-en.html#servo">Serial servos ↗</a><a href="wheel-en.html#motor">Serial motors ↗</a></div></div>
+        <h3>How did the five-bar prototype learn to balance?</h3>
+        <p>The hardware results below belong to the five-bar prototype. Each design in the journal has its own validation history.</p><p>In MuJoCo I closed the five-bar linkage and checked wheel centers against CAD. Inverse kinematics and a 1 kHz joint PD loop tracked wheel targets. I ran a short PPO training trial in Gymnasium with PyTorch.</p><p>I implemented Linux CAN on a KICKPI K7C (RK3576) and integrated motors, bus servos, an IMU and an ELRS receiver. I tuned a five-state variable-leg-length LQR with Kalman filtering and inverse kinematics for standing up, height adjustment, differential steering and jumping.</p><p>After calibrating the IMU and identifying actuator dynamics, I deployed policy inference at 50 Hz using ONNX Runtime. Rescheduling sensor reads brought control-loop latency down to 10 ms.</p>
 <figure class="plot"><figcaption>Hardware · Time in torque saturation <strong></strong></figcaption><div class="measure"><span>Before</span><div aria-hidden="true"><i style="width:100.00%"></i></div><b>77.3%</b></div><div class="measure"><span>After</span><div aria-hidden="true"><i style="width:8.67%"></i></div><b>6.7%</b></div></figure>
         <p class="footnote">After damping wheel-speed feedback oscillations, the robot held pitch within ±0.1° while standing still.</p>
       </article>
@@ -170,7 +170,7 @@
       </article>
     </details>
       </div>
-      <p class="art-note">Illustrations are conceptual 3D renders.</p>
+      <p class="art-note">Wheel-legged robots are rendered from CAD assemblies. Other illustrations are concept renders.</p>
       <div class="earlier">
         <h3>Earlier projects &amp; team experience</h3>
         <details class="row" data-group="vision" id="flight"><summary><time>2023 – 2024</time><span>Model aircraft club and flight team</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>As club president and flight team captain, I led aircraft design, hardware troubleshooting and flight tests. I worked on airframe design and flight-controller tuning for the fixed-wing team and piloted the electric glider.</p></details><details class="row" data-group="robotics" id="pipe"><summary><time>2023.05</time><span>Inchworm pipe inspection robot</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>I designed a segmented inchworm drive, selected control electronics and tuned actuator timing on the prototype. This key project of the National Undergraduate Innovation Program passed its final review in May 2023.</p></details><details class="row" data-group="vision" id="delivery"><summary><time>2023</time><span>Delivery drone and robotic arm</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>As project lead and pilot of the first crew, I designed, built and tested the airframe and robotic arm for delivery tasks. Our team won first prize in the intelligent delivery drone event at the Hebei Engineering Practice and Innovation Competition.</p></details><details class="row" data-group="vision" id="survey"><summary><time>2022</time><span>Road survey UAV and charging dock</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>I designed the survey aircraft structure and helped integrate hardware and software interfaces for the automatic charging dock. The project won first prize in the Hebei Innovation Methods Competition and silver in the provincial Internet Plus competition.</p></details><details class="row" data-group="design" id="chassis"><summary><time>2021 – 2024</time><span>Student workshop and robot chassis</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>I led the student innovation workshop and served as deputy mechanical lead on the robotics team, where I helped design the first-generation chassis.</p></details>

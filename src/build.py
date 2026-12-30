@@ -1,4 +1,4 @@
-"""Generate bilingual home and Skills pages with Python 3.10+ and the standard library."""
+"""Generate bilingual home, project and Skills pages with Python 3.10+ and the standard library."""
 from pathlib import Path
 from html import escape
 from projects import projects, categories
@@ -38,6 +38,12 @@ def project(p):
     title = t(p['title'])
     tags = ''.join(f'<li>{escape(s)}</li>' for s in p['tags'])
     notes = ''.join(f'<p>{t(para)}</p>' for para in p['body'])
+    journal = ''
+    if pid == 'wheel':
+        from wheel_story import routes
+        story = t('wheel.html', 'wheel-en.html')
+        links = ''.join(f'<a href="{story}#{key}">{t(*label)} ↗</a>' for key, label in routes.items())
+        journal = f'<div class="journal"><a href="{story}">{t("阅读完整研发历程", "Read the design journal")} →</a><div>{links}</div></div>'
     charts = ''.join(chart(*c) for c in p.get('charts',[]))
     return f"""
     <details class="project" id="{pid}" data-group="{p['category']}">
@@ -50,7 +56,7 @@ def project(p):
         <p class="eyebrow">{t(p['field'])}</p>
         <h2 id="{pid}-heading">{title}</h2>
         <p class="meta">{t(p['note'])}</p>
-        <ul class="tags">{tags}</ul>
+        <ul class="tags">{tags}</ul>{journal}
         <h3>{t(p['question'])}</h3>
         {notes}
 {charts}
@@ -78,15 +84,15 @@ def page():
     brief = {'all':('全部','All'), 'robotics':('机器人','Robotics'), 'vision':('无人机','UAVs'), 'materials':('材料','Materials'), 'design':('工程设计','Design')}
     filters = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{str(k=="all").lower()}" aria-label="{t(v)}"><span>{t(v)}</span><span>{t(brief[k])}</span></button>' for k,v in categories.items())
     figures = [
-        ('balance','wheel',('轮腿机器人','Wheel-legged robot')),
+        ('wheel/s-face','wheel',('轮腿机器人 · R5','Wheel-legged robot · R5')),
         ('vision','uav',('视觉跟随无人机','Tracking UAV')),
         ('bn','epoxy',('氮化硼晶格','Boron nitride lattice')),
     ]
     slides = ''
     for i,(image,pid,label) in enumerate(figures):
         hidden = ' hidden' if i else ''
-        slides += f"""<div class="figure" data-title="{t(label)}"{hidden}>
-              <a class="model" href="#{pid}" aria-label="{t(label)} · {t('查看项目','Open project')}"><img src="images/{image}.webp" alt="{t(label)} · {t('概念示意','Concept render')}" {'fetchpriority="high"' if not i else 'loading="lazy"'}></a>
+        slides += f"""<div class="figure" data-title="{t(label)}" data-kind="{t('装配渲染','CAD render') if not i else t('概念图','Concept')}"{hidden}>
+              <a class="model" href="#{pid}" aria-label="{t(label)} · {t('查看项目','Open project')}"><img src="images/{image}.webp" alt="{t(label)} · {t('装配渲染','CAD render') if not i else t('概念示意','Concept render')}" {'fetchpriority="high"' if not i else 'loading="lazy"'}></a>
             </div>"""
     awards = ''.join(f'<li><time>{year}</time><span>{t(label)}</span></li>' for year,label in honors)
     degrees = ''.join(f'<div class="degree"><time>{date}</time><h4>{t(school)}</h4><p>{t(degree)}</p></div>' for date,school,degree in schools)
@@ -105,7 +111,7 @@ def page():
   <link rel="alternate" hreflang="en" href="{site}en.html">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{site}images/balance.webp">
+  <meta property="og:image" content="{site}images/wheel/s-face.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=7">
@@ -136,10 +142,10 @@ def page():
             <a class="secondary" href="mailto:{email}">{icon('mail')} {t('邮件联系','Email me')}</a>
           </div>
         </div>
-        <div class="showcase" role="group" aria-label="{t('项目概念示意图','Project concept renders')}">
+        <div class="showcase" role="group" aria-label="{t('项目展示图','Project views')}">
           <div class="stage">{slides}</div>
           <div class="controls">
-            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">{t(figures[0][2])}</span><span class="concept">{t('概念图','Concept')}</span></div>
+            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">{t(figures[0][2])}</span><span class="concept">{t('装配渲染','CAD render')}</span></div>
             <div class="arrows" hidden>
               <button type="button" data-direction="-1" aria-label="{t('上一张图','Previous illustration')}">{icon('prev')}</button>
               <button type="button" data-direction="1" aria-label="{t('下一张图','Next illustration')}">{icon('next')}</button>
@@ -155,7 +161,7 @@ def page():
       </div>
       <div class="grid">{''.join(project(p) for p in projects)}
       </div>
-      <p class="art-note">{t('项目配图均为三维概念示意图。','Illustrations are conceptual 3D renders.')}</p>
+      <p class="art-note">{t('轮腿机器人取自实际装配模型，其余配图为三维概念示意。','Wheel-legged robots are rendered from CAD assemblies. Other illustrations are concept renders.')}</p>
       <div class="earlier">
         <h3>{t('早期项目与团队实践','Earlier projects & team experience')}</h3>
         {''.join(row(proj) for proj in early)}
@@ -210,7 +216,10 @@ def page():
 
 if __name__ == '__main__':
     from skill_page import skill_page
+    from wheel import wheel_page
     for lang, filename in enumerate(['index.html','en.html']):
         (base / filename).write_text(page(),encoding='utf-8',newline='\n')
         name = t('skills.html', 'skills-en.html')
         (base / name).write_text(skill_page(page(), lang, site), encoding='utf-8', newline='\n')
+        story = t('wheel.html', 'wheel-en.html')
+        (base / story).write_text(wheel_page(lang, site), encoding='utf-8', newline='\n')

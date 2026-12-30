@@ -322,3 +322,10 @@ footer a:last-child { margin-left: auto; }
 @media (max-width: 22rem) {
   nav { font-size: .8rem; }
 }
+
+.journal { display:grid; gap:.65rem; margin:1.25rem 0; padding:1.1rem 1.2rem; border-radius:.8rem; background:var(--wash); }
+.journal > a { font-size:1.1rem; font-weight:650; color:var(--blue); }
+.journal > div { display:flex; gap:.45rem 1.35rem; flex-wrap:wrap; font-size:.9rem; color:var(--text); }
+.journal a:hover { color:var(--strong); text-decoration:underline; }
+.showcase:has(.figure:first-child:not([hidden])) { mix-blend-mode:multiply; }
+.art.wheel img { mix-blend-mode:multiply; }

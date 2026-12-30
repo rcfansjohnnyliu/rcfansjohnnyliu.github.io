@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/en.html">
   <meta property="og:title" content="刘正 Zheng Liu · 机器人 · 飞行器 · 材料科学">
   <meta property="og:description" content="刘正的机器人系统研发与材料研究项目，涵盖机构设计、嵌入式控制、机器人学习与实机部署、无人机视觉跟踪、CAD 曲面重建和复合材料传热。">
-  <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/balance.webp">
+  <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/wheel/s-face.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=7">
@@ -43,16 +43,16 @@
             <a class="secondary" href="mailto:johnny_liu020908@163.com"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> 邮件联系</a>
           </div>
         </div>
-        <div class="showcase" role="group" aria-label="项目概念示意图">
-          <div class="stage"><div class="figure" data-title="轮腿机器人">
-              <a class="model" href="#wheel" aria-label="轮腿机器人 · 查看项目"><img src="images/balance.webp" alt="轮腿机器人 · 概念示意" fetchpriority="high"></a>
-            </div><div class="figure" data-title="视觉跟随无人机" hidden>
+        <div class="showcase" role="group" aria-label="项目展示图">
+          <div class="stage"><div class="figure" data-title="轮腿机器人 · R5" data-kind="装配渲染">
+              <a class="model" href="#wheel" aria-label="轮腿机器人 · R5 · 查看项目"><img src="images/wheel/s-face.webp" alt="轮腿机器人 · R5 · 装配渲染" fetchpriority="high"></a>
+            </div><div class="figure" data-title="视觉跟随无人机" data-kind="概念图" hidden>
               <a class="model" href="#uav" aria-label="视觉跟随无人机 · 查看项目"><img src="images/vision.webp" alt="视觉跟随无人机 · 概念示意" loading="lazy"></a>
-            </div><div class="figure" data-title="氮化硼晶格" hidden>
+            </div><div class="figure" data-title="氮化硼晶格" data-kind="概念图" hidden>
               <a class="model" href="#epoxy" aria-label="氮化硼晶格 · 查看项目"><img src="images/bn.webp" alt="氮化硼晶格 · 概念示意" loading="lazy"></a>
             </div></div>
           <div class="controls">
-            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">轮腿机器人</span><span class="concept">概念图</span></div>
+            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">轮腿机器人 · R5</span><span class="concept">装配渲染</span></div>
             <div class="arrows" hidden>
               <button type="button" data-direction="-1" aria-label="上一张图"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
               <button type="button" data-direction="1" aria-label="下一张图"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -120,17 +120,17 @@
     </details>
     <details class="project" id="wheel" data-group="robotics">
       <summary aria-labelledby="wheel-name" aria-describedby="wheel-lead">
-        <span class="art wheel"><img loading="lazy" src="images/joints.webp" alt=""><span class="field">运动控制</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-        <span class="title" id="wheel-name">轮腿机器人设计与控制</span>
-        <span class="summary" id="wheel-lead">我为串联和并联两款轮腿机器人设计机构，并在五杆样机上调试平衡控制，将力矩饱和时间占比从 77.3% 降到 6.7%。</span>
+        <span class="art wheel"><img loading="lazy" src="images/wheel/m-final.webp" alt=""><span class="field">机器人设计与控制</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+        <span class="title" id="wheel-name">轮腿机器人</span>
+        <span class="summary" id="wheel-lead">我给髋部加了一根梁，腿却蹲不下去了。从深蹲到换电，再到跨台阶，我把这些动作放进三套设计里逐一检查。</span>
       </summary>
       <article>
-        <p class="eyebrow">运动控制</p>
-        <h2 id="wheel-heading">轮腿机器人设计与控制</h2>
-        <p class="meta">机械设计 · 运动仿真 · 实机部署</p>
-        <ul class="tags"><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul>
-        <h3>怎样让轮腿机器人在改变腿长时保持平衡？</h3>
-        <p>串联版用同步带驱动髋关节，以四杆机构带动膝关节。并联版用四颗舵机驱动两侧五杆机构，并为每个轮子配置独立的轮毂电机。</p><p>我用非线性有限元分析比较支架加强筋。固定四个安装孔、施加 30 N 载荷时，双纵筋把峰值位移从 7.6 mm 降至 3.3 mm。加入主板隔柱支撑后，最优布局发生变化。</p><p>我在 MuJoCo 中闭合五杆机构，按 CAD 姿态校核轮心位置，通过逆运动学和 1 kHz 关节 PD 控制跟踪轮心目标，并在 Gymnasium 中用 PyTorch 试训 PPO 策略。</p><p>我在 KICKPI K7C（RK3576）上实现 Linux CAN 通信，接入电机、总线舵机、IMU 和 ELRS 遥控器。结合卡尔曼滤波与五杆逆运动学，我调试了五状态变腿长 LQR 控制器，实现自主起身、调节腿高、差速转向和跳跃。</p><p>完成 IMU 标定和执行器动态参数辨识后，我用 ONNX Runtime 在板端以 50 Hz 运行策略推理。重新调度传感器采集后，单次闭环耗时缩短至 10 ms。</p>
+        <p class="eyebrow">机器人设计与控制</p>
+        <h2 id="wheel-heading">轮腿机器人</h2>
+        <p class="meta">舵机并联 · 舵机串联 · 全电机串联</p>
+        <ul class="tags"><li>SOLIDWORKS</li><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul><div class="journal"><a href="wheel.html">阅读完整研发历程 →</a><div><a href="wheel.html#parallel">舵机并联 ↗</a><a href="wheel.html#servo">舵机串联 ↗</a><a href="wheel.html#motor">全电机串联 ↗</a></div></div>
+        <h3>五杆样机是怎样站稳的？</h3>
+        <p>下面的实机记录来自五杆样机。三条路线各有自己的装配和验证进度。</p><p>我在 MuJoCo 中闭合五杆机构，按 CAD 姿态校核轮心位置，通过逆运动学和 1 kHz 关节 PD 控制跟踪轮心目标，并在 Gymnasium 中用 PyTorch 试训 PPO 策略。</p><p>我在 KICKPI K7C（RK3576）上实现 Linux CAN 通信，接入电机、总线舵机、IMU 和 ELRS 遥控器。结合卡尔曼滤波与五杆逆运动学，我调试了五状态变腿长 LQR 控制器，实现自主起身、调节腿高、差速转向和跳跃。</p><p>完成 IMU 标定和执行器动态参数辨识后，我用 ONNX Runtime 在板端以 50 Hz 运行策略推理。重新调度传感器采集后，单次闭环耗时缩短至 10 ms。</p>
 <figure class="plot"><figcaption>实机 · 力矩饱和时间占比 <strong></strong></figcaption><div class="measure"><span>优化前</span><div aria-hidden="true"><i style="width:100.00%"></i></div><b>77.3%</b></div><div class="measure"><span>优化后</span><div aria-hidden="true"><i style="width:8.67%"></i></div><b>6.7%</b></div></figure>
         <p class="footnote">抑制轮速反馈振荡后，样机原地站立时的俯仰角波动在 ±0.1° 以内。</p>
       </article>
@@ -170,7 +170,7 @@
       </article>
     </details>
       </div>
-      <p class="art-note">项目配图均为三维概念示意图。</p>
+      <p class="art-note">轮腿机器人取自实际装配模型，其余配图为三维概念示意。</p>
       <div class="earlier">
         <h3>早期项目与团队实践</h3>
         <details class="row" data-group="vision" id="flight"><summary><time>2023 – 2024</time><span>航模协会与校队试飞</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>我担任航模协会主席兼航模队队长，负责多款无人机的总体设计、硬件调试和试飞，参与固定翼无人机的机体设计与飞控调参，并担任电动滑翔机飞手。</p></details><details class="row" data-group="robotics" id="pipe"><summary><time>2023.05</time><span>仿尺蠖管道探测机器人</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>作为国家重点大学生创新训练项目的主要参加人，我设计了分段伸缩机构，选配电控器件，在原型上调试各段动作时序。项目于 2023 年 5 月通过结项验收。</p></details><details class="row" data-group="vision" id="delivery"><summary><time>2023</time><span>智能配送无人机与机械臂</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>我担任项目负责人兼第一机组飞手，负责机体和机械臂的设计、制作与调试，完成配送任务。团队获河北省大学生工程实践与创新能力大赛智能配送无人机赛项一等奖。</p></details><details class="row" data-group="vision" id="survey"><summary><time>2022</time><span>道路勘测无人机与自动充电机舱</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>我负责道路勘测无人机的机体结构设计，参与自动充电机舱的软硬件接口联调。项目获河北省大学生创新方法大赛一等奖及河北省“互联网+”大学生创新创业大赛银奖。</p></details><details class="row" data-group="design" id="chassis"><summary><time>2021 – 2024</time><span>学生创新工作室与机器人底盘</span><svg class="icon icon-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>我负责学生创新工作室，曾担任机器人战队机械组副组长，参与初代机器人底盘设计。</p></details>

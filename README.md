@@ -2,20 +2,20 @@
 
 [中文主页](https://rcfansjohnnyliu.github.io/) · [English portfolio](https://rcfansjohnnyliu.github.io/en.html)
 
-My projects in robotics, computer vision, engineering design and materials science. The illustrations are original concept renders.
+My projects in robotics, computer vision, engineering design and materials science. Wheel-legged robot views come from CAD assemblies. Other illustrations are concept renders.
 
 ## Selected work
 
 - [WAVE and humanoid reinforcement learning](https://rcfansjohnnyliu.github.io/en.html#wave)
 - [Indoor UAV tracking](https://rcfansjohnnyliu.github.io/en.html#uav)
 - [Boron nitride–epoxy composites](https://rcfansjohnnyliu.github.io/en.html#epoxy)
-- [Wheel-legged robots](https://rcfansjohnnyliu.github.io/en.html#wheel)
+- [轮腿机器人研发历程](https://rcfansjohnnyliu.github.io/wheel.html) · [Wheel-legged robot design journal](https://rcfansjohnnyliu.github.io/wheel-en.html)
 - [CAD reconstruction from 3D scans](https://rcfansjohnnyliu.github.io/en.html#cad)
 - [Alloy design for magnetic cooling](https://rcfansjohnnyliu.github.io/en.html#alloy)
 
 ## Editing the site
 
-Both language versions are static HTML. Edit the paired translations and data in `src/projects.py` and `src/profile.py`. The page template and navigation live in `src/build.py`.
+Both language versions are static HTML. Edit the journal in `src/wheel_story.py` and its template in `src/wheel.py`. Only approved exterior views go in `images/wheel/`. Edit the paired translations and data in `src/projects.py` and `src/profile.py`. The page template and navigation live in `src/build.py`.
 
 Run the following commands from the repository root using Python 3.10 or newer.
 

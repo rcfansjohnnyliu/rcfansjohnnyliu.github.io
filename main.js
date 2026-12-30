@@ -15,6 +15,7 @@ for (const arrow of all('[data-direction]')) {
     const slide = figures[current];
     slide.hidden = false;
     one('.label').textContent = slide.dataset.title;
+    one('.concept').textContent = slide.dataset.kind;
     one('.count').textContent = [current + 1, figures.length].map(n => String(n).padStart(2, '0')).join(' / ');
   });
 }
