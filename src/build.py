@@ -107,8 +107,8 @@ def page():
   <meta property="og:description" content="{description}">
   <meta property="og:image" content="{site}images/balance.webp">
   <meta property="og:type" content="website">
-  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
@@ -116,7 +116,7 @@ def page():
   <a class="skip" href="#projects">{t('跳至项目','Skip to projects')}</a>
   <header>
     <div class="wrap nav">
-      <a href="#top" class="brand"><img width="49" height="28" src="mark.svg?v=4" alt="">Zheng Liu</a>
+      <a href="#top" class="brand"><img width="54" height="28" src="mark.svg?v=5" alt="">Zheng Liu</a>
       <nav aria-label="{t('主导航','Main')}">{nav}</nav>
       <div class="actions">
         <a id="language" href="{other}" hreflang="{t('en','zh-CN')}" lang="{t('en','zh-CN')}" aria-label="{t('English version','中文页面')}">{t('EN','中文')}</a>

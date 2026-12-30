@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 196 112">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -6 216 112">
   <title>Zheng Liu · ZL</title>
   <defs>
-    <linearGradient id="ice" x1="0" y1="0" x2=".46" y2="1"><stop stop-color="#5cdeff"/><stop offset=".26" stop-color="#168bff"/><stop offset=".48" stop-color="#1439ed"/><stop offset=".58" stop-color="#234cfa"/><stop offset=".61" stop-color="#2ab4fa"/><stop offset=".78" stop-color="#1442f0"/><stop offset="1" stop-color="#1222be"/></linearGradient>
+    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="69" y1="-14" x2="119" y2="112">
+      <stop offset="0" stop-color="#57dcff"/>
+      <stop offset="0.22" stop-color="#138aff"/>
+      <stop offset="0.39" stop-color="#1655f6"/>
+      <stop offset="0.5" stop-color="#1241e3"/>
+      <stop offset="0.51" stop-color="#2ba8ff"/>
+      <stop offset="0.59" stop-color="#1760f1"/>
+      <stop offset="0.83" stop-color="#1129c6"/>
+      <stop offset="1" stop-color="#071995"/>
+    </linearGradient>
   </defs>
   <g fill="url(#ice)">
-    <path d="M5 21 Q1 21 4 18 L19 3 Q22 0 26 0 H96 C105 0 109 9 102 16 L41 77 Q39 79 42 79 H59 Q63 79 60 82 L45 97 Q42 100 38 100 H8 C-1 100 -5 91 2 84 L63 23 Q65 21 62 21 Z"/>
-    <path d="M153 3 Q156 0 160 0 H184 Q188 0 185 3 L111 77 Q109 79 112 79 H181 Q185 79 182 82 L167 97 Q164 100 160 100 H60 Q56 100 59 97 Z"/>
+    <path id="Z" d="M8 21 Q4 21 7 18 L22 3 Q25 0 29 0 H109 C118 0 122 9 115 16 L54 77 Q52 79 55 79 H86 Q90 79 87 82 L72 97 Q69 100 65 100 H16.5 C7.5 100 3.5 91 10.5 84 L71.5 23 Q73.5 21 70.5 21 Z"/>
+    <path id="L" d="M171 12 Q174 9 178 9 H203 Q207 9 204 12 L139 77 Q137 79 140 79 H200 Q204 79 201 82 L186 97 Q183 100 179 100 H91 Q83 100 90 93 Z"/>
   </g>
 </svg>
