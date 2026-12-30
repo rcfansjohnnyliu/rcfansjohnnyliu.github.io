@@ -57,7 +57,7 @@ def wheel_page(lang, site):
   <link rel="canonical" href="{site}{page}">
   <link rel="alternate" hreflang="zh-CN" href="{site}wheel.html">
   <link rel="alternate" hreflang="en" href="{site}wheel-en.html">
-  <link rel="icon" href="favicon.svg?v=7">
+  <link rel="icon" href="favicon.svg?v=8">
   <link rel="stylesheet" href="wheel.css">
   <script src="wheel.js" defer></script>
 </head>
