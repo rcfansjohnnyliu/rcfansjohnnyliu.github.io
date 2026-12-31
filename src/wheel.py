@@ -57,7 +57,8 @@ def wheel_page(lang, site):
   <link rel="canonical" href="{site}{page}">
   <link rel="alternate" hreflang="zh-CN" href="{site}wheel.html">
   <link rel="alternate" hreflang="en" href="{site}wheel-en.html">
-  <link rel="icon" href="favicon.svg?v=9">
+  <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
   <link rel="stylesheet" href="wheel.css">
   <script src="wheel.js" defer></script>
 </head>
