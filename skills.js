@@ -5,6 +5,8 @@ const en = document.documentElement.lang === 'en';
 const t = (cn, eng) => en ? eng : cn;
 const canvas = one('canvas'), ctx = canvas.getContext('2d');
 const ink = '#233950', blue = '#174eeb', tau = Math.PI * 2;
+const preview = one('.wf-example');
+let previewWidth = 80;
 let mode = 'cad', topView = false, w, h, small;
 const value = id => Number(one('#'+id).value);
 const gradient = (a,b,colors) => {
@@ -32,11 +34,13 @@ function report(name,number,note,warn=false) {
 
 // Orthographic projection of an extruded rectangle with five circular cuts.
 function plate(){
-  const width=value('width'), bore=value('bore');
+  const width=preview?previewWidth:value('width'), bore=preview?22:value('bore');
   const a=width/2,b=25,z=10;
   const c=topView?1:.823, s=topView?0:Math.sqrt(1-c*c);
   const k=topView?1:.59, tilt=Math.sqrt(1-k*k);
-  const scale=Math.min((w-(small?50:142))/(c*width+s*b*2),(h-(small?85:102))/((s*width+c*b*2)*k+tilt*z));
+  // Keep a fixed camera between the two widths in the overview.
+  const frameWidth=preview?100:width;
+  const scale=Math.min((w-(small?50:142))/(c*frameWidth+s*b*2),(h-(small?85:102))/((s*frameWidth+c*b*2)*k+tilt*z));
   const mid=[w*.5,h*.475];
   const project=(x,y,depth=0)=>[mid[0]+scale*(c*x-s*y),mid[1]+scale*((s*x+c*y)*k+(depth-z/2)*tilt)];
   const surface=d=>[project(-a,-b,d),project(a,-b,d),project(a,b,d),project(-a,b,d)];
@@ -112,6 +116,13 @@ function plate(){
       if(x||y){line([o,[o[0]+x*27,o[1]+y*27]],color,1.5);textAt(l,o[0]+x*40,o[1]+y*40,'center',color,11)}
     }
   }
+  if(preview){
+    const spacing=width-16;
+    one('#bolt-spacing').textContent=spacing+' mm';
+    canvas.setAttribute('aria-label',t('安装板宽 '+width+' 毫米，横向孔距 '+spacing+' 毫米',
+      'Plate width '+width+' mm, bolt centres '+spacing+' mm apart'));
+    return;
+  }
   const volume=(width*50-Math.PI*(bore*bore/4+36))*10;
   report(t('净体积','Net volume'),volume.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' mm³',
     width+' × 50 × 10 mm   ·   '+t('5 个通孔','5 through holes'));
@@ -175,14 +186,23 @@ function select(id){
   one('#pose').hidden=id!=='cad';
   refresh();
 }
-all('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode));
-all('[data-open]').forEach(b=>b.onclick=()=>select(b.dataset.open));
-all('input[type=range]').forEach(el=>el.oninput=refresh);
-one('#pose').onclick=()=>{topView=!topView;refresh()};
-one('#reset').onclick=()=>{
-  all('#'+mode+' input').forEach(el=>el.value=el.defaultValue);
-  if(mode==='cad')topView=false;
-  refresh();
-};
+if(preview){
+  const choices = all('[data-width]');
+  choices.forEach(b=>b.addEventListener('click',()=>{
+    previewWidth=Number(b.dataset.width);
+    choices.forEach(option=>option.setAttribute('aria-pressed',option===b));
+    draw();
+  }));
+  draw();
+} else {
+  all('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode));
+  all('input[type=range]').forEach(el=>el.oninput=refresh);
+  one('#pose').onclick=()=>{topView=!topView;refresh()};
+  one('#reset').onclick=()=>{
+    all('#'+mode+' input').forEach(el=>el.value=el.defaultValue);
+    if(mode==='cad')topView=false;
+    refresh();
+  };
+  window.showExample=id=>select(id==='drive'?'drive':'cad');
+}
 new ResizeObserver(draw).observe(canvas);
-window.showExample=id=>select(id==='drive'?'drive':'cad');

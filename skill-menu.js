@@ -25,7 +25,7 @@ const icon=id=>'<svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24"><path
 const rel=(id,text)=>'<a href="#'+safe(id)+'">'+safe(text)+'</a>';
 const ext=(url,title)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+safe(title)+' ↗</a>';
 const local=r=>window.localPacks?.[r.name];
-const action=r=>local(r)||r.zip?t('下载技能','Download skill'):r.archive?'下载原库':'获取方式';
+const action=r=>local(r)||r.zip?t('下载工作流','Download'):r.archive?'下载原库':'获取方式';
 function download(r){
  const l=local(r);
  if(l)return '<a class="get" href="dist/skills/'+safe(l.file)+'" download>'+action(r)+'</a>';
@@ -69,7 +69,7 @@ function rows(reset=true){
 function detail(r){
  const full=!!local(r)||!!r.zip;
  const source=r.kind==='extension'?t('二次开发，基于 ','Extension of ')+r.name:r.credit;
- const example=full?'$'+(local(r)?(r.name==='nature-shared'?'nature-writing':(r.package||r.name)):r.package)+'\n'+r.prompt:r.prompt;
+ const example=r.prompt;
  const prompt='<div class="m-request"><div><h3>'+t('试着这样问','Try this request')+'</h3><button data-copy type="button">'+t('复制','Copy')+'</button></div><pre>'+safe(example)+'</pre></div>';
  const size=local(r)?.size||r.size;
  const demo=el('#workbench') && ['parametric-part-design','joint-actuator-sizing'].includes(r.id);
@@ -77,8 +77,8 @@ function detail(r){
  const file=r.id==='parametric-part-design'?'cad':'drive';
  list.className='m-detail';
  list.innerHTML='<div class="m-download">'+download(r)+(size?'<small>ZIP · '+(size<1048576?Math.max(1,Math.round(size/1024))+' KB':(size/1048576).toFixed(1)+' MB')+'</small>':r.guideBody?'<small>任务指南 ZIP · 不含原工具</small>':'')+'</div>'+
-  '<p class="m-benefit">'+safe(r.benefit)+'</p><div class="m-info"><div><h3>'+t('准备什么','What you need')+'</h3><p>'+safe(r.input)+'</p></div><div><h3>'+t('怎么使用','How to use it')+'</h3><p>'+safe(full?r.install:'解压指南到项目的 .agents/skills/ 目录。'+r.access)+'</p>'+
-  (r.archive?ext(r.archive,'下载原库 ZIP')+'　':'')+(r.link?ext(r.link,r.repo||t('查看源文件','Source files')):'')+(r.runtime?' '+ext(r.runtime,t('CAD 运行环境','CAD runtime')):'')+'</div></div>'+
+  '<p class="m-benefit">'+safe(r.benefit)+'</p><div class="m-info"><div><h3>'+t('准备什么','What you need')+'</h3><p>'+safe(r.input)+'</p></div><div><h3>'+t('怎么使用','How to use it')+'</h3><p>'+safe(full?r.install:'把指南解压到所用助手的项目目录。'+r.access)+'</p>'+
+  (r.archive?ext(r.archive,'下载原库 ZIP')+'　':'')+'<a href="'+t('workflows.html','workflows-en.html')+'#setup">'+t('查看安装步骤','Setup instructions')+'</a>　'+(r.link?ext(r.link,r.repo||t('查看源文件','Source files')):'')+(r.runtime?' '+ext(r.runtime,t('CAD 运行环境','CAD runtime')):'')+'</div></div>'+
   (demo?'<button data-mode-link="'+file+'">'+t('打开交互演示','Open live demo')+' →</button>':'')+prompt+
   (more?'<details><summary>'+t('查看示例结果和说明','Results and notes')+'</summary>'+(r.chart||'')+'<p>'+safe(r.sample||r.demo)+'</p><p>'+safe(r.evidence)+'</p></details>':'')+
   '<p class="m-foot">'+safe(r.title)+' · '+safe(source)+'<br><code>'+safe(r.name)+'</code>'+
@@ -93,10 +93,10 @@ function render(q,focus=false){
  const a=key.split('/')[0], k=key.split('/')[1];
  const group=Object.hasOwn(areas,r?.area||a)?areas[r?.area||a]:null, topic=group&&Object.hasOwn(group.topics,r?.topic||k)?group.topics[r?.topic||k]:null;
  let trail=[rel('home',t('所有分类','Categories'))], title=t('你想做什么？','What do you want to do?');
- const demo=el('#workbench'),isDemo=!!demo&&!q&&key==='workbench';
+ const demo=el('#workbench'),isDemo=!!demo&&!q&&['workbench','workbench/cad','workbench/drive'].includes(key);
  if(demo){
   demo.hidden=el('.fine').hidden=!isDemo;
-  if(isDemo)window.showExample(sessionStorage.getItem('skillDemo')||'cad');
+  if(isDemo)window.showExample(k||sessionStorage.getItem('skillDemo')||'cad');
  }
  if(q){
   shown=results(q);title=t('搜索结果','Search results');rows();
@@ -124,11 +124,18 @@ function render(q,focus=false){
  }
  crumbs.innerHTML=trail.join('<span aria-hidden="true">/</span>');crumbs.hidden=!trail.length;
  heading.textContent=title;
- document.title=trail.length?title+' · Skills':homeTitle;
+ document.title=trail.length?title+t(' · AI 工作流',' · AI Workflows'):homeTitle;
  if(lang)lang.href=counterpart+location.hash;
  el('#directory-extra').hidden=!!trail.length;
  if(focus){window.scrollTo({top:0,behavior:'instant'});heading.focus({preventScroll:true})}
 }
+el('#workbench')?.addEventListener('click',e=>{
+ const mode=e.target.closest('[data-mode]')?.dataset.mode;
+ if(!mode)return;
+ const hash='#workbench/'+mode;
+ history.replaceState(null,'',hash);
+ if(lang)lang.href=counterpart+hash;
+});
 let returnTo='';
 function go(){
  const key=segment();const q=key.startsWith('search/')?key.slice(7):'';
@@ -147,7 +154,7 @@ function notice(text){const n=el('#m-status');n.textContent=text;clearTimeout(n.
 list.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='m-more'){const start=limit;limit+=8;rows(false);list.querySelectorAll('.m-choice')[start]?.focus()}
- if(b.dataset.modeLink){sessionStorage.setItem('skillDemo',b.dataset.modeLink);location.hash='workbench'}
+ if(b.dataset.modeLink){sessionStorage.setItem('skillDemo',b.dataset.modeLink);location.hash='workbench/'+b.dataset.modeLink}
  if(b.hasAttribute('data-copy')){
   const p=list.querySelector('pre');
   try{await navigator.clipboard.writeText(p.textContent);notice(t('示例已复制','Copied'))}
@@ -159,7 +166,7 @@ list.addEventListener('click',async e=>{
   const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(guide?r.guideBody:r.zip),c=>c.charCodeAt(0))],{type:'application/zip'}));
   const a=document.createElement('a');a.href=url;a.download=(guide?r.guideName:r.package)+'.zip';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  notice(guide?'下载的是任务指南，原工具请在详情中查看。':t('解压后，把技能文件夹放进项目的 .agents/skills/ 目录。','Unzip into the project’s .agents/skills/ folder.'));
+  notice(guide?'下载的是任务指南，原工具请在详情中查看。':t('请按所用助手的说明解压到项目目录。','Unzip into your assistant’s project directory.'));
  }
 });
 window.addEventListener('hashchange',go);

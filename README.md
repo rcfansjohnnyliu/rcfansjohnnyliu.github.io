@@ -26,11 +26,13 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Check both pages in the local preview. Commit the generated HTML with the source changes and push to `main` to update GitHub Pages.
 
-## Skills 作品页
+## AI 工作流
 
-[个人作品](https://rcfansjohnnyliu.github.io/skills.html) · [English](https://rcfansjohnnyliu.github.io/skills-en.html) · [全部工具](https://rcfansjohnnyliu.github.io/catalog.html) · [公开下载仓库](https://github.com/rcfansjohnnyliu/skills)
+[总览](https://rcfansjohnnyliu.github.io/workflows.html) · [English](https://rcfansjohnnyliu.github.io/workflows-en.html) · [个人工作流](https://rcfansjohnnyliu.github.io/library.html) · [全部工具与指南](https://rcfansjohnnyliu.github.io/catalog.html) · [公开下载仓库](https://github.com/rcfansjohnnyliu/skills)
 
-编辑 `src/skills.json` 中的双语简介、示例请求与可选的合成样例结果。每项使用稳定的英文标识作为直达链接。扩展项归入 `ext`，只描述自行添加的内容并保留上游名称。执行 `python -B src/build.py` 更新中英文主页和个人作品页。
+总览用可调板宽的电机安装板演示工作流的效果，并按助手提供项目安装路径和官方文档。修改 `src/workflows.py` 可更新中英文总览及助手选项。旧的 `skills.html` 和 `skills-en.html` 保留作跳转，带有分类、搜索或条目标识的链接会直接进入对应目录。
+
+编辑 `src/skills.json` 中的双语简介、示例请求与可选的合成样例结果。每项使用稳定的英文标识作为直达链接。扩展项归入 `ext`，只描述自行添加的内容并保留上游名称。执行 `python -B src/build.py` 更新中英文主页、工作流总览和个人作品页。
 
 个人作品页只列自建技能与个人扩展。按领域选择任务，也可以直接搜索。交互示例可从参数化零件和电机选型的详情打开。单项下载使用 `src/packages.json` 中的 ZIP 数据，解压后可查看文件。
 

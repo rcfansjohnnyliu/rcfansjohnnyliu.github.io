@@ -1,6 +1,6 @@
 """Build the public gallery from reviewed, bilingual descriptions only."""
 import json
-from html import escape
+from workflows import page_parts
 from pathlib import Path
 
 
@@ -9,17 +9,10 @@ def skill_page(home, lang, site):
         return (cn, en)[lang]
 
     data = json.loads(Path(__file__).with_name('skills.json').read_text(encoding='utf-8'))
-    filename = t('skills.html', 'skills-en.html')
-    other = t('skills-en.html', 'skills.html')
-    back = t('index.html', 'en.html')
-    header = home[home.index('<header>'):home.index('</header>') + 9]
-    header = header.replace('href="#top"', f'href="{back}"').replace('href="#', f'href="{back}#')
-    header = header.replace(f'href="{filename}"', f'href="{filename}" aria-current="page"')
-    header = header.replace(f'id="language" href="{t("en.html","index.html")}"', f'id="language" href="{other}"')
-    footer = home[home.index('<footer'):home.index('</footer>')+9]
-    title = t('Skills 作品展示 · 刘正', 'Skills · Zheng Liu')
-    intro = t('按使用场景选择并下载我的机械设计、机器人调试、研究和写作技能。',
-              'From mounting holes to joint torque, these are the AI workflows I use to check designs and debug robots.')
+    filename = t('library.html','library-en.html')
+    header,footer,icons = page_parts(home,lang,'library')
+    title = t('我的 AI 工作流 · 刘正', 'My AI Workflows · Zheng Liu')
+    intro = t('按任务选择我的机械设计、机器人调试、研究和写作工作流。','Browse workflows for mechanical design, robotics, research and writing.')
     catalog = {
         'mechanical': (('机械与 CAD','Mechanical design & CAD'),('量尺寸、画零件、检查装配','Measure, model and check assemblies'), {
             'measure':(('从照片、扫描件或图纸量尺寸','Recover dimensions'),('估孔距、比实测、查安装图','Photos, scans, drawings and motor specs')),
@@ -40,7 +33,7 @@ def skill_page(home, lang, site):
     for r in data:
         name=r['id']
         added=r['group']=='ext'
-        install=t('解压后，将同名文件夹放进项目的 .agents/skills/ 目录。用 Codex 重新打开项目，提供上面的材料，再发送示例。','Unzip the folder into .agents/skills/ in your project. Reopen the project in Codex, attach the inputs and try the example.')
+        install=t('解压后把同名文件夹放入你所用助手的项目目录，重新打开项目，附上材料并发送下面的示例。','Unzip the folder into the project directory for your assistant. Reopen the project, attach the inputs and try the example.')
         card={k:r[k] for k in ('id','area','topic','tags','package')}
         if r['area']=='mechanical' and name!='product-enclosure-design':
             install+=t(' 执行建模命令还需配置 CAD 运行环境。',' CAD commands require the additional runtime.')
@@ -56,7 +49,7 @@ def skill_page(home, lang, site):
     script_data=json.dumps(dict(areas=areas,items=cards),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     menu=Path(__file__).with_name('menu.html').read_text('utf8')
     extra='<a href="catalog.html#pcb">'+t('PCB 与电子工具 →','PCB & electronics (中文) →')+'</a><a href="catalog.html">'+t('浏览全部工具 →','All tools (中文) →')+'</a><a href="https://github.com/rcfansjohnnyliu/skills">GitHub ↗</a>'
-    menu=menu.replace('%%SEARCH%%',t('搜索技能','Search skills')).replace('%%HINT%%',t('搜任务，例如孔距、电机、写故事','Search tasks, e.g. motor or CAD')).replace('%%EXTRA%%',extra)
+    menu=menu.replace('%%TITLE%%',t('工作流目录','Workflow library')).replace('%%SEARCH%%',t('搜索工作流','Search workflows')).replace('%%HINT%%',t('搜任务，例如孔距、电机、写故事','Search tasks, e.g. motor or CAD')).replace('%%EXTRA%%',extra)
 
     def slider(id_, label, low, high, value, unit):
         return f"""<label>{label}<output for="{id_}">{value}{unit}</output>
@@ -72,17 +65,16 @@ def skill_page(home, lang, site):
   <title>{title}</title>
   <meta name="description" content="{intro}">
   <link rel="canonical" href="{site}{filename}">
-  <link rel="alternate" hreflang="zh-CN" href="{site}skills.html">
-  <link rel="alternate" hreflang="en" href="{site}skills-en.html">
+  <link rel="alternate" hreflang="zh-CN" href="{site}library.html">
+  <link rel="alternate" hreflang="en" href="{site}library-en.html">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{intro}">
   <meta property="og:image" content="{site}images/skills.png">
-  <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
+{icons}
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="skills.css">
-  <script src="skills.js" defer></script>
-  <script src="skill-menu.js" defer></script>
+  <script src="skills.js?v=2" defer></script>
+  <script src="skill-menu.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#library">{t('跳到作品目录','Skip to the library')}</a>
