@@ -49,7 +49,9 @@ def skill_page(home, lang, site):
     script_data=json.dumps(dict(areas=areas,items=cards),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     menu=Path(__file__).with_name('menu.html').read_text('utf8')
     extra='<a href="catalog.html#pcb">'+t('PCB 与电子工具 →','PCB & electronics (中文) →')+'</a><a href="catalog.html">'+t('浏览全部工具 →','All tools (中文) →')+'</a><a href="https://github.com/rcfansjohnnyliu/skills">GitHub ↗</a>'
-    menu=menu.replace('%%TITLE%%',t('工作流目录','Workflow library')).replace('%%SEARCH%%',t('搜索工作流','Search workflows')).replace('%%HINT%%',t('搜任务，例如孔距、电机、写故事','Search tasks, e.g. motor or CAD')).replace('%%EXTRA%%',extra)
+    menu=menu.replace('%%TITLE%%',t('工作流目录','Workflow library')).replace('%%SEARCH%%',t('搜索技能','Search workflows')).replace('%%HINT%%',t('搜任务，例如孔距、电机、写故事','Search tasks, e.g. motor or CAD')).replace('%%EXTRA%%',extra)
+
+    menu=menu.replace('%%OVERVIEW%%',t('workflows.html','workflows-en.html')).replace('%%BACK%%',t('返回','Back'))
 
     def slider(id_, label, low, high, value, unit):
         return f"""<label>{label}<output for="{id_}">{value}{unit}</output>
@@ -71,12 +73,12 @@ def skill_page(home, lang, site):
   <meta property="og:description" content="{intro}">
   <meta property="og:image" content="{site}images/skills.png">
 {icons}
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="skills.css">
-  <script src="skills.js?v=2" defer></script>
-  <script src="skill-menu.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="skills.css?v=3">
+  <script src="skills.js?v=3" defer></script>
+  <script src="skill-menu.js?v=3" defer></script>
 </head>
-<body id="top">
+<body id="top" class="directory">
   <a class="skip" href="#library">{t('跳到作品目录','Skip to the library')}</a>
   {header}
   <main class="wrap">

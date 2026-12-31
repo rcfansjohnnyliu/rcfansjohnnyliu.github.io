@@ -13,12 +13,12 @@
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/skills.png">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="skills.css">
-  <script src="skills.js?v=2" defer></script>
-  <script src="skill-menu.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="skills.css?v=3">
+  <script src="skills.js?v=3" defer></script>
+  <script src="skill-menu.js?v=3" defer></script>
 </head>
-<body id="top">
+<body id="top" class="directory">
   <a class="skip" href="#library">跳到作品目录</a>
   <header>
     <div class="wrap nav">
@@ -32,12 +32,15 @@
   </header>
   <main class="wrap">
     <div class="m-shell" id="library">
- <div id="trail" hidden></div>
+ <div class="m-path">
+  <a id="menu-up" href="workflows.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg><span>返回</span></a>
+  <div id="trail" hidden></div>
+ </div>
  <div class="m-top">
   <h1 id="menu-title" tabindex="-1">工作流目录</h1>
   <div class="m-search">
    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-   <input id="skill-search" type="search" aria-label="搜索工作流" placeholder="搜任务，例如孔距、电机、写故事" autocomplete="off">
+   <input id="skill-search" type="search" aria-label="搜索技能" placeholder="搜任务，例如孔距、电机、写故事" autocomplete="off">
   </div>
  </div>
  <div id="menu-view"></div>

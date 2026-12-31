@@ -25,7 +25,7 @@ const icon=id=>'<svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24"><path
 const rel=(id,text)=>'<a href="#'+safe(id)+'">'+safe(text)+'</a>';
 const ext=(url,title)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+safe(title)+' ↗</a>';
 const local=r=>window.localPacks?.[r.name];
-const action=r=>local(r)||r.zip?t('下载工作流','Download'):r.archive?'下载原库':'获取方式';
+const action=r=>local(r)||r.zip?t('下载技能','Download'):r.archive?'下载原库':'获取方式';
 function download(r){
  const l=local(r);
  if(l)return '<a class="get" href="dist/skills/'+safe(l.file)+'" download>'+action(r)+'</a>';
@@ -60,11 +60,12 @@ function results(q){
 }
 let shown=[],limit=8;
 function rows(reset=true){
- if(reset)limit=8;
+ if(reset)limit=history.state?.limit||8;
  list.className='m-results';
  list.innerHTML=shown.slice(0,limit).map(item).join('')+
   (shown.length>limit?'<button id="m-more">'+t('再看几项','Show more')+'</button>':'')+
   (shown.length?'':'<p class="m-empty">'+t('没有找到。试试“孔距”“查价格”或“写论文”。','Try “CAD”, “motor” or “writing”.')+'</p>');
+ if(el('#workbench') && segment().startsWith('search/'))list.insertAdjacentHTML('beforeend','<p class="m-foot"><a href="catalog.html#search/'+encodeURIComponent(segment().slice(7))+'">'+t('在全部工具中搜索 →','Search the full catalog (中文) →')+'</a></p>');
 }
 function detail(r){
  const full=!!local(r)||!!r.zip;
@@ -88,7 +89,7 @@ function detail(r){
 function segment(){
  try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}
 }
-function render(q,focus=false){
+function render(q){
  const key=segment(), r=items.find(s=>s.id===key);
  const a=key.split('/')[0], k=key.split('/')[1];
  const group=Object.hasOwn(areas,r?.area||a)?areas[r?.area||a]:null, topic=group&&Object.hasOwn(group.topics,r?.topic||k)?group.topics[r?.topic||k]:null;
@@ -100,7 +101,6 @@ function render(q,focus=false){
  }
  if(q){
   shown=results(q);title=t('搜索结果','Search results');rows();
-  if(el('#workbench'))list.insertAdjacentHTML('beforeend','<p class="m-foot"><a href="catalog.html#search/'+encodeURIComponent(q)+'">'+t('在全部工具中搜索 →','Search the full catalog (中文) →')+'</a></p>');
  }else if(isDemo){
   title=t('交互演示','Interactive examples');list.innerHTML='';
  }else if(r){
@@ -127,34 +127,97 @@ function render(q,focus=false){
  document.title=trail.length?title+t(' · AI 工作流',' · AI Workflows'):homeTitle;
  if(lang)lang.href=counterpart+location.hash;
  el('#directory-extra').hidden=!!trail.length;
- if(focus){window.scrollTo({top:0,behavior:'instant'});heading.focus({preventScroll:true})}
+ setParent(trail.length===0,isDemo,r,q);
 }
+// Remember the list the visitor actually saw, including expanded search results.
+const current=()=>location.hash||'#home';
+const from=()=>history.state?.from;
+const up=el('#menu-up');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+function setParent(atRoot,isDemo,record,query){
+ const root=t('workflows.html','workflows-en.html');
+ const previous=from();
+ const viaSearch=record && previous?.startsWith('#search/');
+ const text=atRoot?t('返回工作流总览','Back to overview'):viaSearch?t('返回搜索结果','Back to results'):t('返回','Back');
+ const last=crumbs.querySelector('a:last-child');
+ let target=last?.getAttribute('href')||root;
+ if(viaSearch || (query && previous))target=previous;
+ if(isDemo){
+  const mode=el('[data-mode][aria-pressed=true]').dataset.mode;
+  target=mode==='drive'?'#joint-actuator-sizing':'#parametric-part-design';
+ }
+ up.href=target;
+ up.querySelector('span').textContent=text;
+ const parent=target.startsWith('#')?items.find(x=>'#'+x.id===target)?.task:null;
+ const label=parent||last?.textContent;
+ up.title=viaSearch||atRoot||query?up.textContent:t('返回','Back to ')+label;
+ up.setAttribute('aria-label',up.title);
+}
+function remember(link){
+ history.replaceState({...history.state,limit,y:window.scrollY,focus:link?.getAttribute('href')},'');
+}
+function go(){
+ const key=segment(),q=key.startsWith('search/')?key.slice(7):'';
+ const {y=0,focus}=history.state||{};
+ search.value=q;
+ render(q);
+ const active=focus && [...list.querySelectorAll('a')].find(a=>a.getAttribute('href')===focus);
+ (active||heading).focus({preventScroll:true});
+ window.scrollTo({top:y,behavior:'instant'});
+}
+function visit(hash,link){
+ if(hash===current()){window.scrollTo({top:0});return}
+ remember(link);
+ history.pushState({from:current()},'',hash);
+ go();
+}
+function back(){
+ if(from()===up.hash && history.length>1){
+  history.back();
+ }else{
+  visit(up.hash);
+ }
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a');
+ if(!link||event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(link.getAttribute('href')==='#top'){
+  event.preventDefault();
+  window.scrollTo({top:0});
+  heading.focus({preventScroll:true});
+  return;
+ }
+ if(!link.getAttribute('href')?.startsWith('#')||!link.closest('.m-shell,header'))return;
+ event.preventDefault();
+ if(link===up)back();
+ else visit(link.hash,link);
+});
 el('#workbench')?.addEventListener('click',e=>{
  const mode=e.target.closest('[data-mode]')?.dataset.mode;
  if(!mode)return;
  const hash='#workbench/'+mode;
- history.replaceState(null,'',hash);
+ history.replaceState(history.state,'',hash);
  if(lang)lang.href=counterpart+hash;
+ setParent(false,true);
 });
-let returnTo='';
-function go(){
- const key=segment();const q=key.startsWith('search/')?key.slice(7):'';
- search.value=q;render(q,true);
-}
 search.oninput=()=>{
  const q=search.value.trim();
  if(q){
-  if(!segment().startsWith('search/')){returnTo=location.hash;history.pushState(null,'','#search/'+encodeURIComponent(q))}
-  else history.replaceState(null,'','#search/'+encodeURIComponent(q));
+  const hash='#search/'+encodeURIComponent(q);
+  if(!segment().startsWith('search/')){
+   remember();
+   history.pushState({from:current()},'',hash);
+  }else history.replaceState({from:from()},'',hash);
   render(q);
- }else{history.replaceState(null,'',returnTo||'#home');render('')}
+ }else if(segment().startsWith('search/'))back();
 };
-search.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();search.value='';search.oninput()}};
+search.onkeydown=e=>{if(e.key==='Escape'&&segment().startsWith('search/')){e.preventDefault();back()}};
 function notice(text){const n=el('#m-status');n.textContent=text;clearTimeout(n.timer);n.timer=setTimeout(()=>n.textContent='',4200)}
 list.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='m-more'){const start=limit;limit+=8;rows(false);list.querySelectorAll('.m-choice')[start]?.focus()}
- if(b.dataset.modeLink){sessionStorage.setItem('skillDemo',b.dataset.modeLink);location.hash='workbench/'+b.dataset.modeLink}
+ if(b.dataset.modeLink){sessionStorage.setItem('skillDemo',b.dataset.modeLink);visit('#workbench/'+b.dataset.modeLink)}
  if(b.hasAttribute('data-copy')){
   const p=list.querySelector('pre');
   try{await navigator.clipboard.writeText(p.textContent);notice(t('示例已复制','Copied'))}
@@ -170,5 +233,5 @@ list.addEventListener('click',async e=>{
  }
 });
 window.addEventListener('hashchange',go);
-if(location.hash)go();else render('');
+if(location.hash||history.state?.y)go();else render('');
 })();

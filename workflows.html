@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 工作流 · 刘正</title>
-  <meta name="description" content="我把画零件、调试机器人、核对论文数据时常用的步骤和脚本，做成了可下载的工作流。">
+  <meta name="description" content="我开发和改进的 AI 技能，以及常用的第三方工具指南，都可以在这里按任务查找。">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/workflows.html">
   <link rel="alternate" hreflang="zh-CN" href="https://rcfansjohnnyliu.github.io/workflows.html">
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/workflows-en.html">
   <meta property="og:title" content="AI 工作流 · 刘正">
-  <meta property="og:description" content="我把画零件、调试机器人、核对论文数据时常用的步骤和脚本，做成了可下载的工作流。">
+  <meta property="og:description" content="我开发和改进的 AI 技能，以及常用的第三方工具指南，都可以在这里按任务查找。">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/skills.png">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="workflows.css">
-  <script src="skills.js?v=2" defer></script>
-  <script src="workflows.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="workflows.css?v=3">
+  <script src="skills.js?v=3" defer></script>
+  <script src="workflows.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="library.html">跳到工作流目录</a>
@@ -35,38 +35,79 @@
       <div class="wrap wf-intro">
         <div class="wf-copy">
           <h1>AI 工作流</h1>
-          <p class="bio">我把画零件、调试机器人、核对论文数据时常用的步骤和脚本，做成了可下载的工作流。</p>
-          <p class="wf-platforms">装进 Codex、Claude Code、Qwen Code、Kimi Code CLI 等 AI 助手后，就能让它按图纸计算孔距，或根据运行日志排查故障。</p>
+          <p class="bio">我开发和改进的 AI 技能，以及常用的第三方工具指南，都可以在这里按任务查找。</p>
+          <p class="wf-platforms">用 Codex、Claude Code、Qwen Code、Kimi Code CLI 等 AI 助手改零件、选电机、检查 PCB，或核对论文里的实验结果。</p>
           <div class="links">
             <a class="primary" href="library.html">我的工作流<svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
             <a class="secondary" href="catalog.html">全部工具与指南</a>
           </div>
         </div>
-        <figure class="wf-example" aria-labelledby="example-title">
-          <figcaption id="example-title">改变板宽，孔心始终距板边 8 mm</figcaption>
-          <div class="wf-viewport">
-            <canvas role="img" aria-label="带四个安装孔和一个中心孔的电机安装板"></canvas>
+        <figure class="wf-example" aria-label="交互演示">
+        <figcaption>
+          <div class="wf-tabs" role="group" aria-label="演示领域"><button type="button" data-demo="cad" aria-pressed="true" aria-controls="demo-cad">机械设计</button><button type="button" data-demo="robot" aria-pressed="false" aria-controls="demo-robot">机器人</button><button type="button" data-demo="pcb" aria-pressed="false" aria-controls="demo-pcb">PCB</button><button type="button" data-demo="research" aria-pressed="false" aria-controls="demo-research">科研</button></div>
+          <div class="arrows">
+            <button type="button" data-direction="-1" aria-label="上一个演示"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" data-direction="1" aria-label="下一个演示"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
           </div>
+        </figcaption>
+        <div class="wf-panel" id="demo-cad" aria-label="机械设计" role="group">
+          <div class="wf-subject"><span>加宽安装板，孔心距板边保持 8 mm</span><a href="library.html#parametric-part-design">查看技能 <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><canvas id="plate-preview" role="img" aria-label="电机安装板"></canvas></div>
           <div class="wf-values">
-            <div role="group" aria-label="切换板宽">
-              <button type="button" data-width="80" aria-pressed="true">80 mm</button>
-              <button type="button" data-width="100" aria-pressed="false">100 mm</button>
-            </div>
+            <div role="group" aria-label="板宽"><button type="button" data-width="80" aria-pressed="true">80 mm</button><button type="button" data-width="100" aria-pressed="false">100 mm</button></div>
             <span>横向孔距 <output id="bolt-spacing">64 mm</output></span>
           </div>
-        </figure>
+        </div><div class="wf-panel" id="demo-robot" aria-label="机器人" role="group" hidden>
+          <div class="wf-subject"><span>加大负载，关节电机会过载吗？</span><a href="library.html#joint-actuator-sizing">查看技能 <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><img src="images/wheel/s-stand.webp" alt="轮腿机器人侧视图">
+            <div class="torque">
+              <div class="torque-title">连续扭矩使用率</div>
+              <div class="duty"><div>600 rpm<b></b></div><div class="meter"><i></i></div></div>
+              <div class="duty"><div>1200 rpm<b></b></div><div class="meter"><i></i></div></div>
+              <p>示例工况 · 100% 为连续上限</p>
+            </div></div>
+          <div class="wf-values">
+            <div role="group" aria-label="负载"><button type="button" data-robot="100" aria-pressed="true">原负载</button><button type="button" data-robot="120" aria-pressed="false">加重 20%</button></div>
+            <span><output></output></span>
+          </div>
+        </div><div class="wf-panel" id="demo-pcb" aria-label="PCB" role="group" hidden>
+          <div class="wf-subject"><span>示例规则 · 走线间距至少 0.20 mm</span><a href="catalog.html#kicad">第三方指南 <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><canvas id="pcb-preview" role="img" aria-label="两条相邻的 PCB 走线"></canvas></div>
+          <div class="wf-values">
+            <div role="group" aria-label="走线净距"><button type="button" data-pcb="0.12" aria-pressed="true">0.12 mm</button><button type="button" data-pcb="0.24" aria-pressed="false">0.24 mm</button></div>
+            <span><output></output></span>
+          </div>
+        </div><div class="wf-panel" id="demo-research" aria-label="科研" role="group" hidden>
+          <div class="wf-subject"><span>论文和复现实验能直接比较吗？</span><a href="library.html#scientific-literature-research">查看技能 <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><table class="study">
+              <caption>示例数据 · 机器人行走测试</caption>
+              <thead><tr><th scope="col">评测条件</th><th scope="col">原论文</th><th scope="col">复现实验</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">机器人型号</th><td>R2</td><td>R2</td></tr>
+                <tr><th scope="row">试验次数</th><td>100</td><td>100</td></tr>
+                <tr class="terrain"><th scope="row">测试地形</th><td>平地</td><td></td></tr>
+                <tr><th scope="row">成功率</th><td>94%</td><td id="repeat-score"></td></tr>
+              </tbody>
+            </table></div>
+          <div class="wf-values">
+            <div role="group" aria-label="复现环境"><button type="button" data-research="slope" aria-pressed="true">坡道</button><button type="button" data-research="flat" aria-pressed="false">平地</button></div>
+            <span><output></output></span>
+          </div>
+        </div>
+        <span id="demo-status" role="status"></span>
+      </figure>
       </div>
     </div>
     <section class="wrap wf-steps" id="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">从下载到使用</h2>
       <ol>
         <li>
-          <h3>按任务选一个工作流</h3>
+          <h3>按任务选一个技能</h3>
           <p>比如要改电机支架，可以先看<a href="library.html#parametric-part-design">「改板宽时保持孔到边的距离」</a>，核对需要的尺寸，再下载。</p>
         </li>
         <li>
           <h3>放进你的项目</h3>
-          <p>选择 AI 助手，复制安装路径。在项目根目录下找到或新建这个目录，放入解压后的工作流文件夹。</p>
+          <p>选择 AI 助手，复制安装路径。在项目根目录下找到或新建这个目录，放入解压后的技能文件夹。</p>
           <div class="wf-install">
             <select id="assistant" aria-label="选择 AI 助手"><option value=".agents/skills/" data-doc="https://developers.openai.com/codex/skills/">Codex</option><option value=".claude/skills/" data-doc="https://code.claude.com/docs/en/skills">Claude Code</option><option value=".qwen/skills/" data-doc="https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/">Qwen Code</option><option value=".kimi-code/skills/" data-doc="https://www.kimi.com/code/docs/kimi-code-cli/customization/skills.html">Kimi Code CLI</option><option value=".gemini/skills/" data-doc="https://geminicli.com/docs/cli/skills/">Gemini CLI</option></select>
             <button type="button" id="copy-location"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>复制路径</button>

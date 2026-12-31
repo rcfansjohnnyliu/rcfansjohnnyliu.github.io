@@ -39,7 +39,10 @@ canvas {position:absolute;inset:0;width:100%;height:100%}
  #pose {font-size:.75rem;bottom:.6rem;right:.6rem;padding:0 .5rem;line-height:1.8rem}
 }
 @media(max-width:24rem){.switch,#reset{font-size:.75rem}.switch{padding:0 .6rem}.switch div{gap:.65rem}.settings{padding:1rem}}
-.m-shell{max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,78px) 0;--m-blue:#174eeb;--m-ink:#121e31;--m-text:#526176;--m-line:#dde3eb;color:var(--m-ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65}
+body.directory{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(175deg,#eef5ff 0,white 27rem)}
+.directory>main{flex:1;display:flex;flex-direction:column}
+.directory .m-shell{width:100%}
+.m-shell{max-width:var(--frame);margin:0 auto;padding:clamp(2rem,4vw,3.6rem) 0;--m-blue:#174eeb;--m-ink:#121e31;--m-text:#526176;--m-line:#dde3eb;color:var(--m-ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65}
 .m-shell [hidden]{display:none!important}
 .m-shell button,.m-shell input{font:inherit}
 .m-shell button{background:none;border:0;color:var(--m-blue);cursor:pointer;padding:0}
@@ -48,13 +51,25 @@ canvas {position:absolute;inset:0;width:100%;height:100%}
 .m-shell p,.m-shell h3{margin:0}
 .m-shell h1,:lang(en) .m-shell h1{display:block;font-size:clamp(1.75rem,3.1vw,2.6rem);font-weight:650;line-height:1.25;white-space:normal;letter-spacing:-.035em;margin:0;outline:none}
 .m-top{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-bottom:36px}
-.m-search{position:relative;flex:0 0 min(38%,340px)}
+.m-search{position:relative;flex:0 0 min(38%,22rem)}
 .m-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);stroke:#657287;stroke-width:1.7;fill:none}
-#skill-search{width:100%;font-size:15px;background:#f6f8fb;padding:11px 14px 11px 45px;border-radius:9px;line-height:22px;color:#162033;border:1px solid #dce2eb}
+#skill-search{width:100%;font-size:.94rem;background:#f8fafe;padding:11px 14px 11px 45px;border-radius:9px;line-height:22px;color:#162033;border:1px solid #dce2eb}
 #skill-search::placeholder{color:#5e6d82}
 #skill-search:focus{outline:2px solid var(--m-blue);outline-offset:1px;background:#fff}
-#trail{display:flex;flex-wrap:wrap;gap:.75rem;font-size:14px;color:#8993a6;margin-bottom:16px}
-#trail a{color:var(--m-text)}
+.m-path,#trail,.m-shell #menu-up{display:flex;align-items:center}
+.m-path{gap:1rem;margin:-12px 0 12px;font-size:.9rem;line-height:1.55}
+.m-shell #menu-up{flex:none;gap:.42rem;min-height:44px;color:#3d577c}
+.m-shell #menu-up:hover{color:var(--m-blue);text-decoration:none}
+#menu-up svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#trail{min-width:0;flex-wrap:wrap;gap:.22rem .66rem;color:#a2adbe;border-left:1px solid var(--m-line);padding-left:1rem;font-size:.86rem}
+#trail a{color:#59687e;overflow-wrap:anywhere}
+#trail a:hover{color:var(--m-blue)}
+@media(max-width:42rem){
+ .m-path{gap:.72rem;margin-bottom:.5rem}
+ #trail{padding-left:.72rem;display:block;overflow:hidden}
+ #trail :not(:last-child){display:none}
+ #trail a:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 .m-areas,.m-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
 .m-shell .m-option,.m-line,.m-choice{display:flex;align-items:center;gap:1.2rem}
 .m-shell .m-option,.m-line{padding:24px 8px;border-bottom:1px solid var(--m-line);min-height:104px;transition:background .15s}
@@ -69,7 +84,7 @@ canvas {position:absolute;inset:0;width:100%;height:100%}
 .m-shell small{display:block;font-size:.925rem;color:var(--m-text);margin-top:5px;line-height:1.55}
 .m-shell .m-choice{display:block;flex:1;color:var(--m-ink)}
 .m-line{gap:24px}
-.m-line .get,.m-line .m-how,.m-shell button.get,.m-shell a.get{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:none;color:var(--m-blue);font-weight:600;font-size:14px;border-radius:7px;min-height:42px}
+.m-line .get,.m-line .m-how,.m-shell button.get,.m-shell a.get{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:none;color:var(--m-blue);font-weight:600;font-size:.89rem;border-radius:7px;min-height:42px}
 .m-shell .get,.m-shell button.get,.m-shell a.get{border:1px solid #bacbed;padding:7px 16px}
 .m-shell .get:hover,.m-detail .m-download .get{color:white;background:#174eeb;text-decoration:none;border-color:#174eeb}
 .m-detail .m-download .get:hover{background:#123db9}
@@ -86,7 +101,7 @@ canvas {position:absolute;inset:0;width:100%;height:100%}
 .m-shell summary{display:list-item;list-style:disclosure-closed;cursor:pointer;font-weight:600;padding:8px 0}
 .m-shell details[open] summary{list-style:disclosure-open}
 .m-shell details svg{display:block;width:100%;height:auto;max-width:780px}
-.m-foot,#directory-extra{font-size:14px;color:var(--m-text);margin:30px 0 0;overflow-wrap:anywhere}
+.m-foot,#directory-extra{font-size:.89rem;color:var(--m-text);margin:30px 0 0;overflow-wrap:anywhere}
 #directory-extra{display:flex;flex-wrap:wrap;gap:12px 28px}
 .m-foot code{font:14px Consolas,monospace}
 #m-more{margin-top:18px;padding:8px 0}
@@ -108,4 +123,18 @@ canvas {position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:390px){
  .m-line{align-items:flex-start;flex-direction:column;gap:6px}
  .m-shell .m-line .get{font-size:.85rem;padding:5px 10px;min-height:36px}
+}
+
+@media(min-width:64rem){
+ .m-shell:has(.m-areas,.m-topics){padding-block:clamp(2rem,4vw,3.6rem)}
+ .m-shell:has(.m-areas,.m-topics) .m-top{margin-bottom:clamp(1.8rem,4.6vh,3.5rem)}
+ .m-shell .m-option{min-height:clamp(7.5rem,15vh,10rem);padding-inline:.8rem;gap:1.6rem}
+ .m-line{min-height:6.6rem;padding-inline:.8rem}
+ .m-icon{width:2.3rem;height:2.3rem}
+ .m-shell .m-option strong{font-size:1.31rem}
+ .m-shell small{font-size:1rem}
+ .m-request{padding:1.4rem 1.65rem}
+ .m-request pre{max-width:64em}
+ .m-info{padding:1.65rem 0;gap:2.5rem}
+ .m-shell:has(.m-areas,.m-topics) #directory-extra{margin-top:2.3rem}
 }

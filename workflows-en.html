@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Workflows · Zheng Liu</title>
-  <meta name="description" content="Download the workflows I use to model parts, debug robots and compare experimental results across papers.">
+  <meta name="description" content="Explore workflows I’ve built or extended, plus guides to third-party tools I use.">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/workflows-en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://rcfansjohnnyliu.github.io/workflows.html">
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/workflows-en.html">
   <meta property="og:title" content="AI Workflows · Zheng Liu">
-  <meta property="og:description" content="Download the workflows I use to model parts, debug robots and compare experimental results across papers.">
+  <meta property="og:description" content="Explore workflows I’ve built or extended, plus guides to third-party tools I use.">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/skills.png">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="workflows.css">
-  <script src="skills.js?v=2" defer></script>
-  <script src="workflows.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="workflows.css?v=3">
+  <script src="skills.js?v=3" defer></script>
+  <script src="workflows.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="library-en.html">Skip to the workflow library</a>
@@ -35,26 +35,67 @@
       <div class="wrap wf-intro">
         <div class="wf-copy">
           <h1>AI Workflows</h1>
-          <p class="bio">Download the workflows I use to model parts, debug robots and compare experimental results across papers.</p>
-          <p class="wf-platforms">Add them to Codex, Claude Code, Qwen Code or Kimi Code CLI. Run the same checks on a new drawing or log without rewriting the instructions.</p>
+          <p class="bio">Explore workflows I’ve built or extended, plus guides to third-party tools I use.</p>
+          <p class="wf-platforms">Use Codex, Claude Code, Qwen Code or Kimi Code CLI to model parts, size motors, check PCB layouts or compare research results.</p>
           <div class="links">
             <a class="primary" href="library-en.html">My workflows<svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
             <a class="secondary" href="catalog.html">All tools (中文)</a>
           </div>
         </div>
-        <figure class="wf-example" aria-labelledby="example-title">
-          <figcaption id="example-title">Keep bolt centres 8 mm from the edges</figcaption>
-          <div class="wf-viewport">
-            <canvas role="img" aria-label="Motor mount with four bolt holes and a central bore"></canvas>
+        <figure class="wf-example" aria-label="Interactive examples">
+        <figcaption>
+          <div class="wf-tabs" role="group" aria-label="Demo categories"><button type="button" data-demo="cad" aria-pressed="true" aria-controls="demo-cad">CAD</button><button type="button" data-demo="robot" aria-pressed="false" aria-controls="demo-robot">Robotics</button><button type="button" data-demo="pcb" aria-pressed="false" aria-controls="demo-pcb">PCB</button><button type="button" data-demo="research" aria-pressed="false" aria-controls="demo-research">Research</button></div>
+          <div class="arrows">
+            <button type="button" data-direction="-1" aria-label="Previous example"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" data-direction="1" aria-label="Next example"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
           </div>
+        </figcaption>
+        <div class="wf-panel" id="demo-cad" aria-label="CAD" role="group">
+          <div class="wf-subject"><span>Keep bolt centres 8 mm from the edges</span><a href="library-en.html#parametric-part-design">Details <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><canvas id="plate-preview" role="img" aria-label="Motor mount"></canvas></div>
           <div class="wf-values">
-            <div role="group" aria-label="Change plate width">
-              <button type="button" data-width="80" aria-pressed="true">80 mm</button>
-              <button type="button" data-width="100" aria-pressed="false">100 mm</button>
-            </div>
+            <div role="group" aria-label="Plate width"><button type="button" data-width="80" aria-pressed="true">80 mm</button><button type="button" data-width="100" aria-pressed="false">100 mm</button></div>
             <span>Bolt spacing <output id="bolt-spacing">64 mm</output></span>
           </div>
-        </figure>
+        </div><div class="wf-panel" id="demo-robot" aria-label="Robotics" role="group" hidden>
+          <div class="wf-subject"><span>Can the joint handle more load?</span><a href="library-en.html#joint-actuator-sizing">Details <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><img src="images/wheel/s-stand.webp" alt="Wheel-legged robot in side view">
+            <div class="torque">
+              <div class="torque-title">Continuous torque used</div>
+              <div class="duty"><div>600 rpm<b></b></div><div class="meter"><i></i></div></div>
+              <div class="duty"><div>1200 rpm<b></b></div><div class="meter"><i></i></div></div>
+              <p>Example · 100% is the limit</p>
+            </div></div>
+          <div class="wf-values">
+            <div role="group" aria-label="Load"><button type="button" data-robot="100" aria-pressed="true">Base</button><button type="button" data-robot="120" aria-pressed="false">+20%</button></div>
+            <span><output></output></span>
+          </div>
+        </div><div class="wf-panel" id="demo-pcb" aria-label="PCB" role="group" hidden>
+          <div class="wf-subject"><span>Example rule · 0.20 mm minimum gap</span><a href="catalog.html#kicad">Guide (中文) <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><canvas id="pcb-preview" role="img" aria-label="Clearance between two PCB traces"></canvas></div>
+          <div class="wf-values">
+            <div role="group" aria-label="Trace clearance"><button type="button" data-pcb="0.12" aria-pressed="true">0.12 mm</button><button type="button" data-pcb="0.24" aria-pressed="false">0.24 mm</button></div>
+            <span><output></output></span>
+          </div>
+        </div><div class="wf-panel" id="demo-research" aria-label="Research" role="group" hidden>
+          <div class="wf-subject"><span>Can we compare the two runs?</span><a href="library-en.html#scientific-literature-research">Details <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><table class="study">
+              <caption>Sample data · Robot walking test</caption>
+              <thead><tr><th scope="col">Test setup</th><th scope="col">Paper</th><th scope="col">Replication</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Robot</th><td>R2</td><td>R2</td></tr>
+                <tr><th scope="row">Trials</th><td>100</td><td>100</td></tr>
+                <tr class="terrain"><th scope="row">Terrain</th><td>Flat</td><td></td></tr>
+                <tr><th scope="row">Success rate</th><td>94%</td><td id="repeat-score"></td></tr>
+              </tbody>
+            </table></div>
+          <div class="wf-values">
+            <div role="group" aria-label="Test terrain"><button type="button" data-research="slope" aria-pressed="true">Slope</button><button type="button" data-research="flat" aria-pressed="false">Flat</button></div>
+            <span><output></output></span>
+          </div>
+        </div>
+        <span id="demo-status" role="status"></span>
+      </figure>
       </div>
     </div>
     <section class="wrap wf-steps" id="setup" aria-labelledby="setup-title">

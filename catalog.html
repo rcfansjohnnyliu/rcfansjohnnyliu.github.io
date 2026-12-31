@@ -8,13 +8,17 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:0 clamp(20px,6vw,96px);font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#fff;color:#14223a}
-header{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid #e0e6ee;gap:10px}
+html{--frame:clamp(72rem,81vw,80rem);font-size:clamp(100%,calc(56% + .55vw),120%)}
+header{width:100%;max-width:var(--frame);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid #e0e6ee;gap:10px}
 header a{color:#243a5c;text-decoration:none;font-size:.9rem}
 header a:first-child{display:inline-flex;align-items:center;gap:clamp(5px,1.5vw,9px);font-weight:650;color:#12213a;font-size:clamp(.9rem,4.5vw,1.16rem);letter-spacing:-.03em}
 header a:first-child img{width:clamp(30px,10vw,44px);height:auto}
 header a:hover{color:#174eeb}
 @media(max-width:24rem){header a:first-child span{display:none}}
-.m-shell{max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,78px) 0;--m-blue:#174eeb;--m-ink:#121e31;--m-text:#526176;--m-line:#dde3eb;color:var(--m-ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65}
+body.directory{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(175deg,#eef5ff 0,white 27rem)}
+.directory>main{flex:1;display:flex;flex-direction:column}
+.directory .m-shell{width:100%}
+.m-shell{max-width:var(--frame);margin:0 auto;padding:clamp(2rem,4vw,3.6rem) 0;--m-blue:#174eeb;--m-ink:#121e31;--m-text:#526176;--m-line:#dde3eb;color:var(--m-ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65}
 .m-shell [hidden]{display:none!important}
 .m-shell button,.m-shell input{font:inherit}
 .m-shell button{background:none;border:0;color:var(--m-blue);cursor:pointer;padding:0}
@@ -23,13 +27,25 @@ header a:hover{color:#174eeb}
 .m-shell p,.m-shell h3{margin:0}
 .m-shell h1,:lang(en) .m-shell h1{display:block;font-size:clamp(1.75rem,3.1vw,2.6rem);font-weight:650;line-height:1.25;white-space:normal;letter-spacing:-.035em;margin:0;outline:none}
 .m-top{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-bottom:36px}
-.m-search{position:relative;flex:0 0 min(38%,340px)}
+.m-search{position:relative;flex:0 0 min(38%,22rem)}
 .m-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);stroke:#657287;stroke-width:1.7;fill:none}
-#skill-search{width:100%;font-size:15px;background:#f6f8fb;padding:11px 14px 11px 45px;border-radius:9px;line-height:22px;color:#162033;border:1px solid #dce2eb}
+#skill-search{width:100%;font-size:.94rem;background:#f8fafe;padding:11px 14px 11px 45px;border-radius:9px;line-height:22px;color:#162033;border:1px solid #dce2eb}
 #skill-search::placeholder{color:#5e6d82}
 #skill-search:focus{outline:2px solid var(--m-blue);outline-offset:1px;background:#fff}
-#trail{display:flex;flex-wrap:wrap;gap:.75rem;font-size:14px;color:#8993a6;margin-bottom:16px}
-#trail a{color:var(--m-text)}
+.m-path,#trail,.m-shell #menu-up{display:flex;align-items:center}
+.m-path{gap:1rem;margin:-12px 0 12px;font-size:.9rem;line-height:1.55}
+.m-shell #menu-up{flex:none;gap:.42rem;min-height:44px;color:#3d577c}
+.m-shell #menu-up:hover{color:var(--m-blue);text-decoration:none}
+#menu-up svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#trail{min-width:0;flex-wrap:wrap;gap:.22rem .66rem;color:#a2adbe;border-left:1px solid var(--m-line);padding-left:1rem;font-size:.86rem}
+#trail a{color:#59687e;overflow-wrap:anywhere}
+#trail a:hover{color:var(--m-blue)}
+@media(max-width:42rem){
+ .m-path{gap:.72rem;margin-bottom:.5rem}
+ #trail{padding-left:.72rem;display:block;overflow:hidden}
+ #trail :not(:last-child){display:none}
+ #trail a:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 .m-areas,.m-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
 .m-shell .m-option,.m-line,.m-choice{display:flex;align-items:center;gap:1.2rem}
 .m-shell .m-option,.m-line{padding:24px 8px;border-bottom:1px solid var(--m-line);min-height:104px;transition:background .15s}
@@ -44,7 +60,7 @@ header a:hover{color:#174eeb}
 .m-shell small{display:block;font-size:.925rem;color:var(--m-text);margin-top:5px;line-height:1.55}
 .m-shell .m-choice{display:block;flex:1;color:var(--m-ink)}
 .m-line{gap:24px}
-.m-line .get,.m-line .m-how,.m-shell button.get,.m-shell a.get{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:none;color:var(--m-blue);font-weight:600;font-size:14px;border-radius:7px;min-height:42px}
+.m-line .get,.m-line .m-how,.m-shell button.get,.m-shell a.get{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:none;color:var(--m-blue);font-weight:600;font-size:.89rem;border-radius:7px;min-height:42px}
 .m-shell .get,.m-shell button.get,.m-shell a.get{border:1px solid #bacbed;padding:7px 16px}
 .m-shell .get:hover,.m-detail .m-download .get{color:white;background:#174eeb;text-decoration:none;border-color:#174eeb}
 .m-detail .m-download .get:hover{background:#123db9}
@@ -61,7 +77,7 @@ header a:hover{color:#174eeb}
 .m-shell summary{display:list-item;list-style:disclosure-closed;cursor:pointer;font-weight:600;padding:8px 0}
 .m-shell details[open] summary{list-style:disclosure-open}
 .m-shell details svg{display:block;width:100%;height:auto;max-width:780px}
-.m-foot,#directory-extra{font-size:14px;color:var(--m-text);margin:30px 0 0;overflow-wrap:anywhere}
+.m-foot,#directory-extra{font-size:.89rem;color:var(--m-text);margin:30px 0 0;overflow-wrap:anywhere}
 #directory-extra{display:flex;flex-wrap:wrap;gap:12px 28px}
 .m-foot code{font:14px Consolas,monospace}
 #m-more{margin-top:18px;padding:8px 0}
@@ -85,12 +101,29 @@ header a:hover{color:#174eeb}
  .m-shell .m-line .get{font-size:.85rem;padding:5px 10px;min-height:36px}
 }
 
+@media(min-width:64rem){
+ .m-shell:has(.m-areas,.m-topics){padding-block:clamp(2rem,4vw,3.6rem)}
+ .m-shell:has(.m-areas,.m-topics) .m-top{margin-bottom:clamp(1.8rem,4.6vh,3.5rem)}
+ .m-shell .m-option{min-height:clamp(7.5rem,15vh,10rem);padding-inline:.8rem;gap:1.6rem}
+ .m-line{min-height:6.6rem;padding-inline:.8rem}
+ .m-icon{width:2.3rem;height:2.3rem}
+ .m-shell .m-option strong{font-size:1.31rem}
+ .m-shell small{font-size:1rem}
+ .m-request{padding:1.4rem 1.65rem}
+ .m-request pre{max-width:64em}
+ .m-info{padding:1.65rem 0;gap:2.5rem}
+ .m-shell:has(.m-areas,.m-topics) #directory-extra{margin-top:2.3rem}
+}
+
 </style>
 </head>
-<body>
-<header><a href="#home"><img width="54" height="28" src="mark.svg?v=10" alt="">Zheng Liu<span> / 工具目录</span></a><a href="workflows.html">工作流总览 ↗</a></header>
+<body class="directory">
+<header><a href="#home"><img width="54" height="28" src="mark.svg?v=10" alt="">Zheng Liu<span> / 工具目录</span></a><a href="index.html">个人主页 ↗</a></header>
 <main><div class="m-shell" id="library">
- <div id="trail" hidden></div>
+ <div class="m-path">
+  <a id="menu-up" href="workflows.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg><span>返回</span></a>
+  <div id="trail" hidden></div>
+ </div>
  <div class="m-top">
   <h1 id="menu-title" tabindex="-1">工作流目录</h1>
   <div class="m-search">
@@ -132,7 +165,7 @@ const icon=id=>'<svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24"><path
 const rel=(id,text)=>'<a href="#'+safe(id)+'">'+safe(text)+'</a>';
 const ext=(url,title)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+safe(title)+' ↗</a>';
 const local=r=>window.localPacks?.[r.name];
-const action=r=>local(r)||r.zip?t('下载工作流','Download'):r.archive?'下载原库':'获取方式';
+const action=r=>local(r)||r.zip?t('下载技能','Download'):r.archive?'下载原库':'获取方式';
 function download(r){
  const l=local(r);
  if(l)return '<a class="get" href="dist/skills/'+safe(l.file)+'" download>'+action(r)+'</a>';
@@ -167,11 +200,12 @@ function results(q){
 }
 let shown=[],limit=8;
 function rows(reset=true){
- if(reset)limit=8;
+ if(reset)limit=history.state?.limit||8;
  list.className='m-results';
  list.innerHTML=shown.slice(0,limit).map(item).join('')+
   (shown.length>limit?'<button id="m-more">'+t('再看几项','Show more')+'</button>':'')+
   (shown.length?'':'<p class="m-empty">'+t('没有找到。试试“孔距”“查价格”或“写论文”。','Try “CAD”, “motor” or “writing”.')+'</p>');
+ if(el('#workbench') && segment().startsWith('search/'))list.insertAdjacentHTML('beforeend','<p class="m-foot"><a href="catalog.html#search/'+encodeURIComponent(segment().slice(7))+'">'+t('在全部工具中搜索 →','Search the full catalog (中文) →')+'</a></p>');
 }
 function detail(r){
  const full=!!local(r)||!!r.zip;
@@ -185,7 +219,7 @@ function detail(r){
  list.className='m-detail';
  list.innerHTML='<div class="m-download">'+download(r)+(size?'<small>ZIP · '+(size<1048576?Math.max(1,Math.round(size/1024))+' KB':(size/1048576).toFixed(1)+' MB')+'</small>':r.guideBody?'<small>任务指南 ZIP · 不含原工具</small>':'')+'</div>'+
   '<p class="m-benefit">'+safe(r.benefit)+'</p><div class="m-info"><div><h3>'+t('准备什么','What you need')+'</h3><p>'+safe(r.input)+'</p></div><div><h3>'+t('怎么使用','How to use it')+'</h3><p>'+safe(full?r.install:'把指南解压到所用助手的项目目录。'+r.access)+'</p>'+
-  '<a href="workflows.html#setup">查看安装步骤</a>　'+(r.archive?ext(r.archive,'下载原库 ZIP')+'　':'')+(r.link?ext(r.link,r.repo||t('查看源文件','Source files')):'')+(r.runtime?' '+ext(r.runtime,t('CAD 运行环境','CAD runtime')):'')+'</div></div>'+
+  (r.archive?ext(r.archive,'下载原库 ZIP')+'　':'')+'<a href="'+t('workflows.html','workflows-en.html')+'#setup">'+t('查看安装步骤','Setup instructions')+'</a>　'+(r.link?ext(r.link,r.repo||t('查看源文件','Source files')):'')+(r.runtime?' '+ext(r.runtime,t('CAD 运行环境','CAD runtime')):'')+'</div></div>'+
   (demo?'<button data-mode-link="'+file+'">'+t('打开交互演示','Open live demo')+' →</button>':'')+prompt+
   (more?'<details><summary>'+t('查看示例结果和说明','Results and notes')+'</summary>'+(r.chart||'')+'<p>'+safe(r.sample||r.demo)+'</p><p>'+safe(r.evidence)+'</p></details>':'')+
   '<p class="m-foot">'+safe(r.title)+' · '+safe(source)+'<br><code>'+safe(r.name)+'</code>'+
@@ -195,19 +229,18 @@ function detail(r){
 function segment(){
  try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}
 }
-function render(q,focus=false){
+function render(q){
  const key=segment(), r=items.find(s=>s.id===key);
  const a=key.split('/')[0], k=key.split('/')[1];
  const group=Object.hasOwn(areas,r?.area||a)?areas[r?.area||a]:null, topic=group&&Object.hasOwn(group.topics,r?.topic||k)?group.topics[r?.topic||k]:null;
  let trail=[rel('home',t('所有分类','Categories'))], title=t('你想做什么？','What do you want to do?');
- const demo=el('#workbench'),isDemo=!!demo&&!q&&key==='workbench';
+ const demo=el('#workbench'),isDemo=!!demo&&!q&&['workbench','workbench/cad','workbench/drive'].includes(key);
  if(demo){
   demo.hidden=el('.fine').hidden=!isDemo;
-  if(isDemo)window.showExample(sessionStorage.getItem('skillDemo')||'cad');
+  if(isDemo)window.showExample(k||sessionStorage.getItem('skillDemo')||'cad');
  }
  if(q){
   shown=results(q);title=t('搜索结果','Search results');rows();
-  if(el('#workbench'))list.insertAdjacentHTML('beforeend','<p class="m-foot"><a href="catalog.html#search/'+encodeURIComponent(q)+'">'+t('在全部工具中搜索 →','Search the full catalog (中文) →')+'</a></p>');
  }else if(isDemo){
   title=t('交互演示','Interactive examples');list.innerHTML='';
  }else if(r){
@@ -231,30 +264,100 @@ function render(q,focus=false){
  }
  crumbs.innerHTML=trail.join('<span aria-hidden="true">/</span>');crumbs.hidden=!trail.length;
  heading.textContent=title;
- document.title=trail.length?title+' · AI 工作流':homeTitle;
+ document.title=trail.length?title+t(' · AI 工作流',' · AI Workflows'):homeTitle;
  if(lang)lang.href=counterpart+location.hash;
  el('#directory-extra').hidden=!!trail.length;
- if(focus){window.scrollTo({top:0,behavior:'instant'});heading.focus({preventScroll:true})}
+ setParent(trail.length===0,isDemo,r,q);
 }
-let returnTo='';
+// Remember the list the visitor actually saw, including expanded search results.
+const current=()=>location.hash||'#home';
+const from=()=>history.state?.from;
+const up=el('#menu-up');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+function setParent(atRoot,isDemo,record,query){
+ const root=t('workflows.html','workflows-en.html');
+ const previous=from();
+ const viaSearch=record && previous?.startsWith('#search/');
+ const text=atRoot?t('返回工作流总览','Back to overview'):viaSearch?t('返回搜索结果','Back to results'):t('返回','Back');
+ const last=crumbs.querySelector('a:last-child');
+ let target=last?.getAttribute('href')||root;
+ if(viaSearch || (query && previous))target=previous;
+ if(isDemo){
+  const mode=el('[data-mode][aria-pressed=true]').dataset.mode;
+  target=mode==='drive'?'#joint-actuator-sizing':'#parametric-part-design';
+ }
+ up.href=target;
+ up.querySelector('span').textContent=text;
+ const parent=target.startsWith('#')?items.find(x=>'#'+x.id===target)?.task:null;
+ const label=parent||last?.textContent;
+ up.title=viaSearch||atRoot||query?up.textContent:t('返回','Back to ')+label;
+ up.setAttribute('aria-label',up.title);
+}
+function remember(link){
+ history.replaceState({...history.state,limit,y:window.scrollY,focus:link?.getAttribute('href')},'');
+}
 function go(){
- const key=segment();const q=key.startsWith('search/')?key.slice(7):'';
- search.value=q;render(q,true);
+ const key=segment(),q=key.startsWith('search/')?key.slice(7):'';
+ const {y=0,focus}=history.state||{};
+ search.value=q;
+ render(q);
+ const active=focus && [...list.querySelectorAll('a')].find(a=>a.getAttribute('href')===focus);
+ (active||heading).focus({preventScroll:true});
+ window.scrollTo({top:y,behavior:'instant'});
 }
+function visit(hash,link){
+ if(hash===current()){window.scrollTo({top:0});return}
+ remember(link);
+ history.pushState({from:current()},'',hash);
+ go();
+}
+function back(){
+ if(from()===up.hash && history.length>1){
+  history.back();
+ }else{
+  visit(up.hash);
+ }
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a');
+ if(!link||event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(link.getAttribute('href')==='#top'){
+  event.preventDefault();
+  window.scrollTo({top:0});
+  heading.focus({preventScroll:true});
+  return;
+ }
+ if(!link.getAttribute('href')?.startsWith('#')||!link.closest('.m-shell,header'))return;
+ event.preventDefault();
+ if(link===up)back();
+ else visit(link.hash,link);
+});
+el('#workbench')?.addEventListener('click',e=>{
+ const mode=e.target.closest('[data-mode]')?.dataset.mode;
+ if(!mode)return;
+ const hash='#workbench/'+mode;
+ history.replaceState(history.state,'',hash);
+ if(lang)lang.href=counterpart+hash;
+ setParent(false,true);
+});
 search.oninput=()=>{
  const q=search.value.trim();
  if(q){
-  if(!segment().startsWith('search/')){returnTo=location.hash;history.pushState(null,'','#search/'+encodeURIComponent(q))}
-  else history.replaceState(null,'','#search/'+encodeURIComponent(q));
+  const hash='#search/'+encodeURIComponent(q);
+  if(!segment().startsWith('search/')){
+   remember();
+   history.pushState({from:current()},'',hash);
+  }else history.replaceState({from:from()},'',hash);
   render(q);
- }else{history.replaceState(null,'',returnTo||'#home');render('')}
+ }else if(segment().startsWith('search/'))back();
 };
-search.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();search.value='';search.oninput()}};
+search.onkeydown=e=>{if(e.key==='Escape'&&segment().startsWith('search/')){e.preventDefault();back()}};
 function notice(text){const n=el('#m-status');n.textContent=text;clearTimeout(n.timer);n.timer=setTimeout(()=>n.textContent='',4200)}
 list.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='m-more'){const start=limit;limit+=8;rows(false);list.querySelectorAll('.m-choice')[start]?.focus()}
- if(b.dataset.modeLink){sessionStorage.setItem('skillDemo',b.dataset.modeLink);location.hash='workbench'}
+ if(b.dataset.modeLink){sessionStorage.setItem('skillDemo',b.dataset.modeLink);visit('#workbench/'+b.dataset.modeLink)}
  if(b.hasAttribute('data-copy')){
   const p=list.querySelector('pre');
   try{await navigator.clipboard.writeText(p.textContent);notice(t('示例已复制','Copied'))}
@@ -266,11 +369,11 @@ list.addEventListener('click',async e=>{
   const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(guide?r.guideBody:r.zip),c=>c.charCodeAt(0))],{type:'application/zip'}));
   const a=document.createElement('a');a.href=url;a.download=(guide?r.guideName:r.package)+'.zip';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  notice(guide?'下载的是任务指南，原工具请在详情中查看。':t('请按所用助手的说明解压到项目目录。','Unzip into the project’s .agents/skills/ folder.'));
+  notice(guide?'下载的是任务指南，原工具请在详情中查看。':t('请按所用助手的说明解压到项目目录。','Unzip into your assistant’s project directory.'));
  }
 });
 window.addEventListener('hashchange',go);
-if(location.hash)go();else render('');
+if(location.hash||history.state?.y)go();else render('');
 })();
 </script>
 </body>

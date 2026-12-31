@@ -117,7 +117,7 @@ def page():
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="main.js?v=2" defer></script>
 </head>
 <body id="top">

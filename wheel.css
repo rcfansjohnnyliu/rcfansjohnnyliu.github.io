@@ -7,7 +7,7 @@
   --mono: "Cascadia Mono", Consolas, monospace;
   --pad: clamp(20px, 5vw, 74px);
   color: var(--ink);
-  font: 16px/1.7 "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: clamp(100%, calc(56% + .55vw), 120%)/1.7 "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   scroll-padding-top: 70px;
 }
 * { box-sizing: border-box; }
@@ -18,7 +18,7 @@ a:hover { color: var(--blue); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 button { cursor: pointer; font: inherit; color: inherit; }
 header, footer, .lead, .content, nav > div {
-  width: min(calc(100% - 2 * var(--pad)), 1120px);
+  width: min(calc(100% - 2 * var(--pad)), clamp(70rem, 80vw, 77rem));
   margin-inline: auto;
 }
 header, footer, .brand, nav > div, dialog div, .hardware, .moment, .switch {

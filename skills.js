@@ -3,7 +3,7 @@ const one = q => document.querySelector(q);
 const all = q => [...document.querySelectorAll(q)];
 const en = document.documentElement.lang === 'en';
 const t = (cn, eng) => en ? eng : cn;
-const canvas = one('canvas'), ctx = canvas.getContext('2d');
+const canvas = one('#plate-preview, .viewer canvas'), ctx = canvas.getContext('2d');
 const ink = '#233950', blue = '#174eeb', tau = Math.PI * 2;
 const preview = one('.wf-example');
 let previewWidth = 80;
@@ -129,6 +129,13 @@ function plate(){
 }
 
 // Same continuous envelope and two duty points as the offline sizing example.
+function dutyPoints(ratio,load){
+  return [[100,3],[200,4]].map(([speed,torque])=>{
+    const rpm=speed*ratio,nm=torque*load/(ratio*.9);
+    const limit=rpm<=1200?1-rpm/6000:.8-(rpm-1200)/3000;
+    return {rpm,nm,limit,margin:limit-nm};
+  });
+}
 function drive(){
   const ratio=value('gear'), load=value('load')/100;
   const X=rpm=>44+rpm/2400*(w-68),Y=nm=>h-36-nm/2.2*(h-84);
@@ -147,15 +154,13 @@ function drive(){
   ctx.setLineDash([6,4]);line(motor.map(([x,,y])=>[X(x),Y(y)]),'#64748b',1.8);ctx.setLineDash([]);
   const legend=(label,color,x)=>{line([[x,25],[x+18,25]],color,2);textAt(label,x+23,25,'left',color)};
   legend(t('连续','Continuous'),blue,58);legend(t('峰值','Peak'),'#53647b',small?160:213);
-  const points=[[100,3],[200,4]].map(([speed,torque],i)=>{
-    const rpm=speed*ratio,nm=torque*load/(ratio*.9);
-    const limit=rpm<=1200?1-rpm/6000:.8-(rpm-1200)/3000;
+  const points=dutyPoints(ratio,load);
+  points.forEach(({rpm,nm,limit},i)=>{
     const x=X(rpm),y=Y(nm), color=nm>limit?'#aa370c':'#0b514a';
     line([[x,Y(limit)],[x,y]],color,1.5);
     ctx.beginPath();ctx.arc(x,y,5,0,tau);ctx.fillStyle=color;ctx.fill();
     ctx.lineWidth=1.5;ctx.strokeStyle='white';ctx.stroke();
     textAt('P'+(i+1),x+8,y-11,'left',color);
-    return {rpm,margin:limit-nm};
   });
   const worst=points[0].margin<points[1].margin?0:1;
   const p=points[worst];

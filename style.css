@@ -1,5 +1,7 @@
 /* Layout and typography */
 :root {
+  font-size: clamp(100%, calc(56% + .55vw), 120%);
+  --frame: clamp(72rem, 81vw, 80rem);
   --ink: #121923;
   --text: #3d495c;
   --muted: #5b687b;
@@ -32,7 +34,7 @@ img, svg { display: block; }
 ul { list-style: none; padding: 0; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
 ::selection { color: var(--ink); background: #ccdfff; }
-.wrap { width: min(72rem, 100% - var(--pad) * 2); margin-inline: auto; }
+.wrap { width: min(var(--frame), 100% - var(--pad) * 2); margin-inline: auto; }
 .icon { display: inline-block; width: 1.18em; height: 1.18em; vertical-align: middle; flex: none; }
 .skip { position: fixed; left: 1rem; top: 1rem; background: var(--paper); padding: .75rem; z-index: 20; transform: translateY(-160%); }
 .skip:focus { transform: translateY(0); }
@@ -50,7 +52,7 @@ header { position: sticky; top: 0; height: var(--top); display: grid; align-item
   justify-content: space-between;
   gap: 2rem;
   padding-inline: 1.5rem;
-  width: min(75rem, 100% - 2rem);
+  width: min(var(--frame) + 3rem, 100% - 2rem);
   border-radius: 3rem;
   background: var(--glass);
   box-shadow: var(--rim), 0 9px 30px #25477510;
