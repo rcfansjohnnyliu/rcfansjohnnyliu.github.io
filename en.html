@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="main.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -71,23 +71,23 @@
         <div class="journal-intro">
           <p class="eyebrow">Design journal　/　2026.11 – 12</p>
           <h3><a href="wheel-en.html">Wheel-legged robots</a></h3>
-          <p>I wanted each wheel to lift independently. Folding the shin took up the space I needed for the drives. I explored three ways to fit them.</p>
+          <p>Once the robot could balance, I wanted it to climb a step one wheel at a time. To control knee flexion separately, I <a href="wheel-en.html#to-servo">switched to serial legs</a>. To extend the supporting leg quickly under load, I then <a href="wheel-en.html#to-motor">tried joint motors</a>.</p>
           <a class="journal-go" href="wheel-en.html">Follow the design process　→</a>
         </div>
         <div class="journal-paths">
         <a class="path-parallel" href="wheel-en.html#parallel">
           <img src="images/wheel/p-front.webp" alt="" width="110" height="104">
-          <span><strong>Parallel · servos</strong><em>V1.0 → V1.1C → P55</em><small>With the servos on the body, I had to make room for battery removal and a forward-facing camera.</small></span>
+          <span><strong>Parallel · servos</strong><em>V1.0 → V1.1C → P55</em><small>Body-mounted servos kept weight off the moving leg while I tuned balance. Changing the fold meant coordinating both links.</small></span>
           <span aria-hidden="true">↗</span>
         </a>
         <a class="path-servo" href="wheel-en.html#servo">
           <img src="images/wheel/s-face.webp" alt="" width="110" height="104">
-          <span><strong>Serial · servos</strong><em>B-T1 → B-G1 → B-G2</em><small>A brace blocked the shin. I reshaped it, then checked the crouch and the battery door on the twin-ear design.</small></span>
+          <span><strong>Serial · servos</strong><em>B-T1 → B-G1 → B-G2</em><small>I kept the servos and split hip swing from knee flexion. The first calculations showed a knee torque shortfall on one wheel.</small></span>
           <span aria-hidden="true">↗</span>
         </a>
         <a class="path-motor" href="wheel-en.html#motor">
           <img src="images/wheel/m-final.webp" alt="" width="110" height="104">
-          <span><strong>Serial · motors</strong><em>R06B → R32 → R38</em><small>Moving the motors up crowded the springs and wiring. I checked the fold and planned a single-wheel trial.</small></span>
+          <span><strong>Serial · motors</strong><em>R06B → R32 → R38</em><small>I kept the serial leg and moved the knee motor up the thigh. That left less room for wiring and springs. Extension speed under load still needs testing.</small></span>
           <span aria-hidden="true">↗</span>
         </a>
         </div>

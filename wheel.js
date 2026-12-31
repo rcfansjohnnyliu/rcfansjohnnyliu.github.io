@@ -6,7 +6,7 @@ const nav = all('nav a');
 const sections = nav.map(link => one(link.hash));
 const language = one('#language');
 const otherEdition = language.href;
-const steps = all('article[id]');
+const steps = all('article[id], .decision[id]');
 
 // Normal fragment links keep the full story available, even with JS disabled.
 function markChapter() {

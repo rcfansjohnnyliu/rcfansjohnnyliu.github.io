@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="main.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -71,23 +71,23 @@
         <div class="journal-intro">
           <p class="eyebrow">研发历程　/　2026.11 – 12</p>
           <h3><a href="wheel.html">轮腿机器人</a></h3>
-          <p>我想让两个轮子能各自抬起来。腿一收，原本空着的地方就被小腿占了。驱动器该放在哪儿？我同时试了三种做法。</p>
+          <p>车能站稳后，我想试试让一侧车轮先上台阶。为了单独调节屈膝动作，我<a href="wheel.html#to-servo">从并联改成串联</a>。另一条腿要在负重时快速伸直，我又<a href="wheel.html#to-motor">试了关节电机</a>。</p>
           <a class="journal-go" href="wheel.html">看完整迭代过程　→</a>
         </div>
         <div class="journal-paths">
         <a class="path-parallel" href="wheel.html#parallel">
           <img src="images/wheel/p-front.webp" alt="" width="110" height="104">
-          <span><strong>舵机并联</strong><em>V1.0 → V1.1C → P55</em><small>舵机挤占了换电空间。我重排电控，保留五杆，再转动设备仓让镜头朝前。</small></span>
+          <span><strong>舵机并联</strong><em>V1.0 → V1.1C → P55</em><small>我把舵机固定在机身，减轻摆腿的负担，先让车在屈伸时站稳。要改变收腿轨迹，两组连杆得一起调。</small></span>
           <span aria-hidden="true">↗</span>
         </a>
         <a class="path-servo" href="wheel.html#servo">
           <img src="images/wheel/s-face.webp" alt="" width="110" height="104">
-          <span><strong>舵机串联</strong><em>B-T1 → B-G1 → B-G2</em><small>加强梁挡住了小腿。我把梁改窄，逐度检查深蹲，再为双耳版留出换电空间。</small></span>
+          <span><strong>舵机串联</strong><em>B-T1 → B-G1 → B-G2</em><small>我沿用原来的舵机，一台带动大腿，一台负责屈膝。初版计算显示，单轮支撑时膝舵机的持续力矩不够。</small></span>
           <span aria-hidden="true">↗</span>
         </a>
         <a class="path-motor" href="wheel.html#motor">
           <img src="images/wheel/m-final.webp" alt="" width="110" height="104">
-          <span><strong>全电机串联</strong><em>R06B → R32 → R38</em><small>膝电机移到大腿根部后，我重新检查弹簧和走线。接下来准备单独试一只轮子。</small></span>
+          <span><strong>全电机串联</strong><em>R06B → R32 → R38</em><small>我保留串联腿，把膝电机移到大腿根部。弹簧和线束的空间更紧了，负重时的伸腿速度还要实测。</small></span>
           <span aria-hidden="true">↗</span>
         </a>
         </div>

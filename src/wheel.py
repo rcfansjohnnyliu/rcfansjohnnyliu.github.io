@@ -1,6 +1,6 @@
 """Build the homepage feature and bilingual design journal from shared milestones."""
 from html import escape
-from wheel_story import chapters, origin, routes, steps
+from wheel_story import chapters, decisions, origin, routes, steps
 
 
 def feature(lang):
@@ -22,8 +22,7 @@ def feature(lang):
         <div class="journal-intro">
           <p class="eyebrow">{t('研发历程', 'Design journal')}　/　2026.11 – 12</p>
           <h3><a href="{link}">{t('轮腿机器人','Wheel-legged robots')}</a></h3>
-          <p>{t('我想让两个轮子能各自抬起来。腿一收，原本空着的地方就被小腿占了。驱动器该放在哪儿？我同时试了三种做法。',
-                'I wanted each wheel to lift independently. Folding the shin took up the space I needed for the drives. I explored three ways to fit them.')}</p>
+          <p>{t('车能站稳后，我想试试让一侧车轮先上台阶。为了单独调节屈膝动作，我', 'Once the robot could balance, I wanted it to climb a step one wheel at a time. To control knee flexion separately, I ')}<a href="{link}#to-servo">{t('从并联改成串联','switched to serial legs')}</a>{t('。另一条腿要在负重时快速伸直，我又', '. To extend the supporting leg quickly under load, I then ')}<a href="{link}#to-motor">{t('试了关节电机','tried joint motors')}</a>{t('。','.')}</p>
           <a class="journal-go" href="{link}">{t('看完整迭代过程','Follow the design process')}　→</a>
         </div>
         <div class="journal-paths">{''.join(links)}
@@ -67,6 +66,20 @@ def wheel_page(lang, site):
             controls += f"""<a class="face" href="images/wheel/s-face.webp"><img src="images/wheel/s-face.webp" alt="{t('R5 紫色双耳版整机','R5 with the purple ears')}">{t('看双耳版正面与换电门','See the face and battery door')} ↗</a>"""
         return f'<div class="gallery {mode}"><div class="shots">{"".join(photo(*pic) for pic in pics)}</div>{controls}</div>'
 
+    def decision(key, n):
+        if key not in decisions:
+            return ''
+        change = decisions[key]
+        target = change['target']
+        return f"""
+        <aside class="decision" id="to-{target}">
+          <div class="turn-label"><span>{n:02d}　{t(*routes[key])}</span> → <span>{n+1:02d}　{t(*routes[target])}</span></div>
+          <h3>{t(*change['title'])}</h3>
+          <p>{t(*change['reason'])}</p>
+          <p>{t(*change['choice'])}</p>
+          <a href="#{target}">{t('接着看', 'Next')}　{t(*routes[target])} ↓</a>
+        </aside>"""
+
     def chapter(key, n):
         branch = chapters[key]
         items = []
@@ -89,7 +102,7 @@ def wheel_page(lang, site):
           <h2>{heading}</h2>
           <p>{t(*branch['setup'])}</p>
         </div>
-        <div class="chain">{''.join(items)}</div>
+        <div class="chain">{''.join(items)}</div>{decision(key, n)}
       </section>"""
 
     def timeline():
@@ -133,8 +146,8 @@ def wheel_page(lang, site):
   <link rel="alternate" hreflang="en" href="{site}wheel-en.html">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="wheel.css?v=2">
-  <script src="wheel.js?v=2" defer></script>
+  <link rel="stylesheet" href="wheel.css?v=3">
+  <script src="wheel.js?v=3" defer></script>
 </head>
 <body id="top">
   <header>
@@ -147,9 +160,9 @@ def wheel_page(lang, site):
       <div>
         <div class="kicker">{t('研发历程', 'Design journal')}　/　2026.11.18 — 12.30</div>
         <h1>{title}</h1>
-        <h2>{t('我想让两个轮子各自抬起来。','What if each wheel could lift independently?')}</h2>
+        <h2>{t('一只轮子先碰到台阶，另一条腿怎么办？','What if one wheel reaches a step first?')}</h2>
         <p>{t(*origin)}</p>
-        <a class="go" href="#all">{t('看三条路线如何演进','Explore the three approaches')} ↓</a>
+        <a class="go" href="#all">{t('看两次设计选择','Explore the two decisions')} ↓</a>
       </div>
       <div class="sequence">
         <div class="shots">{poses}</div>
@@ -162,11 +175,15 @@ def wheel_page(lang, site):
         <div class="start">
           {photo('m-start','V21','早期装配','Early assembly')}
           <div>
-            <div class="kicker">{t('共同起点','Starting point')}　/　V0 → V21</div>
-            <h2>{t('三条路线同时推进','Three designs developed side by side')}</h2>
-            <p>{t('从开放骨架做到承力外壳，我一边给腿留出活动空间，一边试着放进驱动器。每侧的两台舵机可以都放在机身，也可以分开控制髋和膝。我还做了第三套方案，把髋膝都换成关节电机。',
-                  'From the open frame to the load-bearing shell, I studied where to put the drives. I could keep both servos on the body, use separate servos at the hip and knee, or use joint motors for both.')}</p>
+            <div class="kicker">{t('早期结构研究','Early layouts')}　/　V0 → V21</div>
+            <h2>{t('先改机构，再换驱动','First the linkage, then the drives')}</h2>
+            <p>{t('最初画侧视图时，我关心轮子能抬到哪里。把车身的重量算进去以后，问题变成了另一条腿能不能撑得住、伸得够快。三套方案有一段时间在同时迭代。两次设计选择把它们串在了一起。',
+                  'The early side views showed where the wheel could go. Adding the body weight raised another question. Could the other leg support it and extend fast enough? The work overlapped in time. Two decisions connect the designs.')}</p>
           </div>
+        </div>
+        <div class="turn-links">
+          <a href="#to-servo"><span>01 → 02</span>{t(*decisions['parallel']['title'])}</a>
+          <a href="#to-motor"><span>02 → 03</span>{t(*decisions['servo']['title'])}</a>
         </div>
         {timeline()}
         <div class="map-note">{t('每行是一条路线。点时间线上的节点，看这次为什么改、怎么验证。','Read across a row to trace one design. Select a milestone to see the decision.')}</div>
@@ -174,7 +191,7 @@ def wheel_page(lang, site):
 {chapters_html}
       <section id="results">
         <div class="kicker">2026.12.30　/　{t('阶段进展','Status')}</div>
-        <h2>{t('哪些已经验证，下一步看什么？','What have I checked, and what comes next?')}</h2>
+        <h2>{t('回到台阶前，哪些能力还要验证？','Back at the step, what have I verified?')}</h2>
         <ol>{outcome}</ol>
         <div class="hardware">
           <div><b>{t('已有五杆样机 · 实机调试','Earlier five-bar prototype · hardware')}</b>

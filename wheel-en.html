@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Wheel-legged robots · Design journal — Zheng Liu</title>
   <meta name="author" content="Zheng Liu">
-  <meta name="description" content="I drew a wheel, a knee and a hip in side view. As the wheel rose, the shin folded into the gap beside the chassis. Where could I put the drives and keep that path clear?">
+  <meta name="description" content="I started by balancing a five-bar prototype. Then I considered a harder case. If the left wheel reaches a step first, that leg has to fold while the right leg supports the body and extends in time. That led me to rethink the linkage, then the drives.">
   <meta property="og:title" content="Wheel-legged robots · Zheng Liu">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/wheel/s-face.webp">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/wheel-en.html">
@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/wheel-en.html">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="wheel.css?v=2">
-  <script src="wheel.js?v=2" defer></script>
+  <link rel="stylesheet" href="wheel.css?v=3">
+  <script src="wheel.js?v=3" defer></script>
 </head>
 <body id="top">
   <header>
@@ -27,9 +27,9 @@
       <div>
         <div class="kicker">Design journal　/　2026.11.18 — 12.30</div>
         <h1>Wheel-legged robots</h1>
-        <h2>What if each wheel could lift independently?</h2>
-        <p>I drew a wheel, a knee and a hip in side view. As the wheel rose, the shin folded into the gap beside the chassis. Where could I put the drives and keep that path clear?</p>
-        <a class="go" href="#all">Explore the three approaches ↓</a>
+        <h2>What if one wheel reaches a step first?</h2>
+        <p>I started by balancing a five-bar prototype. Then I considered a harder case. If the left wheel reaches a step first, that leg has to fold while the right leg supports the body and extends in time. That led me to rethink the linkage, then the drives.</p>
+        <a class="go" href="#all">Explore the two decisions ↓</a>
       </div>
       <div class="sequence">
         <div class="shots"><figure>
@@ -62,14 +62,18 @@
           <figcaption><b>V21</b> <span>Early assembly</span></figcaption>
         </figure>
           <div>
-            <div class="kicker">Starting point　/　V0 → V21</div>
-            <h2>Three designs developed side by side</h2>
-            <p>From the open frame to the load-bearing shell, I studied where to put the drives. I could keep both servos on the body, use separate servos at the hip and knee, or use joint motors for both.</p>
+            <div class="kicker">Early layouts　/　V0 → V21</div>
+            <h2>First the linkage, then the drives</h2>
+            <p>The early side views showed where the wheel could go. Adding the body weight raised another question. Could the other leg support it and extend fast enough? The work overlapped in time. Two decisions connect the designs.</p>
           </div>
+        </div>
+        <div class="turn-links">
+          <a href="#to-servo"><span>01 → 02</span>Why keep the servos but change the linkage?</a>
+          <a href="#to-motor"><span>02 → 03</span>Why keep the hip and knee but change the drives?</a>
         </div>
         <div class="map">
           <div class="periods"><span>Route / date</span><time>11.27 – 12.07</time><time>12.14 – 16</time><time>12.18 – 22</time><time>12.28 – 30</time></div>
-          <div class="lane parallel"><a href="#parallel">Parallel · servos ↘</a><div><a href="#battery" aria-label="V1.0 → V1.1C · A lower lid put a plug in the way">
+          <div class="lane parallel"><a href="#parallel">Parallel · servos ↘</a><div><a href="#battery" aria-label="V1.0 → V1.1C · With the servos on the body, how does the battery come out?">
                     <time>12.03</time><span>Lower lid</span></a></div><div><a href="#closure" aria-label="V1.1C + R4 · The same leg split at the axle in simulation">
                     <time>12.15</time><span>Check axle</span></a></div><div></div><div><a href="#camera" aria-label="P54-R2 → P55 · Turn the equipment bay, keep the legs">
                     <time>12.28</time><span>Turn camera</span></a></div></div><div class="lane servo"><a href="#servo">Serial · servos ↘</a><div><a href="#load" aria-label="B-T1 Pro · Lifting one wheel changes the load">
@@ -87,14 +91,14 @@
       <section class="chapter parallel" id="parallel">
         <div class="chapter-head">
           <div class="kicker">Parallel · servos　/　Route 01</div>
-          <h2>With the servos on the body, can the battery still slide out?</h2>
-          <p>Two linkages share an axle on each side. Fixing both servos to the chassis freed space on the leg and crowded the battery, plugs and camera.</p>
+          <h2>First, balance through a change in leg length</h2>
+          <p>I started with a five-bar leg so the two servos could stay on the chassis as the leg swung. The links met at the axle. I chose a wheel position, calculated both servo angles and tuned balance on the prototype.</p>
         </div>
         <div class="chain">
           <article id="battery">
             <div class="moment"><time>12.03 – 12.07</time><b>V1.0 → V1.1C</b></div>
-            <h3>A lower lid put a plug in the way</h3>
-            <p>I kept the five-bar geometry and tried three electronics layouts. The deciding question was whether the connector could move aside during a battery change.</p>
+            <h3>With the servos on the body, how does the battery come out?</h3>
+            <p>The servos, battery and controller shared a tight space. I kept the five-bar geometry and tried three electronics layouts. The deciding question was whether the connector could move aside during a battery change.</p>
             <div class="gallery pair compare"><div class="shots"><figure>
           <a href="images/wheel/p-first-side.webp" aria-label="Enlarge · V1.0 · Look above the axle">
             <img src="images/wheel/p-first-side.webp" alt="V1.0 · Look above the axle">
@@ -145,12 +149,19 @@
             </div></div>
             <p class="finding"><span aria-hidden="true">↳</span>The lens now faced forward. I rechecked gimbal travel, leg folding and battery removal around the new opening.</p>
           </article></div>
+        <aside class="decision" id="to-servo">
+          <div class="turn-label"><span>01　Parallel · servos</span> → <span>02　Serial · servos</span></div>
+          <h3>Why keep the servos but change the linkage?</h3>
+          <p>The five-bar design could already lift one wheel independently. Both sets of links had to reach the same axle position. To tuck one wheel in beside a step, I had to check both sets of angles and clearances together.</p>
+          <p>I wanted to adjust the swing of the thigh and the fold of the shin separately. Assigning one servo to the hip and one to the knee let me compare clearance and load at different knee angles.</p>
+          <a href="#servo">Next　Serial · servos ↓</a>
+        </aside>
       </section>
       <section class="chapter servo" id="servo">
         <div class="chapter-head">
           <div class="kicker">Serial · servos　/　Route 02</div>
-          <h2>One wheel can lift. Can the other leg carry the load?</h2>
-          <p>Here each servo controls a separate joint. Geometry tells me how high the wheel can rise. The load on the knee tells me whether the opposite leg can hold it there.</p>
+          <h2>One wheel lifts. Can the other leg hold the load?</h2>
+          <p>I kept two servos per side and the independent wheel drives. One servo now swung the thigh at the hip and the other folded the shin at the knee. I could adjust the fold and calculate the torque required at the knee.</p>
         </div>
         <div class="chain">
           <article id="load">
@@ -220,12 +231,19 @@
         </figure></div></div>
             <p class="finding"><span aria-hidden="true">↳</span>With four holes fixed, ribs cut simulated peak deflection from 7.6 to 3.3 mm. Including the standoffs changed the comparison. I paused thinning the part.</p>
           </article></div>
+        <aside class="decision" id="to-motor">
+          <div class="turn-label"><span>02　Serial · servos</span> → <span>03　Serial · motors</span></div>
+          <h3>Why keep the hip and knee but change the drives?</h3>
+          <p>The B-T1 Pro calculation exposed a sustained load problem. Modelling push-off on B-G1 revealed a second limit. The knee needed torque and speed at the same instant. Gearing for more torque slowed extension.</p>
+          <p>I kept the serial leg and tried joint motors to see whether they could maintain the required speed under load. The fit check comes first. Only a loaded test can answer the question.</p>
+          <a href="#motor">Next　Serial · motors ↓</a>
+        </aside>
       </section>
       <section class="chapter motor" id="motor">
         <div class="chapter-head">
           <div class="kicker">Serial · motors　/　Route 03</div>
-          <h2>The motors fit. Where will the cables go when the leg folds?</h2>
-          <p>Keeping the serial layout but switching to joint motors changed the packaging. I put the knee motor near the hip so it turned with the thigh. That still left the spring and cables to fit.</p>
+          <h2>Will joint motors let the leg extend quickly under load?</h2>
+          <p>I kept independent hip and knee control and the wheel motors. I replaced the leg servos with joint motors, moving the knee motor up the thigh to keep weight off the shin. The drive, spring and wiring now had to fit around the hip.</p>
         </div>
         <div class="chain">
           <article id="pin">
@@ -286,11 +304,11 @@
       </section>
       <section id="results">
         <div class="kicker">2026.12.30　/　Status</div>
-        <h2>What have I checked, and what comes next?</h2>
+        <h2>Back at the step, what have I verified?</h2>
         <ol><li class="parallel"><a href="#parallel">Parallel · servos ↖</a>
-      <b>P55</b><p>The camera faces forward. The inertial sensor turned with the bay, so the body axes need recalibration.</p></li><li class="servo"><a href="#servo">Serial · servos ↖</a>
-      <b>R11</b><p>Mounting changed the result. I kept the R11 wall thickness pending a test with the actual supports.</p></li><li class="motor"><a href="#motor">Serial · motors ↖</a>
-      <b>R38</b><p>R38 is ready for an unpowered fit check. Cable clearance, spring movement, tyre deflection and step tests are still open.</p></li></ol>
+      <b>P55</b><p>I tuned balance on an earlier five-bar prototype. The rotated equipment bay on P55 still needs sensor recalibration.</p></li><li class="servo"><a href="#servo">Serial · servos ↖</a>
+      <b>R11</b><p>The revised fork cleared the sampled poses. I still need to measure deflection with the actual supports before thinning the structure.</p></li><li class="motor"><a href="#motor">Serial · motors ↖</a>
+      <b>R38</b><p>R38 is at the unpowered fitting stage. Bench tests must show whether the motors can deliver the required torque at speed. Step clearance still needs a physical trial.</p></li></ol>
         <div class="hardware">
           <div><b>Earlier five-bar prototype · hardware</b>
           <p>I reduced time in torque saturation from 77.3% to 6.7% while tuning balance on an earlier prototype. Each design above needs its own validation.</p></div>

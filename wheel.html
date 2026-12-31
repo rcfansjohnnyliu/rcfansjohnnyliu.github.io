@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>轮腿机器人 · 研发历程 — 刘正</title>
   <meta name="author" content="Zheng Liu">
-  <meta name="description" content="我先在侧视图上摆好轮心、膝盖和髋。轮子往上一提，小腿就收进了机身旁边的空隙。要给它留出这条路，驱动器该放在哪里？">
+  <meta name="description" content="最初，我只想让五杆样机在改变腿长时保持平衡。再想一步，假如左轮先上台阶，左腿要收，右腿要撑住车身，还得及时蹬伸。要把这个动作做出来，我先改了腿的结构，又重新选了驱动器。">
   <meta property="og:title" content="轮腿机器人 · 刘正">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/wheel/s-face.webp">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/wheel.html">
@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/wheel-en.html">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="wheel.css?v=2">
-  <script src="wheel.js?v=2" defer></script>
+  <link rel="stylesheet" href="wheel.css?v=3">
+  <script src="wheel.js?v=3" defer></script>
 </head>
 <body id="top">
   <header>
@@ -27,9 +27,9 @@
       <div>
         <div class="kicker">研发历程　/　2026.11.18 — 12.30</div>
         <h1>轮腿机器人</h1>
-        <h2>我想让两个轮子各自抬起来。</h2>
-        <p>我先在侧视图上摆好轮心、膝盖和髋。轮子往上一提，小腿就收进了机身旁边的空隙。要给它留出这条路，驱动器该放在哪里？</p>
-        <a class="go" href="#all">看三条路线如何演进 ↓</a>
+        <h2>一只轮子先碰到台阶，另一条腿怎么办？</h2>
+        <p>最初，我只想让五杆样机在改变腿长时保持平衡。再想一步，假如左轮先上台阶，左腿要收，右腿要撑住车身，还得及时蹬伸。要把这个动作做出来，我先改了腿的结构，又重新选了驱动器。</p>
+        <a class="go" href="#all">看两次设计选择 ↓</a>
       </div>
       <div class="sequence">
         <div class="shots"><figure>
@@ -62,14 +62,18 @@
           <figcaption><b>V21</b> <span>早期装配</span></figcaption>
         </figure>
           <div>
-            <div class="kicker">共同起点　/　V0 → V21</div>
-            <h2>三条路线同时推进</h2>
-            <p>从开放骨架做到承力外壳，我一边给腿留出活动空间，一边试着放进驱动器。每侧的两台舵机可以都放在机身，也可以分开控制髋和膝。我还做了第三套方案，把髋膝都换成关节电机。</p>
+            <div class="kicker">早期结构研究　/　V0 → V21</div>
+            <h2>先改机构，再换驱动</h2>
+            <p>最初画侧视图时，我关心轮子能抬到哪里。把车身的重量算进去以后，问题变成了另一条腿能不能撑得住、伸得够快。三套方案有一段时间在同时迭代。两次设计选择把它们串在了一起。</p>
           </div>
+        </div>
+        <div class="turn-links">
+          <a href="#to-servo"><span>01 → 02</span>为什么从并联五杆改成串联腿？</a>
+          <a href="#to-motor"><span>02 → 03</span>串联腿为什么又换了关节电机？</a>
         </div>
         <div class="map">
           <div class="periods"><span>路线与日期</span><time>11.27 – 12.07</time><time>12.14 – 16</time><time>12.18 – 22</time><time>12.28 – 30</time></div>
-          <div class="lane parallel"><a href="#parallel">舵机并联 ↘</a><div><a href="#battery" aria-label="V1.0 → V1.1C · 上盖降下去，插头挡住了电池">
+          <div class="lane parallel"><a href="#parallel">舵机并联 ↘</a><div><a href="#battery" aria-label="V1.0 → V1.1C · 舵机留在机身，电池怎么抽出来？">
                     <time>12.03</time><span>压低上盖</span></a></div><div><a href="#closure" aria-label="V1.1C + R4 · 图里共用一根轴，仿真里却能分开">
                     <time>12.15</time><span>核对轮心</span></a></div><div></div><div><a href="#camera" aria-label="P54-R2 → P55 · 机身收窄后，只转上面的设备仓">
                     <time>12.28</time><span>相机朝前</span></a></div></div><div class="lane servo"><a href="#servo">舵机串联 ↘</a><div><a href="#load" aria-label="B-T1 Pro · 抬起一边，重量全落在另一边">
@@ -87,14 +91,14 @@
       <section class="chapter parallel" id="parallel">
         <div class="chapter-head">
           <div class="kicker">舵机并联　/　路线 01</div>
-          <h2>舵机留在机身，<wbr>电池还抽得出来吗？</h2>
-          <p>我让每侧的两组连杆共用一根轮轴，把两台舵机都固定在机身上。腿上腾出了位置，电池、插头和相机却挤到了一起。</p>
+          <h2>先让车在屈伸时站稳</h2>
+          <p>我先用并联五杆。两台舵机留在机身，屈伸时不用跟着腿摆动。每侧两组连杆在轮轴相遇，我可以给定轮心位置，算出两台舵机各转多少，再到五杆样机上调平衡。</p>
         </div>
         <div class="chain">
           <article id="battery">
             <div class="moment"><time>12.03 – 12.07</time><b>V1.0 → V1.1C</b></div>
-            <h3>上盖降下去，插头挡住了电池</h3>
-            <p>我保留五杆的几何，试了三种电控布局。上盖压低后，后面的弯头和插头挡住了换电路径。我把拔插头和抽电池也放进了装配检查。</p>
+            <h3>舵机留在机身，电池怎么抽出来？</h3>
+            <p>舵机、电池和主控挤在一起。我保留五杆的几何，试了三种电控布局。上盖压低后，后面的弯头和插头挡住了换电路径。我把拔插头和抽电池也放进了装配检查。</p>
             <div class="gallery pair compare"><div class="shots"><figure>
           <a href="images/wheel/p-first-side.webp" aria-label="放大 · V1.0 · 观察轮轴上方的上盖">
             <img src="images/wheel/p-first-side.webp" alt="V1.0 · 观察轮轴上方的上盖">
@@ -145,12 +149,19 @@
             </div></div>
             <p class="finding"><span aria-hidden="true">↳</span>镜头转到了前面。我又把云台转一遍、腿收一遍、电池抽一遍，检查新开口周围会不会碰。</p>
           </article></div>
+        <aside class="decision" id="to-servo">
+          <div class="turn-label"><span>01　舵机并联</span> → <span>02　舵机串联</span></div>
+          <h3>为什么从并联五杆改成串联腿？</h3>
+          <p>并联版也能单侧抬轮。难点在于，两组连杆在同一根轮轴上汇合。想让轮子沿着台阶边缘收回来，整条路径上的每个位置，都要让两组杆同时够得着、互相碰不到。</p>
+          <p>我想分别调整大腿摆动的方向和小腿折回的角度。于是保留每侧两台舵机，一台驱动髋，一台驱动膝。改变屈膝角度时，我就能单独检查小腿的避让空间和膝关节的负载。</p>
+          <a href="#servo">接着看　舵机串联 ↓</a>
+        </aside>
       </section>
       <section class="chapter servo" id="servo">
         <div class="chapter-head">
           <div class="kicker">舵机串联　/　路线 02</div>
-          <h2>抬起一只轮子，<wbr>另一条腿撑得住吗？</h2>
-          <p>在并联版试换电的那段时间，我也在做串联腿，让两台舵机分别控制髋和膝。轮子能抬高多少取决于关节怎么转，抬起来以后能撑多久，还要算膝盖受多大的力。</p>
+          <h2>一条腿收起，<wbr>另一条腿撑得住吗？</h2>
+          <p>从并联换到串联，我保留了每侧两台舵机和独立的轮毂电机，把两台舵机分给髋和膝。髋带着大腿摆，膝让小腿折回。现在可以单独调膝盖怎么收，也能单独算它要承受多大的力矩。</p>
         </div>
         <div class="chain">
           <article id="load">
@@ -163,7 +174,7 @@
           </a>
           <figcaption><b>B-T1 Pro</b> <span>同步带驱动膝关节</span></figcaption>
         </figure></div></div>
-            <p class="finding"><span aria-hidden="true">↳</span>我留下运动装配，回到大腿上端，重新比较把力传到膝盖的办法。</p>
+            <p class="finding"><span aria-hidden="true">↳</span>我保留这套运动模型，重新比较同步带、齿轮和连杆各能把多少力传到膝盖。</p>
           </article>
           <article id="beam">
             <div class="moment"><time>12.14</time><b>B-G1 R4</b></div>
@@ -220,12 +231,19 @@
         </figure></div></div>
             <p class="finding"><span aria-hidden="true">↳</span>固定四孔时，加纵筋让仿真峰值位移从 7.6 降到 3.3 毫米。计入主板隔柱后，优势变了。我暂停减薄，等实测。</p>
           </article></div>
+        <aside class="decision" id="to-motor">
+          <div class="turn-label"><span>02　舵机串联</span> → <span>03　全电机串联</span></div>
+          <h3>串联腿为什么又换了关节电机？</h3>
+          <p>B-T1 Pro 的计算显示，一条腿持续撑住整车，膝舵机的力矩不够。到了 B-G1，我又算了快速蹬伸。蹬地的一瞬间，膝盖既要出力，又要转得快。调传动比能换来更大的力矩，代价是伸腿变慢。</p>
+          <p>所以我保留了串联腿，试着换掉髋、膝的舵机。关节电机能否在需要的转速下提供足够的力矩，是全电机版要用带载试验回答的问题。</p>
+          <a href="#motor">接着看　全电机串联 ↓</a>
+        </aside>
       </section>
       <section class="chapter motor" id="motor">
         <div class="chapter-head">
           <div class="kicker">全电机串联　/　路线 03</div>
-          <h2>电机装进去了，<wbr>弯腿时线往哪里收？</h2>
-          <p>保留串联腿的屈伸方式，把舵机换成关节电机，空间得重新算。我把膝电机放到大腿根部，让它跟着大腿转，又要给弹簧和线束留位置。</p>
+          <h2>换了关节电机，<wbr>负重时还能快速伸腿吗？</h2>
+          <p>我保留髋膝分开控制的方式，把两处舵机换成关节电机，轮子仍由轮毂电机驱动。为了让小腿轻一些，我把膝电机放在大腿根部。代价是髋部附近还要挤下传动件、弹簧和活动线束。</p>
         </div>
         <div class="chain">
           <article id="pin">
@@ -286,11 +304,11 @@
       </section>
       <section id="results">
         <div class="kicker">2026.12.30　/　阶段进展</div>
-        <h2>哪些已经验证，下一步看什么？</h2>
+        <h2>回到台阶前，哪些能力还要验证？</h2>
         <ol><li class="parallel"><a href="#parallel">舵机并联 ↖</a>
-      <b>P55</b><p>相机已经朝前，惯导也随设备仓转向。下一步重新标定车体方向。</p></li><li class="servo"><a href="#servo">舵机串联 ↖</a>
-      <b>R11</b><p>加筋效果随固定方式改变。R11 保留承力件厚度，等按真实安装方式测过再减料。</p></li><li class="motor"><a href="#motor">全电机串联 ↖</a>
-      <b>R38</b><p>R38 已选好断电试配方案。先查线束与弹簧，再测轮胎变形。越阶能力仍待实测。</p></li></ol>
+      <b>P55</b><p>五杆样机做过变腿长平衡调试。新底盘 P55 的设备仓已经换向，还要重新标定惯导方向。</p></li><li class="servo"><a href="#servo">舵机串联 ↖</a>
+      <b>R11</b><p>改过的髋叉通过了所查姿态的干涉检查。还要按真实安装方式测承力件变形，再决定能否减薄。</p></li><li class="motor"><a href="#motor">全电机串联 ↖</a>
+      <b>R38</b><p>R38 目前用于断电试配。关节能否在负载下同时给出所需的速度和力矩，还要上台架测。越阶能力也待实测。</p></li></ol>
         <div class="hardware">
           <div><b>已有五杆样机 · 实机调试</b>
           <p>我在已有样机上调平衡，把力矩饱和时间占比从 77.3% 降到 6.7%。上面三套设计各有自己的验证进度。</p></div>

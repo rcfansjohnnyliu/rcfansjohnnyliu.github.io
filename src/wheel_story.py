@@ -8,53 +8,72 @@ routes = {
     'motor': ('全电机串联', 'Serial · motors'),
 }
 
-# Each route has a single sentence for the front page, a question that opens
-# the chapter, and one concrete next check. The dates overlap across routes.
+# The project files overlap in time. The reading order follows the two
+# design choices, while the dated timeline preserves the actual overlaps.
 chapters = {
     'parallel': dict(
         image='p-front', line='V1.0 → V1.1C → P55',
-        brief=('舵机挤占了换电空间。我重排电控，保留五杆，再转动设备仓让镜头朝前。',
-               'With the servos on the body, I had to make room for battery removal and a forward-facing camera.'),
-        title=('舵机留在机身，电池还抽得出来吗？',
-               'With the servos on the body, can the battery still slide out?'),
-        setup=('我让每侧的两组连杆共用一根轮轴，把两台舵机都固定在机身上。腿上腾出了位置，电池、插头和相机却挤到了一起。',
-               'Two linkages share an axle on each side. Fixing both servos to the chassis freed space on the leg and crowded the battery, plugs and camera.'),
-        status=('相机已经朝前，惯导也随设备仓转向。下一步重新标定车体方向。',
-                'The camera faces forward. The inertial sensor turned with the bay, so the body axes need recalibration.')),
+        brief=('我把舵机固定在机身，减轻摆腿的负担，先让车在屈伸时站稳。要改变收腿轨迹，两组连杆得一起调。',
+               'Body-mounted servos kept weight off the moving leg while I tuned balance. Changing the fold meant coordinating both links.'),
+        title=('先让车在屈伸时站稳', 'First, balance through a change in leg length'),
+        setup=('我先用并联五杆。两台舵机留在机身，屈伸时不用跟着腿摆动。每侧两组连杆在轮轴相遇，我可以给定轮心位置，算出两台舵机各转多少，再到五杆样机上调平衡。',
+               'I started with a five-bar leg so the two servos could stay on the chassis as the leg swung. The links met at the axle. I chose a wheel position, calculated both servo angles and tuned balance on the prototype.'),
+        status=('五杆样机做过变腿长平衡调试。新底盘 P55 的设备仓已经换向，还要重新标定惯导方向。',
+                'I tuned balance on an earlier five-bar prototype. The rotated equipment bay on P55 still needs sensor recalibration.')),
     'servo': dict(
         image='s-face', line='B-T1 → B-G1 → B-G2',
-        brief=('加强梁挡住了小腿。我把梁改窄，逐度检查深蹲，再为双耳版留出换电空间。',
-               'A brace blocked the shin. I reshaped it, then checked the crouch and the battery door on the twin-ear design.'),
-        title=('抬起一只轮子，另一条腿撑得住吗？',
-               'One wheel can lift. Can the other leg carry the load?'),
-        setup=('在并联版试换电的那段时间，我也在做串联腿，让两台舵机分别控制髋和膝。轮子能抬高多少取决于关节怎么转，抬起来以后能撑多久，还要算膝盖受多大的力。',
-               'Here each servo controls a separate joint. Geometry tells me how high the wheel can rise. The load on the knee tells me whether the opposite leg can hold it there.'),
-        status=('加筋效果随固定方式改变。R11 保留承力件厚度，等按真实安装方式测过再减料。',
-                'Mounting changed the result. I kept the R11 wall thickness pending a test with the actual supports.')),
+        brief=('我沿用原来的舵机，一台带动大腿，一台负责屈膝。初版计算显示，单轮支撑时膝舵机的持续力矩不够。',
+               'I kept the servos and split hip swing from knee flexion. The first calculations showed a knee torque shortfall on one wheel.'),
+        title=('一条腿收起，另一条腿撑得住吗？',
+               'One wheel lifts. Can the other leg hold the load?'),
+        setup=('从并联换到串联，我保留了每侧两台舵机和独立的轮毂电机，把两台舵机分给髋和膝。髋带着大腿摆，膝让小腿折回。现在可以单独调膝盖怎么收，也能单独算它要承受多大的力矩。',
+               'I kept two servos per side and the independent wheel drives. One servo now swung the thigh at the hip and the other folded the shin at the knee. I could adjust the fold and calculate the torque required at the knee.'),
+        status=('改过的髋叉通过了所查姿态的干涉检查。还要按真实安装方式测承力件变形，再决定能否减薄。',
+                'The revised fork cleared the sampled poses. I still need to measure deflection with the actual supports before thinning the structure.')),
     'motor': dict(
         image='m-final', line='R06B → R32 → R38',
-        brief=('膝电机移到大腿根部后，我重新检查弹簧和走线。接下来准备单独试一只轮子。',
-               'Moving the motors up crowded the springs and wiring. I checked the fold and planned a single-wheel trial.'),
-        title=('电机装进去了，弯腿时线往哪里收？',
-               'The motors fit. Where will the cables go when the leg folds?'),
-        setup=('保留串联腿的屈伸方式，把舵机换成关节电机，空间得重新算。我把膝电机放到大腿根部，让它跟着大腿转，又要给弹簧和线束留位置。',
-               'Keeping the serial layout but switching to joint motors changed the packaging. I put the knee motor near the hip so it turned with the thigh. That still left the spring and cables to fit.'),
-        status=('R38 已选好断电试配方案。先查线束与弹簧，再测轮胎变形。越阶能力仍待实测。',
-                'R38 is ready for an unpowered fit check. Cable clearance, spring movement, tyre deflection and step tests are still open.')),
+        brief=('我保留串联腿，把膝电机移到大腿根部。弹簧和线束的空间更紧了，负重时的伸腿速度还要实测。',
+               'I kept the serial leg and moved the knee motor up the thigh. That left less room for wiring and springs. Extension speed under load still needs testing.'),
+        title=('换了关节电机，负重时还能快速伸腿吗？',
+               'Will joint motors let the leg extend quickly under load?'),
+        setup=('我保留髋膝分开控制的方式，把两处舵机换成关节电机，轮子仍由轮毂电机驱动。为了让小腿轻一些，我把膝电机放在大腿根部。代价是髋部附近还要挤下传动件、弹簧和活动线束。',
+               'I kept independent hip and knee control and the wheel motors. I replaced the leg servos with joint motors, moving the knee motor up the thigh to keep weight off the shin. The drive, spring and wiring now had to fit around the hip.'),
+        status=('R38 目前用于断电试配。关节能否在负载下同时给出所需的速度和力矩，还要上台架测。越阶能力也待实测。',
+                'R38 is at the unpowered fitting stage. Bench tests must show whether the motors can deliver the required torque at speed. Step clearance still needs a physical trial.')),
 }
 
 origin = (
-    '我先在侧视图上摆好轮心、膝盖和髋。轮子往上一提，小腿就收进了机身旁边的空隙。要给它留出这条路，驱动器该放在哪里？',
-    'I drew a wheel, a knee and a hip in side view. As the wheel rose, the shin folded into the gap beside the chassis. Where could I put the drives and keep that path clear?',
+    '最初，我只想让五杆样机在改变腿长时保持平衡。再想一步，假如左轮先上台阶，左腿要收，右腿要撑住车身，还得及时蹬伸。要把这个动作做出来，我先改了腿的结构，又重新选了驱动器。',
+    'I started by balancing a five-bar prototype. Then I considered a harder case. If the left wheel reaches a step first, that leg has to fold while the right leg supports the body and extends in time. That led me to rethink the linkage, then the drives.',
 )
+
+# Keys identify the route being left. Each transition is also a link target.
+decisions = {
+    'parallel': dict(
+        target='servo',
+        title=('为什么从并联五杆改成串联腿？',
+               'Why keep the servos but change the linkage?'),
+        reason=('并联版也能单侧抬轮。难点在于，两组连杆在同一根轮轴上汇合。想让轮子沿着台阶边缘收回来，整条路径上的每个位置，都要让两组杆同时够得着、互相碰不到。',
+                'The five-bar design could already lift one wheel independently. Both sets of links had to reach the same axle position. To tuck one wheel in beside a step, I had to check both sets of angles and clearances together.'),
+        choice=('我想分别调整大腿摆动的方向和小腿折回的角度。于是保留每侧两台舵机，一台驱动髋，一台驱动膝。改变屈膝角度时，我就能单独检查小腿的避让空间和膝关节的负载。',
+                'I wanted to adjust the swing of the thigh and the fold of the shin separately. Assigning one servo to the hip and one to the knee let me compare clearance and load at different knee angles.')),
+    'servo': dict(
+        target='motor',
+        title=('串联腿为什么又换了关节电机？',
+               'Why keep the hip and knee but change the drives?'),
+        reason=('B-T1 Pro 的计算显示，一条腿持续撑住整车，膝舵机的力矩不够。到了 B-G1，我又算了快速蹬伸。蹬地的一瞬间，膝盖既要出力，又要转得快。调传动比能换来更大的力矩，代价是伸腿变慢。',
+                'The B-T1 Pro calculation exposed a sustained load problem. Modelling push-off on B-G1 revealed a second limit. The knee needed torque and speed at the same instant. Gearing for more torque slowed extension.'),
+        choice=('所以我保留了串联腿，试着换掉髋、膝的舵机。关节电机能否在需要的转速下提供足够的力矩，是全电机版要用带载试验回答的问题。',
+                'I kept the serial leg and tried joint motors to see whether they could maintain the required speed under load. The fit check comes first. Only a loaded test can answer the question.')),
+}
 
 steps = {
     'parallel': [
         dict(key='battery', date='12.03 – 12.07', model='V1.0 → V1.1C',
              short=('压低上盖','Lower lid'),
-             title=('上盖降下去，插头挡住了电池', 'A lower lid put a plug in the way'),
-             action=('我保留五杆的几何，试了三种电控布局。上盖压低后，后面的弯头和插头挡住了换电路径。我把拔插头和抽电池也放进了装配检查。',
-                     'I kept the five-bar geometry and tried three electronics layouts. The deciding question was whether the connector could move aside during a battery change.'),
+             title=('舵机留在机身，电池怎么抽出来？', 'With the servos on the body, how does the battery come out?'),
+             action=('舵机、电池和主控挤在一起。我保留五杆的几何，试了三种电控布局。上盖压低后，后面的弯头和插头挡住了换电路径。我把拔插头和抽电池也放进了装配检查。',
+                     'The servos, battery and controller shared a tight space. I kept the five-bar geometry and tried three electronics layouts. The deciding question was whether the connector could move aside during a battery change.'),
              result=('我选了 C 版。在装配模型里，先移开插头，电池就能从后方抽出。',
                      'I chose layout C. In the assembly model, moving the plug first cleared the rear exit.'),
              views=[('p-first-side','V1.0','观察轮轴上方的上盖','Look above the axle'),
@@ -83,7 +102,7 @@ steps = {
              title=('抬起一边，重量全落在另一边', 'Lifting one wheel changes the load'),
              action=('我用同步带把舵机的转动传到膝轴。左右腿可以一边收、一边伸。可换成一只轮子着地，支撑侧膝舵机需要持续输出的力矩超过了预算。',
                      'A belt drove the knee and let the two legs fold independently. On one wheel the supporting knee needed more continuous torque than the servo could supply.'),
-             result=('我留下运动装配，回到大腿上端，重新比较把力传到膝盖的办法。',
+             result=('我保留这套运动模型，重新比较同步带、齿轮和连杆各能把多少力传到膝盖。',
                      'I kept the motion model and explored other ways to transfer force from the upper thigh to the knee.'),
              views=[('s-belt','B-T1 Pro','同步带驱动膝关节','Belt-driven knee')]),
         dict(key='beam', date='12.14', model='B-G1 R4',

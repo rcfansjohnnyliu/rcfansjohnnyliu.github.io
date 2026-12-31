@@ -342,24 +342,24 @@ footer a:last-child { margin-left: auto; }
 }
 .journal-intro h3 { font-size: clamp(1.85rem,2.7vw,2.45rem); margin: 1rem 0 .7rem; line-height: 1.2; letter-spacing: -.045em; }
 .journal-intro p:not(.eyebrow) { color: var(--text); line-height: 1.85; text-wrap: pretty; }
-.journal-intro a:hover { color: var(--strong); }
+.journal-intro p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: #87a9f7; text-underline-offset: 4px; }
+:lang(zh-CN).journal-intro p a { white-space:nowrap; }
+.journal-intro a:hover { color: var(--strong); text-decoration-color: currentColor; }
 .journal-go { display:inline-block; font-weight:650; color: var(--blue); margin-top: 1.5rem; border-bottom:1px solid; }
 .journal-paths a {
   display: grid; grid-template-columns: 7.2rem 1fr auto; align-items: center; gap: 1.5rem;
-  position:relative; padding: .45rem 0 .45rem 1.15rem; --path:var(--strong);
+  position:relative; padding: .45rem 0 .45rem 1.15rem;
 }
-.journal-paths a.path-servo { --path:#7135b9; }
-.journal-paths a.path-motor { --path:#007466; }
 .journal-paths a::before { content:""; position:absolute; left: 0; top:0; bottom:0; width:1px; background:#bdcadf; }
 .journal-paths a:first-child::before { top:50%; }
 .journal-paths a:last-child::before { bottom:50%; }
-.journal-paths a::after { content:""; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--path); top:50%; left: -4px; transform:translateY(-50%); }
+.journal-paths a::after { content:""; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--blue); top:50%; left: -4px; transform:translateY(-50%); }
 .journal-paths img { display:block; width:100%; height:6.7rem; object-fit:contain; mix-blend-mode:multiply; }
-.journal-paths strong { font-size:1.07rem; color:var(--path); }
+.journal-paths strong { font-size:1.07rem; color:var(--ink); }
 .journal-paths em { display:inline-block; margin-inline-start: 1.1rem; color:var(--muted); font: .85rem/1.5 var(--mono); }
 .journal-paths small { display:block; margin-top:.18rem; color:var(--text); font-size:.93rem; line-height:1.7; }
-.journal-paths a > span:last-child { font-size:1.3rem; color:var(--path); }
-.journal-paths a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.journal-paths a > span:last-child { font-size:1.3rem; color:var(--strong); }
+.journal-paths a:hover strong { color:var(--strong); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width:60rem) {
   #wheel-story { grid-template-columns: 36% 1fr; gap:4%; }
   .journal-paths a { grid-template-columns:5rem 1fr auto; gap: .7rem; padding-left:.7rem; }
