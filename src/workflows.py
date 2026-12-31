@@ -40,9 +40,16 @@ def demo_carousel(lang, library, icon):
         ('pcb', 'PCB', t('示例规则 · 走线间距至少 0.20 mm','Example rule · 0.20 mm minimum gap'),
          'catalog.html#kicad', t('走线净距','Trace clearance'), [('0.12','0.12 mm'),('0.24','0.24 mm')]),
         ('research', t('科研','Research'), t('论文和复现实验能直接比较吗？','Can we compare the two runs?'),
-         library+'#scientific-literature-research', t('复现环境','Test terrain'), [('slope',t('坡道','Slope')),('flat',t('平地','Flat'))])
+         library+'#scientific-literature-research', t('复现环境','Test terrain'), [('slope',t('坡道','Slope')),('flat',t('平地','Flat'))]),
+        ('ui', 'UI', t('轮足机器人手机地面站','Mobile robot controller'),
+         library+'#brief-to-ui', t('界面','Screen'), [('drive',t('操控','Drive')),('status',t('状态','Status'))])
     ]
     screens = {
+        'ui': f"""<img src="demos/brief-to-ui/drive.jpg" alt="{t('双摇杆操控页','Twin-stick controller')}">
+            <div><strong>{t('简绘 UI','Brief to UI')}</strong>
+              <p></p>
+              <a href="demos/brief-to-ui/">{t('打开交互演示','Try demo (中文)')} →</a>
+            </div>""",
         'cad': f"""<canvas id="plate-preview" role="img" aria-label="{t('电机安装板','Motor mount')}"></canvas>""",
         'robot': f"""<img src="images/wheel/s-stand.webp" alt="{t('轮腿机器人侧视图','Wheel-legged robot in side view')}">
             <div class="torque">
@@ -119,9 +126,9 @@ def overview(home, lang, site, icon):
 {share(site, 'workflows', title)}
 {icons}
   <link rel="stylesheet" href="style.css?v=04c">
-  <link rel="stylesheet" href="workflows.css?v=3">
+  <link rel="stylesheet" href="workflows.css?v=4">
   <script src="skills.js?v=3" defer></script>
-  <script src="workflows.js?v=3" defer></script>
+  <script src="workflows.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="{library}">{t('跳到工作流目录','Skip to the workflow library')}</a>
@@ -138,6 +145,7 @@ def overview(home, lang, site, icon):
             <a class="primary" href="{library}">{t('我的工作流','My workflows')}{icon('next')}</a>
             <a class="secondary" href="catalog.html">{t('全部工具与指南','All tools (中文)')}</a>
           </div>
+          <p class="wf-new"><a href="{library}#brief-to-ui">{t('简绘 UI · 轮足机器人手机地面站','Brief to UI · Mobile robot controller')} →</a></p>
         </div>
         {demo_carousel(lang,library,icon)}
       </div>

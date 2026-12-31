@@ -13,7 +13,7 @@ def skill_page(home, lang, site):
     filename = t('library.html','library-en.html')
     header,footer,icons = page_parts(home,lang,'library')
     title = t('我的 AI 工作流 · 刘正', 'My AI Workflows · Zheng Liu')
-    intro = t('按任务选择我的机械设计、机器人调试、研究和写作工作流。','Browse workflows for mechanical design, robotics, research and writing.')
+    intro = t('按任务选择我的机械设计、机器人调试、界面设计、研究和写作工作流。','Browse workflows for mechanical design, robotics, interface design, research and writing.')
     catalog = {
         'mechanical': (('机械与 CAD','Mechanical design & CAD'),('量尺寸、画零件、检查装配','Measure, model and check assemblies'), {
             'measure':(('从照片、扫描件或图纸量尺寸','Recover dimensions'),('估孔距、比实测、查安装图','Photos, scans, drawings and motor specs')),
@@ -24,6 +24,7 @@ def skill_page(home, lang, site):
             'actuator':(('挑选和测试电机','Choose and test motors'),('看扭矩余量，查动作延迟','Check torque margin and lag')),
             'motion':(('排查运动异常','Diagnose motion issues'),('走路拖脚、抓取失败、航线偏差','Late contacts, failed lifts and path drift')),
             'sim':(('核对仿真、训练与部署','Check simulation and deployment'),('查模型差异、训练波动和部署偏航','Model differences, training and drift'))}),
+        'create': (('界面设计','Interface design'),('从一句需求到能操作的手机地面站','From a brief to a working mobile controller'),{'web':(('',''),('',''))}),
         'hardware': (('传感器与通信','Sensors & communications'),('查消息丢失、测力漂移、点云重影','Investigate missing messages, force offsets or LiDAR timing'),{'sensors':(('',''),('',''))}),
         'research': (('研究与写作','Research & writing'),('比论文复现结果、核对赛规、写短篇','Compare papers, review rules or write a story'),{'other':(('',''),('',''))})
     }
@@ -77,7 +78,7 @@ def skill_page(home, lang, site):
   <link rel="stylesheet" href="style.css?v=04c">
   <link rel="stylesheet" href="skills.css?v=3">
   <script src="skills.js?v=3" defer></script>
-  <script src="skill-menu.js?v=3" defer></script>
+  <script src="skill-menu.js?v=4" defer></script>
 </head>
 <body id="top" class="directory">
   <a class="skip" href="#library">{t('跳到作品目录','Skip to the library')}</a>

@@ -80,6 +80,7 @@ function detail(r){
  list.innerHTML='<div class="m-download">'+download(r)+(size?'<small>ZIP · '+(size<1048576?Math.max(1,Math.round(size/1024))+' KB':(size/1048576).toFixed(1)+' MB')+'</small>':r.guideBody?'<small>任务指南 ZIP · 不含原工具</small>':'')+'</div>'+
   '<p class="m-benefit">'+safe(r.benefit)+'</p><div class="m-info"><div><h3>'+t('准备什么','What you need')+'</h3><p>'+safe(r.input)+'</p></div><div><h3>'+t('怎么使用','How to use it')+'</h3><p>'+safe(full?r.install:'把指南解压到所用助手的项目目录。'+r.access)+'</p>'+
   (r.archive?ext(r.archive,'下载原库 ZIP')+'　':'')+'<a href="'+t('workflows.html','workflows-en.html')+'#setup">'+t('查看安装步骤','Setup instructions')+'</a>　'+(r.link?ext(r.link,r.repo||t('查看源文件','Source files')):'')+(r.runtime?' '+ext(r.runtime,t('CAD 运行环境','CAD runtime')):'')+'</div></div>'+
+  (r.id==='brief-to-ui'?'<p><a class="get" href="demos/brief-to-ui/">'+t('试用手机地面站','Try the controller (中文)')+' ↗</a></p>':'')+
   (demo?'<button data-mode-link="'+file+'">'+t('打开交互演示','Open live demo')+' →</button>':'')+prompt+
   (more?'<details><summary>'+t('查看示例结果和说明','Results and notes')+'</summary>'+(r.chart||'')+'<p>'+safe(r.sample||r.demo)+'</p><p>'+safe(r.evidence)+'</p></details>':'')+
   '<p class="m-foot">'+safe(r.title)+' · '+safe(source)+'<br><code>'+safe(r.name)+'</code>'+

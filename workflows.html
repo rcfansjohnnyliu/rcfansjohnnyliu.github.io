@@ -19,9 +19,9 @@
   <link rel="icon" href="favicon.svg?v=04c" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=04c">
   <link rel="stylesheet" href="style.css?v=04c">
-  <link rel="stylesheet" href="workflows.css?v=3">
+  <link rel="stylesheet" href="workflows.css?v=4">
   <script src="skills.js?v=3" defer></script>
-  <script src="workflows.js?v=3" defer></script>
+  <script src="workflows.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="library.html">跳到工作流目录</a>
@@ -46,10 +46,11 @@
             <a class="primary" href="library.html">我的工作流<svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
             <a class="secondary" href="catalog.html">全部工具与指南</a>
           </div>
+          <p class="wf-new"><a href="library.html#brief-to-ui">简绘 UI · 轮足机器人手机地面站 →</a></p>
         </div>
         <figure class="wf-example" aria-label="交互演示">
         <figcaption>
-          <div class="wf-tabs" role="group" aria-label="演示领域"><button type="button" data-demo="cad" aria-pressed="true" aria-controls="demo-cad">机械设计</button><button type="button" data-demo="robot" aria-pressed="false" aria-controls="demo-robot">机器人</button><button type="button" data-demo="pcb" aria-pressed="false" aria-controls="demo-pcb">PCB</button><button type="button" data-demo="research" aria-pressed="false" aria-controls="demo-research">科研</button></div>
+          <div class="wf-tabs" role="group" aria-label="演示领域"><button type="button" data-demo="cad" aria-pressed="true" aria-controls="demo-cad">机械设计</button><button type="button" data-demo="robot" aria-pressed="false" aria-controls="demo-robot">机器人</button><button type="button" data-demo="pcb" aria-pressed="false" aria-controls="demo-pcb">PCB</button><button type="button" data-demo="research" aria-pressed="false" aria-controls="demo-research">科研</button><button type="button" data-demo="ui" aria-pressed="false" aria-controls="demo-ui">UI</button></div>
           <div class="arrows">
             <button type="button" data-direction="-1" aria-label="上一个演示"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
             <button type="button" data-direction="1" aria-label="下一个演示"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -96,6 +97,17 @@
             </table></div>
           <div class="wf-values">
             <div role="group" aria-label="复现环境"><button type="button" data-research="slope" aria-pressed="true">坡道</button><button type="button" data-research="flat" aria-pressed="false">平地</button></div>
+            <span><output></output></span>
+          </div>
+        </div><div class="wf-panel" id="demo-ui" aria-label="UI" role="group" hidden>
+          <div class="wf-subject"><span>轮足机器人手机地面站</span><a href="library.html#brief-to-ui">查看技能 <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><img src="demos/brief-to-ui/drive.jpg" alt="双摇杆操控页">
+            <div><strong>简绘 UI</strong>
+              <p></p>
+              <a href="demos/brief-to-ui/">打开交互演示 →</a>
+            </div></div>
+          <div class="wf-values">
+            <div role="group" aria-label="界面"><button type="button" data-ui="drive" aria-pressed="true">操控</button><button type="button" data-ui="status" aria-pressed="false">状态</button></div>
             <span><output></output></span>
           </div>
         </div>

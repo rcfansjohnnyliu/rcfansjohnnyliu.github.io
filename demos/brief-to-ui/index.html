@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9ddf9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>简绘 UI · 轮足机器人手机地面站 | Zheng Liu</title>
+<meta name="description" content="通过双摇杆操控轮足机器人，查看转向、腿部姿态与模拟读数。简绘 UI 的交互示例。">
+<meta property="og:title" content="简绘 UI · 轮足机器人手机地面站">
+<meta property="og:image" content="https://rcfansjohnnyliu.github.io/demos/brief-to-ui/preview.jpg">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.4A9.2 9.2 0 0 1 9.6 3.1a9.2 9.2 0 1 0 11.3 11.3Z" fill="currentColor" stroke-width="1.25"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></symbol>
+<symbol id="battery" viewBox="0 0 32 16"><rect x=".8" y="1" width="27.2" height="14" rx="4.4" stroke-width="1.4" opacity=".56"/><path d="M30 5.3q3.4 2.7 0 5.4Z" stroke="none" fill="currentColor"/><rect x="3" y="3.2" width="19" height="9.6" rx="2.65" fill="currentColor" stroke="none"/></symbol>
+<symbol id="bars" viewBox="0 0 24 18"><g stroke="none" fill="currentColor"><rect x="1" y="11" width="4" height="6" rx="1.3"/><rect x="7" y="8" width="4" height="9" rx="1.3"/><rect x="13" y="4" width="4" height="13" rx="1.3"/><rect x="19" y="1" width="4" height="16" rx="1.3"/></g></symbol>
+<symbol id="wifi" viewBox="0 0 20 16"><path d="M1 4.3a14.6 14.6 0 0 1 18 0M4 8a9.6 9.6 0 0 1 12 0m-9 3.6a5 5 0 0 1 6 0" stroke-width="2.7" stroke-linecap="butt"/><path d="M8 12.5l2 2.5 2-2.5" stroke="none" fill="currentColor"/></symbol>
+<symbol id="game" viewBox="0 0 30 26"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 4Q3 4 1.8 11L.7 17.4Q0 24 5 23q1.5-.2 5.5-4h9Q23.4 23 25 23q5 .5 4.3-5.6L28.1 11Q27 4 22 4zm.7 4a1 1 0 0 0-1 1v1.6H6a1 1 0 0 0 0 2h1.7v1.7a1 1 0 0 0 2 0v-1.7h1.7a1 1 0 0 0 0-2H9.7V9a1 1 0 0 0-1-1zm12 1.7a1.35 1.35 0 1 0 2.7 0 1.35 1.35 0 1 0-2.7 0zm-3 3.5a1.35 1.35 0 1 0 2.7 0 1.35 1.35 0 1 0-2.7 0z"/></symbol>
+<symbol id="pulse" viewBox="0 0 28 26"><path d="M2 13h5l3-9 6 18 3.5-13 2 4H26" stroke-width="2.5"/></symbol>
+<symbol id="gear" viewBox="0 0 26 26"><g fill="currentColor" stroke="none"><path id="cog" d="M10.8 2Q11 1 12 1h2q1 0 1.2 1l.6 3h-5.6Z"/><use href="#cog" transform="rotate(45 13 13)"/><use href="#cog" transform="rotate(90 13 13)"/><use href="#cog" transform="rotate(135 13 13)"/><use href="#cog" transform="rotate(180 13 13)"/><use href="#cog" transform="rotate(225 13 13)"/><use href="#cog" transform="rotate(270 13 13)"/><use href="#cog" transform="rotate(315 13 13)"/><path fill-rule="evenodd" d="M3 13a10 10 0 1 0 20 0 10 10 0 1 0-20 0m5 0a5 5 0 1 1 10 0 5 5 0 1 1-10 0"/></g></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m3.8 7 8.2-4.5L20.2 7v10L12 21.5 3.8 17zM4 7.3l8 4.5 8-4.5m-8 4.5v9.4"/></symbol>
+<symbol id="front" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10v4m7-4v4" stroke-width="2.6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 5Q6 2 9 3.8L20 10.5q2.3 1.5 0 3L9 20.2Q6 22 6 19Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="11" rx="3" fill="currentColor"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="3"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="2.6"/></symbol>
+<symbol id="vertical" viewBox="0 0 16 16"><path d="M8 1v14M5 4l3-3 3 3M5 12l3 3 3-3" stroke-width="1.6"/></symbol>
+<symbol id="horizon" viewBox="0 0 16 16"><path d="M1 8h14M4 5 1 8l3 3m8-6 3 3-3 3" stroke-width="1.6"/></symbol>
+</defs>
+</svg>
+<div class="frame">
+<div id="phone" data-tab="drive">
+<div class="wall"></div>
+<div class="statusbar" aria-hidden="true"><b>9:41</b><i></i><span><svg><use href="#bars"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></span></div>
+<div class="body">
+<header>
+  <button id="device" aria-label="B-M1 设备信息与操控说明"><span>B-M1<svg><use href="#down"/></svg></span><small><i class="light"></i><span id="link">模拟在线</span><em></em><span id="mode">自平衡</span></small></button>
+  <button id="power" aria-label="查看模拟电池和连接信息"><svg><use href="#bars"/></svg><svg><use href="#battery"/></svg><span>82%</span></button>
+  <button class="glass round" id="dark" aria-label="切换到深色外观"><svg><use href="#moon"/></svg></button>
+</header>
+<section id="showcase" aria-label="B-M1 模拟姿态">
+ <div id="stage">
+  <div id="ground"><div></div></div><i class="shadow"></i><i class="shadow"></i>
+  <canvas width="496" height="496" id="robot" role="img" aria-label="机器人前斜视"></canvas>
+
+  <button id="touchModel" aria-label="切换模型视角"></button>
+ </div>
+ <div class="heroControls">
+   <button class="glass" id="demo" aria-label="播放动作演示"><svg><use href="#play"/></svg><span>演示</span></button>
+   <button class="glass round" id="view" aria-label="切换到正视"><svg><use href="#cube"/></svg></button>
+ </div>
+ <div id="offline" hidden>模拟连接已断开<button class="glass connect">重新连接</button></div>
+ <div id="banner" role="status" hidden></div>
+</section>
+<section id="readings" aria-label="模拟运动数据">
+ <div><span>车速</span><b id="speed">0.00</b><small>m/s</small></div>
+ <div><span>机身高度</span><b id="height">159</b><small>mm</small></div>
+ <div><span>转向</span><b id="yaw">0</b><small>°/s</small></div>
+</section>
+<section id="controls" aria-label="驾驶控制">
+ <div id="pace" class="seg" role="group" aria-label="速度模式">
+  <button data-pace="0">慢速</button><button data-pace="1" aria-pressed="true">标准</button><button data-pace="2">运动</button>
+ </div>
+ <div id="sticks">
+  <div class="hand"><div class="pad" role="group" tabindex="0" aria-label="左摇杆，上下升降，左右转向。键盘 W S A D"><div class="ticks"></div><div class="cross"></div><div class="tip"></div><div class="cap"></div></div><div class="axes"><span><svg><use href="#vertical"/></svg>升降</span><span><svg><use href="#horizon"/></svg>转向</span></div></div>
+  <div class="hand"><div class="pad" role="group" tabindex="0" aria-label="右摇杆，上下前后，左右侧倾。键盘方向键"><div class="ticks"></div><div class="cross"></div><div class="tip"></div><div class="cap"></div></div><div class="axes"><span><svg><use href="#vertical"/></svg>前后</span><span><svg><use href="#horizon"/></svg>侧倾</span></div></div>
+ </div>
+</section>
+<section id="telemetry" hidden aria-label="关节与姿态">
+ <div class="inset pair"><div>俯仰 <b id="pitch">0.0°</b></div><div>横滚 <b id="roll">0.0°</b></div></div>
+ <div id="joints" class="inset">
+  <div><span>右腿</span><small>以机身为准</small><span>左腿</span></div>
+  <div><b id="hipR"></b><span>髋角</span><b id="hipL"></b></div>
+  <div><b id="kneeR"></b><span>膝角</span><b id="kneeL"></b></div>
+  <div><b id="rpmR"></b><span>轮速 · rpm</span><b id="rpmL"></b></div>
+ </div>
+</section>
+<section id="settings" hidden>
+ <h1>设置</h1>
+ <h2>显示</h2>
+ <div class="inset">
+  <div class="row">深色外观<button class="switch" role="switch" id="night" aria-label="深色外观"><i></i></button></div>
+  <div class="row">整机视角<div class="seg" role="group" aria-label="视角"><button data-angle="35">前斜视</button><button data-angle="0">正视</button></div></div>
+ </div>
+ <h2>操控</h2>
+ <div class="inset">
+  <div class="row">摇杆死区<output for="dead" id="zone">6%</output></div>
+  <input type="range" min="0" max="20" value="6" id="dead" aria-label="摇杆死区">
+  <button class="row" id="guide">操控说明<svg><use href="#down"/></svg></button>
+ </div>
+ <h2>模拟器</h2>
+ <div class="inset">
+  <div class="row">模拟连接<button class="switch" role="switch" id="wire" aria-label="模拟连接"><i></i></button></div>
+  <button class="row blue" id="reset">恢复默认设置</button>
+ </div>
+ <p>仅使用模拟数据与外观渲染帧，未连接实车。<br><a href="https://rcfansjohnnyliu.github.io/library.html#brief-to-ui">查看简绘 UI 技能 ↗</a></p>
+</section>
+</div>
+<div id="bottom">
+ <nav class="glass" aria-label="主导航">
+  <i></i>
+  <button data-tab="drive" aria-pressed="true"><svg><use href="#game"/></svg>操控</button>
+  <button data-tab="status"><svg><use href="#pulse"/></svg>状态</button>
+  <button data-tab="prefs"><svg><use href="#gear"/></svg>设置</button>
+ </nav>
+ <button id="brake" aria-label="模拟急停"><svg><use href="#stop"/></svg><span>急停</span></button>
+</div>
+<div id="home"></div>
+<div id="veil" hidden>
+ <div role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet">
+  <button id="close" class="round glass" aria-label="关闭"><svg><use href="#closeIcon"/></svg></button>
+  <h2 id="sheetTitle"></h2><div id="copy"></div>
+  <button id="confirm"></button>
+ </div>
+</div>
+</div>
+</div>
+<noscript>请启用 JavaScript 体验双摇杆模拟。</noscript>
+<script src="poses.js"></script>
+<script src="controller.js"></script>
+</body></html>

@@ -950,5 +950,37 @@
     "area": "research",
     "package": "competition-rules-review",
     "tags": ""
+  },
+  {
+    "id": "brief-to-ui",
+    "group": "design",
+    "title": [
+      "简绘 UI · Brief to UI",
+      "Brief to UI"
+    ],
+    "summary": [
+      "用双摇杆控制模拟机器人。切到正视，比较转弯时的左右膝角和轮速。",
+      "Try the twin sticks, switch to a front view and compare knee angles and wheel speeds during a turn."
+    ],
+    "prompt": [
+      "给轮足机器人做一个手机控制界面，参考 iOS 26，要能看清转弯时双腿的变化。",
+      "Build an iOS 26–inspired mobile controller for a wheel-legged robot. Show how its legs move during a turn."
+    ],
+    "sample": [
+      "点「演示」，切到「状态」。在右转片段中，左轮比右轮快。正面看时，画面左侧是机器人的右腿。在线演示采用模拟数据和预渲染外观图，不连接实车。",
+      "In the Chinese demo, press 演示 (Play), then 状态 (Status). In a right turn the left wheel spins faster. From the front, the robot’s right leg appears on your left. The demo uses simulated telemetry and pre-rendered views."
+    ],
+    "task": [
+      "简绘 UI · 用一句话设计轮足机器人手机地面站",
+      "Design a mobile robot controller from a short brief"
+    ],
+    "needs": [
+      "要完成的操作、目标设备和可用的模型或参考图",
+      "Task, target device and any available model or reference image"
+    ],
+    "topic": "web",
+    "area": "create",
+    "package": "brief-to-ui",
+    "tags": "HMI UI UX 界面设计 轮腿 轮足机器人 地面站 手机 移动端 遥控器 双摇杆 交互原型 iOS 26 App mobile robot control panel"
   }
 ]

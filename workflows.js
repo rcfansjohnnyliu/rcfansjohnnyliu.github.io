@@ -154,7 +154,15 @@
   }
   new ResizeObserver(board).observe(pcb);
 
-  const update=[draw,renderRobot,board,research];
+  function controller(){
+    const drive=one('[data-ui=drive]').getAttribute('aria-pressed')==='true';
+    const img=one('#demo-ui img');
+    img.src='demos/brief-to-ui/'+(drive?'drive':'status')+'.jpg';
+    img.alt=drive?t('双摇杆操控页','Twin-stick controller'):t('转弯时的关节与轮速','Joint and wheel readings while turning');
+    one('#demo-ui p').textContent=drive?t('用双摇杆控制升降、转向和行驶，松手回中。','Steer, adjust height and drive with two sticks. Release to center.'):t('正视机器人，比较右转时两条腿的膝角与轮速。','Compare knee angles and wheel speeds in a right turn.');
+    one('#demo-ui output').textContent=t('模拟数据','Simulation');
+  }
+  const update=[draw,renderRobot,board,research,controller];
   function selectExample(index,remember=true){
     const previous=active;
     active=(index+tabs.length)%tabs.length;
@@ -193,7 +201,7 @@
   });
   let start;
   figure.addEventListener('pointerdown',e=>{
-    start=e.isPrimary && e.target.closest('.wf-viewport') ? [e.clientX,e.clientY] : null;
+    start=e.isPrimary && e.target.closest('.wf-viewport') && !e.target.closest('a') ? [e.clientX,e.clientY] : null;
     if(start)figure.setPointerCapture(e.pointerId);
   });
   figure.addEventListener('pointercancel',()=>{start=null});

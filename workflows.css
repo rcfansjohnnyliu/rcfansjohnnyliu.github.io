@@ -12,6 +12,15 @@ nav [aria-current] { color: var(--blue); }
 .wf-copy .bio { line-height: 1.85; font-weight: 500; color: var(--ink); }
 .wf-platforms { color: var(--text); margin-top: .85rem; line-height: 1.85; text-wrap: pretty; }
 .wf-copy .links { flex-wrap: wrap; }
+.wf-new { margin-top:1rem; font-size:.94rem; }
+.wf-new a, #demo-ui .wf-viewport a { color:var(--blue); font-weight:600; }
+#demo-ui .wf-viewport { display:flex; justify-content:center; align-items:center; gap:7%; background:white; }
+#demo-ui .wf-viewport img { width:27%; max-height:49cqw; object-fit:contain; }
+#demo-ui .wf-viewport div { width:49%; font-size:clamp(.8rem,3.2cqw,1rem); line-height:1.55; }
+#demo-ui .wf-viewport strong { color:var(--strong); font-size:1.3em; }
+#demo-ui .wf-viewport p { margin:.45em 0 .75em; }
+#demo-ui .wf-viewport a { display:inline-block; padding:.25em 0; }
+#demo-ui output { font-family:inherit; }
 .wf-example {
   min-width: 0;
   border-radius: 1rem;

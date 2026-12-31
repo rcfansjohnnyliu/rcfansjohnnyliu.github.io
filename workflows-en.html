@@ -19,9 +19,9 @@
   <link rel="icon" href="favicon.svg?v=04c" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=04c">
   <link rel="stylesheet" href="style.css?v=04c">
-  <link rel="stylesheet" href="workflows.css?v=3">
+  <link rel="stylesheet" href="workflows.css?v=4">
   <script src="skills.js?v=3" defer></script>
-  <script src="workflows.js?v=3" defer></script>
+  <script src="workflows.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="library-en.html">Skip to the workflow library</a>
@@ -46,10 +46,11 @@
             <a class="primary" href="library-en.html">My workflows<svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
             <a class="secondary" href="catalog.html">All tools (中文)</a>
           </div>
+          <p class="wf-new"><a href="library-en.html#brief-to-ui">Brief to UI · Mobile robot controller →</a></p>
         </div>
         <figure class="wf-example" aria-label="Interactive examples">
         <figcaption>
-          <div class="wf-tabs" role="group" aria-label="Demo categories"><button type="button" data-demo="cad" aria-pressed="true" aria-controls="demo-cad">CAD</button><button type="button" data-demo="robot" aria-pressed="false" aria-controls="demo-robot">Robotics</button><button type="button" data-demo="pcb" aria-pressed="false" aria-controls="demo-pcb">PCB</button><button type="button" data-demo="research" aria-pressed="false" aria-controls="demo-research">Research</button></div>
+          <div class="wf-tabs" role="group" aria-label="Demo categories"><button type="button" data-demo="cad" aria-pressed="true" aria-controls="demo-cad">CAD</button><button type="button" data-demo="robot" aria-pressed="false" aria-controls="demo-robot">Robotics</button><button type="button" data-demo="pcb" aria-pressed="false" aria-controls="demo-pcb">PCB</button><button type="button" data-demo="research" aria-pressed="false" aria-controls="demo-research">Research</button><button type="button" data-demo="ui" aria-pressed="false" aria-controls="demo-ui">UI</button></div>
           <div class="arrows">
             <button type="button" data-direction="-1" aria-label="Previous example"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
             <button type="button" data-direction="1" aria-label="Next example"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -96,6 +97,17 @@
             </table></div>
           <div class="wf-values">
             <div role="group" aria-label="Test terrain"><button type="button" data-research="slope" aria-pressed="true">Slope</button><button type="button" data-research="flat" aria-pressed="false">Flat</button></div>
+            <span><output></output></span>
+          </div>
+        </div><div class="wf-panel" id="demo-ui" aria-label="UI" role="group" hidden>
+          <div class="wf-subject"><span>Mobile robot controller</span><a href="library-en.html#brief-to-ui">Details <svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="wf-viewport"><img src="demos/brief-to-ui/drive.jpg" alt="Twin-stick controller">
+            <div><strong>Brief to UI</strong>
+              <p></p>
+              <a href="demos/brief-to-ui/">Try demo (中文) →</a>
+            </div></div>
+          <div class="wf-values">
+            <div role="group" aria-label="Screen"><button type="button" data-ui="drive" aria-pressed="true">Drive</button><button type="button" data-ui="status" aria-pressed="false">Status</button></div>
             <span><output></output></span>
           </div>
         </div>
