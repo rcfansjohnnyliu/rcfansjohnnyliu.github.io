@@ -4,6 +4,7 @@ from html import escape
 from projects import projects, categories
 from profile import early, honors, schools, skills
 from wheel import feature, wheel_page
+from brand import icon_links, mark, share
 
 base = Path(__file__).resolve().parents[1]
 site = 'https://rcfansjohnnyliu.github.io/'
@@ -113,18 +114,17 @@ def page():
   <link rel="alternate" hreflang="en" href="{site}en.html">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{site}images/wheel/s-face.webp">
+{share(site, 'home', 'ZL · Zheng Liu 刘正')}
   <meta property="og:type" content="website">
-  <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css?v=4">
+{icon_links}
+  <link rel="stylesheet" href="style.css?v=04c">
   <script src="main.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#projects">{t('跳至项目','Skip to projects')}</a>
   <header>
     <div class="wrap nav">
-      <a href="#top" class="brand"><img width="54" height="28" src="mark.svg?v=10" alt="">Zheng Liu</a>
+      <a href="#top" class="brand">{mark}Zheng Liu</a>
       <nav aria-label="{t('主导航','Main')}">{nav}</nav>
       <div class="actions">
         <a id="language" href="{other}" hreflang="{t('en','zh-CN')}" lang="{t('en','zh-CN')}" aria-label="{t('English version','中文页面')}">{t('EN','中文')}</a>

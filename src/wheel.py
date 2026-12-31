@@ -1,6 +1,7 @@
 """Build the homepage feature and bilingual design journal from shared milestones."""
 from html import escape
 from wheel_story import chapters, decisions, origin, routes, steps
+from brand import icon_links, mark, share
 
 
 def feature(lang):
@@ -140,18 +141,17 @@ def wheel_page(lang, site):
   <meta name="author" content="Zheng Liu">
   <meta name="description" content="{t(*origin)}">
   <meta property="og:title" content="{title} · {author}">
-  <meta property="og:image" content="{site}images/wheel/s-face.webp">
+{share(site, 'wheel', title + ' · Zheng Liu')}
   <link rel="canonical" href="{site}{page}">
   <link rel="alternate" hreflang="zh-CN" href="{site}wheel.html">
   <link rel="alternate" hreflang="en" href="{site}wheel-en.html">
-  <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="wheel.css?v=4">
+{icon_links}
+  <link rel="stylesheet" href="wheel.css?v=04c">
   <script src="wheel.js?v=3" defer></script>
 </head>
 <body id="top">
   <header>
-    <a class="brand" href="{home}"><img src="mark.svg?v=10" width="54" height="28" alt="">Zheng Liu</a>
+    <a class="brand" href="{home}">{mark}Zheng Liu</a>
     <a href="{home}#wheel-story">← {t('项目经历','Projects')}</a>
     <a id="language" href="{alt}" lang="{t('en','zh-CN')}">{t('EN','中文')}</a>
   </header>

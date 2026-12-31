@@ -1,4 +1,4 @@
-# 刘正 · Zheng Liu
+# <img src="images/brand/04c.png" width="38" height="38" alt="" align="center"> 刘正 · Zheng Liu
 
 [中文主页](https://rcfansjohnnyliu.github.io/) · [English portfolio](https://rcfansjohnnyliu.github.io/en.html)
 

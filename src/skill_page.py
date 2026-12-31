@@ -1,6 +1,7 @@
 """Build the public gallery from reviewed, bilingual descriptions only."""
 import json
 from workflows import page_parts
+from brand import share
 from pathlib import Path
 
 
@@ -71,9 +72,9 @@ def skill_page(home, lang, site):
   <link rel="alternate" hreflang="en" href="{site}library-en.html">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{intro}">
-  <meta property="og:image" content="{site}images/skills.png">
+{share(site, 'library', title)}
 {icons}
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=04c">
   <link rel="stylesheet" href="skills.css?v=3">
   <script src="skills.js?v=3" defer></script>
   <script src="skill-menu.js?v=3" defer></script>

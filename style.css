@@ -62,7 +62,7 @@ header { position: sticky; top: 0; height: var(--top); display: grid; align-item
   backdrop-filter: blur(24px) saturate(1.55);
 }
 .brand { font-size: 1.3rem; font-weight: 700; gap: .54rem; letter-spacing: -.04em; }
-.brand img { width: 2.74rem; height: auto; }
+.brand img { width: 2.48rem; height: auto; }
 nav, .actions { font-size: .94rem; font-weight: 550; }
 nav { gap: clamp(1.8rem, 3.7vw, 3.4rem); margin-left: auto; color: var(--text); }
 nav a, #language, .social { display: flex; min-height: 2.75rem; align-items: center; }
@@ -228,7 +228,7 @@ footer a:last-child { margin-left: auto; }
   :root { --pad: 5vw; }
   .nav { min-height: 4rem; }
   .brand { font-size: 1.15rem; }
-  .brand img { width: 2.4rem; }
+  .brand img { width: 2.15rem; }
   .social span, .social .icon-external { display: none; }
   .intro { min-height: 25rem; grid-template-columns: 1fr 1fr; }
   .caption { gap: .45rem; font-size: .8rem; }

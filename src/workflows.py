@@ -1,5 +1,6 @@
 """Overview and shared navigation for the public workflow pages."""
 from html import escape
+from brand import icon_links, share
 
 
 def page_parts(home, lang, section):
@@ -14,8 +15,7 @@ def page_parts(home, lang, section):
     other_home = 'index.html' if lang else 'en.html'
     header = header.replace(f'id="language" href="{other_home}"', f'id="language" href="{file(section,1-lang)}"')
     footer = home[home.index('<footer'):home.index('</footer>')+9]
-    icons = '\n'.join(line for line in home.splitlines() if 'rel="icon"' in line or 'rel="apple-touch-icon"' in line)
-    return header, footer, icons
+    return header, footer, icon_links
 
 
 # Each option is a project directory, not a global installation.
@@ -116,9 +116,9 @@ def overview(home, lang, site, icon):
   <link rel="alternate" hreflang="en" href="{site}workflows-en.html">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{intro}">
-  <meta property="og:image" content="{site}images/skills.png">
+{share(site, 'workflows', title)}
 {icons}
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=04c">
   <link rel="stylesheet" href="workflows.css?v=3">
   <script src="skills.js?v=3" defer></script>
   <script src="workflows.js?v=3" defer></script>
@@ -182,6 +182,7 @@ def legacy(lang):
 <head>
   <meta charset="utf-8">
   <title>{name}</title>
+{icon_links}
   <link rel="canonical" href="{start}">
   <script>location.replace((location.hash ? '{library}' : '{start}') + location.search + location.hash)</script>
 </head>

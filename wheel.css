@@ -28,6 +28,7 @@ header, footer, .brand, nav > div, dialog div, .hardware, .moment, .switch {
 header, footer { gap: 28px; min-height: 76px; font-weight: 600; }
 header { border-bottom: 1px solid var(--line); font-size: .93rem; }
 .brand { margin-right: auto; font-size: 1.2rem; letter-spacing: -.04em; gap: 7px; }
+.brand img { height: auto; }
 #language { color: var(--blue); padding: .34rem .93rem; border: 1px solid var(--line); border-radius: 2rem; }
 .lead { display: grid; grid-template-columns: 42fr 58fr; gap: 2%; align-items: center; padding-block: clamp(42px, 5vw, 78px); }
 .kicker, time, .moment b, figcaption b, li b {
