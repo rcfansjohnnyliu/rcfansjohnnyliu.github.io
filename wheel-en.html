@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Wheel-legged robots · Design journal — Zheng Liu</title>
   <meta name="author" content="Zheng Liu">
-  <meta name="description" content="I explored three ways of connecting the wheels to the body. Follow the dates to see how the same question travelled from the links into the shell and back down to the tyres.">
+  <meta name="description" content="I drew a wheel, a knee and a hip in side view. As the wheel rose, the shin folded into the gap beside the chassis. Where could I put the drives and keep that path clear?">
   <meta property="og:title" content="Wheel-legged robots · Zheng Liu">
   <meta property="og:image" content="https://rcfansjohnnyliu.github.io/images/wheel/s-face.webp">
   <link rel="canonical" href="https://rcfansjohnnyliu.github.io/wheel-en.html">
@@ -13,263 +13,291 @@
   <link rel="alternate" hreflang="en" href="https://rcfansjohnnyliu.github.io/wheel-en.html">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="wheel.css">
-  <script src="wheel.js" defer></script>
+  <link rel="stylesheet" href="wheel.css?v=2">
+  <script src="wheel.js?v=2" defer></script>
 </head>
 <body id="top">
-  <header><a href="en.html#projects">←　Zheng Liu　/　Projects</a>
-   <a id="language" href="wheel.html" lang="zh-CN">中文</a></header>
+  <header>
+    <a class="brand" href="en.html"><img src="mark.svg?v=10" width="54" height="28" alt="">Zheng Liu</a>
+    <a href="en.html#wheel-story">← Projects</a>
+    <a id="language" href="wheel.html" lang="zh-CN">中文</a>
+  </header>
   <main>
-    <div class="lead">
+    <div class="lead" id="origin">
       <div>
-        <div class="eyebrow">Design journal　/　2026.11 — 12</div>
+        <div class="kicker">Design journal　/　2026.11.18 — 12.30</div>
         <h1>Wheel-legged robots</h1>
-        <h2>The brace that got in the way</h2>
-        <p>I started with a simple goal. Each wheel should be able to lift independently. A few weeks in, a beam I added to stiffen the hip got in the way of the shin during a deep squat. It had looked fine standing up.</p>
-        <p>I explored three ways of connecting the wheels to the body. Follow the dates to see how the same question travelled from the links into the shell and back down to the tyres.</p>
-        <a class="go" href="#all">Start at the beginning　↓</a>
+        <h2>What if each wheel could lift independently?</h2>
+        <p>I drew a wheel, a knee and a hip in side view. As the wheel rose, the shin folded into the gap beside the chassis. Where could I put the drives and keep that path clear?</p>
+        <a class="go" href="#all">Explore the three approaches ↓</a>
       </div>
-      <figure>
-          <a href="images/wheel/s-face.webp" aria-label="Enlarge · B-G2  /  R5 · Twin-ear design · CAD assembly">
-            <img src="images/wheel/s-face.webp" alt="B-G2  /  R5 · Twin-ear design · CAD assembly" fetchpriority="high">
-          </a>
-          <figcaption><b>B-G2  /  R5</b><span>Twin-ear design · CAD assembly</span></figcaption>
-        </figure>
-    </div>
-    <nav id="all" aria-label="Read by project"><div>
-      <a href="#all" aria-current="true">Full story</a><a href="#parallel">Parallel servos</a><a href="#servo">Serial servos</a><a href="#motor">Serial motors</a>
-    </div></nav>
-    <div class="feed">
-      <div class="byline"><span id="context" aria-live="polite">Three overlapping projects, in order of the design records.</span>
-        <span>Select a view to enlarge</span></div>
-
-    <section class="entry start" id="origin" data-route="start">
-      <div class="stamp"><time>11.18 – 12.01</time><span>Exploration</span><b>V0 – V21</b></div>
-      <div class="story">
-        <h2>Starting with a wheel and a leg</h2>
-        <p>I studied an existing robot teardown and laid out a wheel centre, a knee and a hip in side view. As I raised the wheel, the shin folded against the thigh. The empty space in a standing pose was part of the path the leg needed.</p>
-        <div class="shots single"><figure>
-          <a href="images/wheel/m-start.webp" aria-label="Enlarge · V21 · Early load-bearing shell with the legs folded alongside it">
-            <img src="images/wheel/m-start.webp" alt="V21 · Early load-bearing shell with the legs folded alongside it" loading="eager">
-          </a>
-          <figcaption><b>V21</b><span>Early load-bearing shell with the legs folded alongside it</span></figcaption>
-        </figure></div>
-        <p>I added tensioners, side frames and a battery that could come out underneath. By V21 the covers also carried load. Where should the drives go? I explored body-mounted servos, separately driven hips and knees, and a third design with joint motors.</p>
-        <p class="result">One test linked the three designs. What gets in the way as the wheel rises towards the body?</p>
-      </div>
-    </section>
-    <section class="entry servo" id="servo" data-route="servo">
-      <div class="stamp"><time>11.27 – 12.02</time><span>Serial servos</span><b>B-T1 Pro</b></div>
-      <div class="story">
-        <h2>Can one leg support the whole robot?</h2>
-        <p>In the serial design I controlled the hip and knee separately. A belt carried the servo motion to the knee. Both legs could fold independently in the model, so I recalculated the load with one wheel lifted.</p>
-        <div class="shots single"><figure>
-          <a href="images/wheel/s-belt.webp" aria-label="Enlarge · B-T1 Pro · Follow the drive from the upper leg to the knee">
-            <img src="images/wheel/s-belt.webp" alt="B-T1 Pro · Follow the drive from the upper leg to the knee" loading="eager">
-          </a>
-          <figcaption><b>B-T1 Pro</b><span>Follow the drive from the upper leg to the knee</span></figcaption>
-        </figure></div>
-        <p>With both wheels down, the legs shared the load. On one wheel, the supporting knee needed more continuous torque than the servo could supply. I kept the motion model and explored other ways to deliver force.</p>
-        <p class="result">Reaching a pose and holding it under load turned out to be two different questions.</p>
-      </div>
-    </section>
-    <section class="entry parallel" id="parallel" data-route="parallel">
-      <div class="stamp"><time>12.03 – 12.07</time><span>Parallel servos</span><b>B-P1  /  V1.0 → V1.1C</b></div>
-      <div class="story">
-        <h2>With the servos up top, how does the battery get out?</h2>
-        <p>That same week I had a second option. On each side two servos stayed on the chassis and two linkages met at the wheel. The battery and controller now shared a small space with the leg drives.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/p-first-side.webp" aria-label="Enlarge · V1.0 · The tall, square lid above the axle">
-            <img src="images/wheel/p-first-side.webp" alt="V1.0 · The tall, square lid above the axle" loading="eager">
-          </a>
-          <figcaption><b>V1.0</b><span>The tall, square lid above the axle</span></figcaption>
-        </figure><figure>
-          <a href="images/wheel/p-low-side.webp" aria-label="Enlarge · V1.1C · Same wheel centre and scale, lower lid">
-            <img src="images/wheel/p-low-side.webp" alt="V1.1C · Same wheel centre and scale, lower lid" loading="eager">
-          </a>
-          <figcaption><b>V1.1C</b><span>Same wheel centre and scale, lower lid</span></figcaption>
-        </figure></div>
-        <p>I kept the leg geometry and tried three electronics layouts. Lowering the lid put a connector in the battery’s way. To choose layout C, I modelled moving the plug aside and then sliding the battery out backwards.</p>
-        <p class="result">The battery needed a clear path just as much as the leg did.</p>
-      </div>
-    </section>
-    <section class="entry servo" id="beam" data-route="servo">
-      <div class="stamp"><time>12.14</time><span>Serial servos</span><b>B-T1 Pro → B-G1 R4</b></div>
-      <div class="story">
-        <h2>The brace that blocked a squat</h2>
-        <p>Back on the serial leg, I put the drive near the hip and tried gears and a pushrod. A stress study drew my attention to the root of the hip fork. I added two stiffeners. In a deep squat one of them intersected the shin.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/s-belt.webp" aria-label="Enlarge · B-T1 Pro · The original belt drive">
-            <img src="images/wheel/s-belt.webp" alt="B-T1 Pro · The original belt drive" loading="eager">
-          </a>
-          <figcaption><b>B-T1 Pro</b><span>The original belt drive</span></figcaption>
-        </figure><figure>
-          <a href="images/wheel/s-gears.webp" aria-label="Enlarge · B-G1 R4 · Revised fork with ribs tapering towards the knee">
-            <img src="images/wheel/s-gears.webp" alt="B-G1 R4 · Revised fork with ribs tapering towards the knee" loading="eager">
-          </a>
-          <figcaption><b>B-G1 R4</b><span>Revised fork with ribs tapering towards the knee</span></figcaption>
-        </figure></div>
-        <p>I moved the inner rib clear of the wheel cable and tapered the outer rib towards the knee. I checked the tight part of the fold one degree at a time. The revised area cleared those sampled poses within the model tolerance.</p>
-        <p class="result">After that, each addition to the body sent me back to the folded pose.</p>
-      </div>
-    </section>
-    <section class="entry servo" id="ears" data-route="servo">
-      <div class="stamp"><time>12.15</time><span>Serial servos</span><b>B-G2  /  R3 → R5</b></div>
-      <div class="story">
-        <h2>A face above a door that still has to open</h2>
-        <p>For B-G2 I put a crank directly on the servo horn to drive a four-bar linkage and tucked the spring into the knee fork. At R5 I turned the battery bay towards the viewer. The rounded panel below the face had to come off at every battery change.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/s-tall.webp" aria-label="Enlarge · R5 · The ears come off with the head shell">
-            <img src="images/wheel/s-tall.webp" alt="R5 · The ears come off with the head shell" loading="eager">
-          </a>
-          <figcaption><b>R5</b><span>The ears come off with the head shell</span></figcaption>
-        </figure><figure>
-          <a href="images/wheel/s-short.webp" aria-label="Enlarge · R5 Low · Same legs, about eight centimetres lower">
-            <img src="images/wheel/s-short.webp" alt="R5 Low · Same legs, about eight centimetres lower" loading="eager">
-          </a>
-          <figcaption><b>R5 Low</b><span>Same legs, about eight centimetres lower</span></figcaption>
-        </figure></div>
-        <p>I made the purple ears and face a fixed shell and kept a low version alongside it. I checked the crouch with the head fitted, compared height with it off, then traced the door outwards and the lid upwards.</p>
-        <p class="result">The ears were cosmetic. A separate head let me keep the face while changing the structure beneath it.</p>
-      </div>
-    </section>
-    <section class="entry parallel" id="closure" data-route="parallel">
-      <div class="stamp"><time>12.15</time><span>Parallel servos</span><b>B-P1  /  V1.1C + R4</b></div>
-      <div class="story">
-        <h2>One axle in CAD, two ends in simulation</h2>
-        <p>That same day I checked the parallel leg. Two links shared one axle in CAD. After importing the model, the starting pose looked right, yet the two ends could move apart as the leg flexed.</p>
-        <div class="shots single"><figure>
-          <a href="images/wheel/p-low.webp" aria-label="Enlarge · V1.1C · The two links meet at the wheel on the base assembly">
-            <img src="images/wheel/p-low.webp" alt="V1.1C · The two links meet at the wheel on the base assembly" loading="eager">
-          </a>
-          <figcaption><b>V1.1C</b><span>The two links meet at the wheel on the base assembly</span></figcaption>
-        </figure></div>
-        <p>I closed the linkage in MuJoCo and compared wheel centres against the design. I tested one leg, then both, and finally recorded the gap between the ends during short open-loop runs.</p>
-        <p class="result">Balance studies needed a leg that stayed connected. A different chassis would have to pass its own checks.</p>
-      </div>
-    </section>
-    <section class="entry servo" id="bridge" data-route="servo">
-      <div class="stamp"><time>12.16</time><span>Serial servos</span><b>B-G2  /  R6 → R11</b></div>
-      <div class="story">
-        <h2>Where did the load go when the shell split?</h2>
-        <p>Back on the twin-ear design, I rerouted the leg cables at R6. At R7, two shell halves shared the load. Tracing it back from the wheel led me to the board tray. It also bridged the hips and flexed when the legs pushed against it.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/s-split.webp" aria-label="Enlarge · R7 · Two load-bearing halves under a separate head">
-            <img src="images/wheel/s-split.webp" alt="R7 · Two load-bearing halves under a separate head" loading="eager">
-          </a>
-          <figcaption><b>R7</b><span>Two load-bearing halves under a separate head</span></figcaption>
-        </figure><figure>
-          <a href="images/wheel/s-final.webp" aria-label="Enlarge · R11 · Low configuration for load and clearance checks">
-            <img src="images/wheel/s-final.webp" alt="R11 · Low configuration for load and clearance checks" loading="eager">
-          </a>
-          <figcaption><b>R11</b><span>Low configuration for load and clearance checks</span></figcaption>
-        </figure></div>
-        <p>I tried a flat plate, cross ribs and lengthwise ribs. With four holes fixed, two lengthwise ribs cut simulated peak deflection from 7.6 to 3.3 mm. Including the board standoffs changed the comparison. I kept the thickness for R11 pending a test with the actual mounting.</p>
-        <p class="result">A rib’s benefit depended on what supported it. The mounting had to be part of the test.</p><details class="poses"><summary>See the same leg fold and extend　/　R11</summary>
-            <div class="shots three"><figure>
+      <div class="sequence">
+        <div class="shots"><figure>
           <a href="images/wheel/s-fold.webp" aria-label="Enlarge · 55° · Folded">
-            <img src="images/wheel/s-fold.webp" alt="55° · Folded" loading="eager">
+            <img src="images/wheel/s-fold.webp" alt="55° · Folded">
           </a>
-          <figcaption><b>55°</b><span>Folded</span></figcaption>
+          <figcaption><b>55°</b> <span>Folded</span></figcaption>
         </figure><figure>
           <a href="images/wheel/s-stand.webp" aria-label="Enlarge · 80° · Standing">
-            <img src="images/wheel/s-stand.webp" alt="80° · Standing" loading="eager">
+            <img src="images/wheel/s-stand.webp" alt="80° · Standing">
           </a>
-          <figcaption><b>80°</b><span>Standing</span></figcaption>
+          <figcaption><b>80°</b> <span>Standing</span></figcaption>
         </figure><figure>
           <a href="images/wheel/s-extend.webp" aria-label="Enlarge · 135° · Extended">
-            <img src="images/wheel/s-extend.webp" alt="135° · Extended" loading="eager">
+            <img src="images/wheel/s-extend.webp" alt="135° · Extended">
           </a>
-          <figcaption><b>135°</b><span>Extended</span></figcaption>
+          <figcaption><b>135°</b> <span>Extended</span></figcaption>
         </figure></div>
-            <p>Three fixed poses at the same scale. Watch the distance between the lid and the axle.</p></details>
+        <small>B-G2 R11　/　The same leg at three angles, tyres aligned at ground level</small>
       </div>
-    </section>
-    <section class="entry motor" id="motor" data-route="motor">
-      <div class="stamp"><time>12.18 – 12.22</time><span>Serial motors</span><b>B-M1  /  R06B → R32</b></div>
-      <div class="story">
-        <h2>A small pin set the width of the robot</h2>
-        <p>The motor-driven leg also needed room to fold. I mirrored one leg to build a full-width model. The tyres fit inside the limit, yet the spring pins stuck out farther and left almost no space for their covers.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/m-leg.webp" aria-label="Enlarge · R06B · A mirrored leg reveals the width constraint">
-            <img src="images/wheel/m-leg.webp" alt="R06B · A mirrored leg reveals the width constraint" loading="eager">
+    </div>
+    <nav aria-label="Chapters"><div><a href="#all" class="all">Overview</a><a href="#parallel" class="parallel">Parallel · servos</a><a href="#servo" class="servo">Serial · servos</a><a href="#motor" class="motor">Serial · motors</a><a href="#results" class="results">Status</a></div></nav>
+    <div class="content">
+      <section id="all" class="overview">
+        <div class="start">
+          <figure>
+          <a href="images/wheel/m-start.webp" aria-label="Enlarge · V21 · Early assembly">
+            <img src="images/wheel/m-start.webp" alt="V21 · Early assembly">
           </a>
-          <figcaption><b>R06B</b><span>A mirrored leg reveals the width constraint</span></figcaption>
+          <figcaption><b>V21</b> <span>Early assembly</span></figcaption>
+        </figure>
+          <div>
+            <div class="kicker">Starting point　/　V0 → V21</div>
+            <h2>Three designs developed side by side</h2>
+            <p>From the open frame to the load-bearing shell, I studied where to put the drives. I could keep both servos on the body, use separate servos at the hip and knee, or use joint motors for both.</p>
+          </div>
+        </div>
+        <div class="map">
+          <div class="periods"><span>Route / date</span><time>11.27 – 12.07</time><time>12.14 – 16</time><time>12.18 – 22</time><time>12.28 – 30</time></div>
+          <div class="lane parallel"><a href="#parallel">Parallel · servos ↘</a><div><a href="#battery" aria-label="V1.0 → V1.1C · A lower lid put a plug in the way">
+                    <time>12.03</time><span>Lower lid</span></a></div><div><a href="#closure" aria-label="V1.1C + R4 · The same leg split at the axle in simulation">
+                    <time>12.15</time><span>Check axle</span></a></div><div></div><div><a href="#camera" aria-label="P54-R2 → P55 · Turn the equipment bay, keep the legs">
+                    <time>12.28</time><span>Turn camera</span></a></div></div><div class="lane servo"><a href="#servo">Serial · servos ↘</a><div><a href="#load" aria-label="B-T1 Pro · Lifting one wheel changes the load">
+                    <time>11.27</time><span>Load</span></a></div><div><a href="#beam" aria-label="B-G1 R4 · The brace that blocked a squat">
+                    <time>12.14</time><span>Clearance</span></a><a href="#ears" aria-label="B-G2  /  R3 → R5 · A face above a working battery door">
+                    <time>12.15</time><span>Shell</span></a><a href="#bridge" aria-label="B-G2  /  R6 → R11 · With the head off, what carries the load?">
+                    <time>12.16</time><span>Support</span></a></div><div></div><div></div></div><div class="lane motor"><a href="#motor">Serial · motors ↘</a><div></div><div></div><div><a href="#pin" aria-label="R06B → R32 · A small pin set the width">
+                    <time>12.18</time><span>Fit both legs</span></a></div><div><a href="#cable" aria-label="R34 → R38 · The cable has to follow the knee">
+                    <time>12.29</time><span>Cable travel</span></a><a href="#tyre" aria-label="R38  /  AT80 · S84 · Back to one wheel for the step test">
+                    <time>12.30</time><span>Tyre trials</span></a></div></div>
+        </div>
+        <div class="map-note">Read across a row to trace one design. Select a milestone to see the decision.</div>
+      </section>
+
+      <section class="chapter parallel" id="parallel">
+        <div class="chapter-head">
+          <div class="kicker">Parallel · servos　/　Route 01</div>
+          <h2>With the servos on the body, can the battery still slide out?</h2>
+          <p>Two linkages share an axle on each side. Fixing both servos to the chassis freed space on the leg and crowded the battery, plugs and camera.</p>
+        </div>
+        <div class="chain">
+          <article id="battery">
+            <div class="moment"><time>12.03 – 12.07</time><b>V1.0 → V1.1C</b></div>
+            <h3>A lower lid put a plug in the way</h3>
+            <p>I kept the five-bar geometry and tried three electronics layouts. The deciding question was whether the connector could move aside during a battery change.</p>
+            <div class="gallery pair compare"><div class="shots"><figure>
+          <a href="images/wheel/p-first-side.webp" aria-label="Enlarge · V1.0 · Look above the axle">
+            <img src="images/wheel/p-first-side.webp" alt="V1.0 · Look above the axle">
+          </a>
+          <figcaption><b>V1.0</b> <span>Look above the axle</span></figcaption>
         </figure><figure>
-          <a href="images/wheel/m-pair.webp" aria-label="Enlarge · R32 · Both legs back on the chassis for cable checks">
-            <img src="images/wheel/m-pair.webp" alt="R32 · Both legs back on the chassis for cable checks" loading="eager">
+          <a href="images/wheel/p-low-side.webp" aria-label="Enlarge · V1.1C · Same scale, lower lid">
+            <img src="images/wheel/p-low-side.webp" alt="V1.1C · Same scale, lower lid">
           </a>
-          <figcaption><b>R32</b><span>Both legs back on the chassis for cable checks</span></figcaption>
-        </figure></div>
-        <p>I compared a coaxial drive with an offset belt and put the knee motor at the root of the thigh, moving with it. I went back to a single-leg rig model to check bearings, links and springs before assembling both sides in R32.</p>
-        <p class="result">The motor now moved with the thigh. The wiring across the knee still needed room to flex.</p>
-      </div>
-    </section>
-    <section class="entry parallel" id="camera" data-route="parallel">
-      <div class="stamp"><time>12.28 – 12.29</time><span>Parallel servos</span><b>B-P1  /  P54-R2 → P55</b></div>
-      <div class="story">
-        <h2>Could the camera face forward without moving the legs?</h2>
-        <p>By late December, two designs raised the same question. How much of a checked mechanism could I keep when equipment above it moved? The parallel chassis had grown narrower, crowding the camera, gimbal and battery.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/p-rear.webp" aria-label="Enlarge · P54-R2 · The closed face from a fixed chassis viewpoint">
-            <img src="images/wheel/p-rear.webp" alt="P54-R2 · The closed face from a fixed chassis viewpoint" loading="eager">
+          <figcaption><b>V1.1C</b> <span>Same scale, lower lid</span></figcaption>
+        </figure></div><div class="switch" hidden role="group" aria-label="Compare views">
+             <button aria-pressed="true">Both</button>
+             <button aria-pressed="false">V1.0</button>
+             <button aria-pressed="false">V1.1C</button>
+            </div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>I chose layout C. In the assembly model, moving the plug first cleared the rear exit.</p>
+          </article>
+          <article id="closure">
+            <div class="moment"><time>12.15</time><b>V1.1C + R4</b></div>
+            <h3>The same leg split at the axle in simulation</h3>
+            <p>The imported model lost the final connection between the two links. Their ends lined up at rest but could separate in motion.</p>
+            <div class="gallery single"><div class="shots"><figure>
+          <a href="images/wheel/p-low.webp" aria-label="Enlarge · V1.1C · Two links meet at one axle">
+            <img src="images/wheel/p-low.webp" alt="V1.1C · Two links meet at one axle">
           </a>
-          <figcaption><b>P54-R2</b><span>The closed face from a fixed chassis viewpoint</span></figcaption>
+          <figcaption><b>V1.1C</b> <span>Two links meet at one axle</span></figcaption>
+        </figure></div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>I restored the joint in MuJoCo and checked one leg, then both. This gave me a reference for the narrower design.</p>
+          </article>
+          <article id="camera">
+            <div class="moment"><time>12.28 – 12.29</time><b>P54-R2 → P55</b></div>
+            <h3>Turn the equipment bay, keep the legs</h3>
+            <p>The narrower chassis left little room for a camera. I kept the leg mounts fixed, rotated the bay half a turn and relieved three parts around bearings and screws.</p>
+            <div class="gallery pair compare"><div class="shots"><figure>
+          <a href="images/wheel/p-rear.webp" aria-label="Enlarge · P54-R2 · Closed panel on this side">
+            <img src="images/wheel/p-rear.webp" alt="P54-R2 · Closed panel on this side">
+          </a>
+          <figcaption><b>P54-R2</b> <span>Closed panel on this side</span></figcaption>
         </figure><figure>
-          <a href="images/wheel/p-front.webp" aria-label="Enlarge · P55 · From the same viewpoint the lens is now visible">
-            <img src="images/wheel/p-front.webp" alt="P55 · From the same viewpoint the lens is now visible" loading="eager">
+          <a href="images/wheel/p-front.webp" aria-label="Enlarge · P55 · Same chassis view, lens visible">
+            <img src="images/wheel/p-front.webp" alt="P55 · Same chassis view, lens visible">
           </a>
-          <figcaption><b>P55</b><span>From the same viewpoint the lens is now visible</span></figcaption>
-        </figure></div>
-        <p>I kept the legs and chassis in place and turned the equipment bay around. I relieved three parts near bearings and fasteners and rechecked gimbal travel, leg motion and battery removal. The camera now faced forward. The inertial sensor had turned as well.</p>
-        <p class="result">The body axes need recalibration. Earlier simulation and prototype results belong to the earlier machines.</p>
-      </div>
-    </section>
-    <section class="entry motor" id="cable" data-route="motor">
-      <div class="stamp"><time>12.29</time><span>Serial motors</span><b>B-M1  /  R34 → R38</b></div>
-      <div class="story">
-        <h2>Where does the cable go when the knee bends?</h2>
-        <p>On the motor design I separated what had to carry load from what I needed to remove. R34 split the structure and service covers. R36 introduced twin frames. The open question from R32 was still there. The cable path changed length throughout the bend.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/m-final.webp" aria-label="Enlarge · R38 · Removable covers on the frame">
-            <img src="images/wheel/m-final.webp" alt="R38 · Removable covers on the frame" loading="eager">
+          <figcaption><b>P55</b> <span>Same chassis view, lens visible</span></figcaption>
+        </figure></div><div class="switch" hidden role="group" aria-label="Compare views">
+             <button aria-pressed="true">Both</button>
+             <button aria-pressed="false">P54-R2</button>
+             <button aria-pressed="false">P55</button>
+            </div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>The lens now faced forward. I rechecked gimbal travel, leg folding and battery removal around the new opening.</p>
+          </article></div>
+      </section>
+      <section class="chapter servo" id="servo">
+        <div class="chapter-head">
+          <div class="kicker">Serial · servos　/　Route 02</div>
+          <h2>One wheel can lift. Can the other leg carry the load?</h2>
+          <p>Here each servo controls a separate joint. Geometry tells me how high the wheel can rise. The load on the knee tells me whether the opposite leg can hold it there.</p>
+        </div>
+        <div class="chain">
+          <article id="load">
+            <div class="moment"><time>11.27 – 12.02</time><b>B-T1 Pro</b></div>
+            <h3>Lifting one wheel changes the load</h3>
+            <p>A belt drove the knee and let the two legs fold independently. On one wheel the supporting knee needed more continuous torque than the servo could supply.</p>
+            <div class="gallery single"><div class="shots"><figure>
+          <a href="images/wheel/s-belt.webp" aria-label="Enlarge · B-T1 Pro · Belt-driven knee">
+            <img src="images/wheel/s-belt.webp" alt="B-T1 Pro · Belt-driven knee">
           </a>
-          <figcaption><b>R38</b><span>Removable covers on the frame</span></figcaption>
+          <figcaption><b>B-T1 Pro</b> <span>Belt-driven knee</span></figcaption>
+        </figure></div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>I kept the motion model and explored other ways to transfer force from the upper thigh to the knee.</p>
+          </article>
+          <article id="beam">
+            <div class="moment"><time>12.14</time><b>B-G1 R4</b></div>
+            <h3>The brace that blocked a squat</h3>
+            <p>I tried gears and a pushrod. A stress study highlighted the hip fork, so I added ribs. The standing pose looked fine. In a deep squat the shin hit a rib.</p>
+            <div class="gallery pair"><div class="shots"><figure>
+          <a href="images/wheel/s-belt.webp" aria-label="Enlarge · B-T1 Pro · Original belt drive">
+            <img src="images/wheel/s-belt.webp" alt="B-T1 Pro · Original belt drive">
+          </a>
+          <figcaption><b>B-T1 Pro</b> <span>Original belt drive</span></figcaption>
         </figure><figure>
-          <a href="images/wheel/m-side.webp" aria-label="Enlarge · R38 · The cable must follow the bend at the knee">
-            <img src="images/wheel/m-side.webp" alt="R38 · The cable must follow the bend at the knee" loading="eager">
+          <a href="images/wheel/s-gears.webp" aria-label="Enlarge · B-G1 R4 · Gears and pushrod">
+            <img src="images/wheel/s-gears.webp" alt="B-G1 R4 · Gears and pushrod">
           </a>
-          <figcaption><b>R38</b><span>The cable must follow the bend at the knee</span></figcaption>
-        </figure></div>
-        <p>I measured the cable path in multiple poses and compared spring anchors. One cross-pin nearly touched the frame. I selected a setting with more room for an unpowered fit check, where I can watch for pinching.</p>
-        <p class="result">Geometry helped me choose what to fit first. Abrasion and spring movement under load need a physical check.</p>
-      </div>
-    </section>
-    <section class="entry motor" id="tyre" data-route="motor">
-      <div class="stamp"><time>12.30</time><span>Serial motors</span><b>B-M1  /  R38 · AT80 / S84</b></div>
-      <div class="story">
-        <h2>For a step test, start with one wheel</h2>
-        <p>In my first side view, a tyre was a circle. On a step it can flatten under load or move sideways in a turn. The circle alone cannot tell me how much room remains under the chassis.</p>
-        <div class="shots pair"><figure>
-          <a href="images/wheel/tyre-now.webp" aria-label="Enlarge · R38 · Original configuration for comparison">
-            <img src="images/wheel/tyre-now.webp" alt="R38 · Original configuration for comparison" loading="eager">
+          <figcaption><b>B-G1 R4</b> <span>Gears and pushrod</span></figcaption>
+        </figure></div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>I moved the inner rib and tapered the outer one. The revised area cleared the tight part of the fold in one-degree checks.</p>
+          </article>
+          <article id="ears">
+            <div class="moment"><time>12.15</time><b>B-G2  /  R3 → R5</b></div>
+            <h3>A face above a working battery door</h3>
+            <p>R3 drove the linkage directly from a servo horn. R4 tucked the spring into the fork. On R5 the battery bay became the front, with its door just below the purple ears.</p>
+            <div class="gallery pair compare"><div class="shots"><figure>
+          <a href="images/wheel/s-tall.webp" aria-label="Enlarge · R5 · Removable head and ears">
+            <img src="images/wheel/s-tall.webp" alt="R5 · Removable head and ears">
           </a>
-          <figcaption><b>R38</b><span>Original configuration for comparison</span></figcaption>
+          <figcaption><b>R5</b> <span>Removable head and ears</span></figcaption>
         </figure><figure>
-          <a href="images/wheel/tyre-next.webp" aria-label="Enlarge · AT80 · Same robot with the proposed tyre fitted in CAD">
-            <img src="images/wheel/tyre-next.webp" alt="AT80 · Same robot with the proposed tyre fitted in CAD" loading="eager">
+          <a href="images/wheel/s-short.webp" aria-label="Enlarge · R5 Low · Same stance without the head">
+            <img src="images/wheel/s-short.webp" alt="R5 Low · Same stance without the head">
           </a>
-          <figcaption><b>AT80</b><span>Same robot with the proposed tyre fitted in CAD</span></figcaption>
-        </figure></div>
-        <p>I kept the R38 layout and wheel diameter and prepared an AT80 single-wheel trial. I will start with thinner ribs, trying thicker ones on the same hub if needed. A second design, S84, has a hollow tyre and different dimensions. I will check separately for contact with the leg under load. Both trials are pending.</p>
-        <p class="result">I came back to the wheel I started with. Now I know which measurement I need before drawing the next version.</p>
-      </div>
-    </section>
-      <div class="end">
-        <a href="#all" id="again">Read the full story ↑</a>
-        <a href="en.html#wheel">Hardware control on the five-bar prototype ↗</a>
-      </div>
-      <p class="credit">Robot views use SOLIDWORKS assembly geometry with simulated lighting and materials. Tyre comparisons show fit models. Dates follow design and assembly records. Pending tests are identified in the text.</p>
+          <figcaption><b>R5 Low</b> <span>Same stance without the head</span></figcaption>
+        </figure></div><div class="switch" hidden role="group" aria-label="Compare views">
+             <button aria-pressed="true">Both</button>
+             <button aria-pressed="false">R5</button>
+             <button aria-pressed="false">R5 Low</button>
+            </div><a class="face" href="images/wheel/s-face.webp"><img src="images/wheel/s-face.webp" alt="R5 with the purple ears">See the face and battery door ↗</a></div>
+            <p class="finding"><span aria-hidden="true">↳</span>I checked a deep fold and the removal paths for the door and lid. Removing the decorative head alone lowered the roof by about eight centimetres.</p>
+          </article>
+          <article id="bridge">
+            <div class="moment"><time>12.16</time><b>B-G2  /  R6 → R11</b></div>
+            <h3>With the head off, what carries the load?</h3>
+            <p>I rerouted the wiring and split the shell into two load-bearing halves. Tracing the load up from the wheels, I found that the board tray also bridged the hips and flexed under load.</p>
+            <div class="gallery pair"><div class="shots"><figure>
+          <a href="images/wheel/s-split.webp" aria-label="Enlarge · R7 · Two load-bearing halves">
+            <img src="images/wheel/s-split.webp" alt="R7 · Two load-bearing halves">
+          </a>
+          <figcaption><b>R7</b> <span>Two load-bearing halves</span></figcaption>
+        </figure><figure>
+          <a href="images/wheel/s-final.webp" aria-label="Enlarge · R11 · Low shell for load checks">
+            <img src="images/wheel/s-final.webp" alt="R11 · Low shell for load checks">
+          </a>
+          <figcaption><b>R11</b> <span>Low shell for load checks</span></figcaption>
+        </figure></div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>With four holes fixed, ribs cut simulated peak deflection from 7.6 to 3.3 mm. Including the standoffs changed the comparison. I paused thinning the part.</p>
+          </article></div>
+      </section>
+      <section class="chapter motor" id="motor">
+        <div class="chapter-head">
+          <div class="kicker">Serial · motors　/　Route 03</div>
+          <h2>The motors fit. Where will the cables go when the leg folds?</h2>
+          <p>Keeping the serial layout but switching to joint motors changed the packaging. I put the knee motor near the hip so it turned with the thigh. That still left the spring and cables to fit.</p>
+        </div>
+        <div class="chain">
+          <article id="pin">
+            <div class="moment"><time>12.18 – 12.22</time><b>R06B → R32</b></div>
+            <h3>A small pin set the width</h3>
+            <p>I mirrored a single leg to check the width. The tyres fit, but the spring pins projected farther and left almost no space for covers.</p>
+            <div class="gallery pair"><div class="shots"><figure>
+          <a href="images/wheel/m-leg.webp" aria-label="Enlarge · R06B · Look at the spring ends">
+            <img src="images/wheel/m-leg.webp" alt="R06B · Look at the spring ends">
+          </a>
+          <figcaption><b>R06B</b> <span>Look at the spring ends</span></figcaption>
+        </figure><figure>
+          <a href="images/wheel/m-pair.webp" aria-label="Enlarge · R32 · Both legs reunited">
+            <img src="images/wheel/m-pair.webp" alt="R32 · Both legs reunited">
+          </a>
+          <figcaption><b>R32</b> <span>Both legs reunited</span></figcaption>
+        </figure></div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>After comparing coaxial and offset drives, I checked bearings, links and springs on a single-leg rig model before bringing both sides together in R32.</p>
+          </article>
+          <article id="cable">
+            <div class="moment"><time>12.29</time><b>R34 → R38</b></div>
+            <h3>The cable has to follow the knee</h3>
+            <p>I separated the removable covers from the structure and moved to twin frames. As the leg folded, the cable path changed length beside a moving spring.</p>
+            <div class="gallery pair"><div class="shots"><figure>
+          <a href="images/wheel/m-final.webp" aria-label="Enlarge · R38 · Frame and service covers">
+            <img src="images/wheel/m-final.webp" alt="R38 · Frame and service covers">
+          </a>
+          <figcaption><b>R38</b> <span>Frame and service covers</span></figcaption>
+        </figure><figure>
+          <a href="images/wheel/m-side.webp" aria-label="Enlarge · R38 · The bend at the knee">
+            <img src="images/wheel/m-side.webp" alt="R38 · The bend at the knee">
+          </a>
+          <figcaption><b>R38</b> <span>The bend at the knee</span></figcaption>
+        </figure></div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>Checking poses revealed a spring pin very close to the frame. I chose a setting with more clearance for an unpowered fit check.</p>
+          </article>
+          <article id="tyre">
+            <div class="moment"><time>12.30</time><b>R38  /  AT80 · S84</b></div>
+            <h3>Back to one wheel for the step test</h3>
+            <p>My first side view showed a perfect circle. How much will the tread flatten under load? Will the sidewall rub the leg? Both affect clearance over a step.</p>
+            <div class="gallery pair compare"><div class="shots"><figure>
+          <a href="images/wheel/tyre-now.webp" aria-label="Enlarge · R38 · Original wheel">
+            <img src="images/wheel/tyre-now.webp" alt="R38 · Original wheel">
+          </a>
+          <figcaption><b>R38</b> <span>Original wheel</span></figcaption>
+        </figure><figure>
+          <a href="images/wheel/tyre-next.webp" aria-label="Enlarge · AT80 · Wheel change in CAD">
+            <img src="images/wheel/tyre-next.webp" alt="AT80 · Wheel change in CAD">
+          </a>
+          <figcaption><b>AT80</b> <span>Wheel change in CAD</span></figcaption>
+        </figure></div><div class="switch" hidden role="group" aria-label="Compare views">
+             <button aria-pressed="true">Both</button>
+             <button aria-pressed="false">R38</button>
+             <button aria-pressed="false">AT80</button>
+            </div></div>
+            <p class="finding"><span aria-hidden="true">↳</span>I kept the chassis. AT80 compares rib thicknesses on one hub. The hollow S84 has different dimensions and needs a separate check. Both trials are pending.</p>
+          </article></div>
+      </section>
+      <section id="results">
+        <div class="kicker">2026.12.30　/　Status</div>
+        <h2>What have I checked, and what comes next?</h2>
+        <ol><li class="parallel"><a href="#parallel">Parallel · servos ↖</a>
+      <b>P55</b><p>The camera faces forward. The inertial sensor turned with the bay, so the body axes need recalibration.</p></li><li class="servo"><a href="#servo">Serial · servos ↖</a>
+      <b>R11</b><p>Mounting changed the result. I kept the R11 wall thickness pending a test with the actual supports.</p></li><li class="motor"><a href="#motor">Serial · motors ↖</a>
+      <b>R38</b><p>R38 is ready for an unpowered fit check. Cable clearance, spring movement, tyre deflection and step tests are still open.</p></li></ol>
+        <div class="hardware">
+          <div><b>Earlier five-bar prototype · hardware</b>
+          <p>I reduced time in torque saturation from 77.3% to 6.7% while tuning balance on an earlier prototype. Each design above needs its own validation.</p></div>
+          <a href="en.html#wheel">See the control tests ↗</a>
+        </div>
+        <p class="credit">Views use SOLIDWORKS assembly geometry with simulated lighting and materials. Tyre comparisons use fit models. Dates follow design and assembly records.</p>
+      </section>
     </div>
   </main>
   <footer><a href="en.html">© Zheng Liu</a><a href="#top">Back to top ↑</a></footer>

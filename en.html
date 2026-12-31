@@ -16,8 +16,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#projects">Skip to projects</a>
@@ -44,15 +44,15 @@
           </div>
         </div>
         <div class="showcase" role="group" aria-label="Project views">
-          <div class="stage"><div class="figure" data-title="Wheel-legged robot · R5" data-kind="CAD render">
-              <a class="model" href="#wheel" aria-label="Wheel-legged robot · R5 · Open project"><img src="images/wheel/s-face.webp" alt="Wheel-legged robot · R5 · CAD render" fetchpriority="high"></a>
+          <div class="stage"><div class="figure" data-title="Wheel-legged robots" data-kind="CAD render">
+              <a class="model" href="wheel-en.html" aria-label="Wheel-legged robots · Open project"><img src="images/wheel/s-face.webp" alt="Wheel-legged robots · CAD render" fetchpriority="high"></a>
             </div><div class="figure" data-title="Tracking UAV" data-kind="Concept" hidden>
               <a class="model" href="#uav" aria-label="Tracking UAV · Open project"><img src="images/vision.webp" alt="Tracking UAV · Concept render" loading="lazy"></a>
             </div><div class="figure" data-title="Boron nitride lattice" data-kind="Concept" hidden>
               <a class="model" href="#epoxy" aria-label="Boron nitride lattice · Open project"><img src="images/bn.webp" alt="Boron nitride lattice · Concept render" loading="lazy"></a>
             </div></div>
           <div class="controls">
-            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">Wheel-legged robot · R5</span><span class="concept">CAD render</span></div>
+            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><a class="label" href="wheel-en.html">Wheel-legged robots</a><span class="concept">CAD render</span></div>
             <div class="arrows" hidden>
               <button type="button" data-direction="-1" aria-label="Previous illustration"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
               <button type="button" data-direction="1" aria-label="Next illustration"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -65,6 +65,32 @@
       <div class="section-head">
         <h2>Projects</h2>
         <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true" aria-label="All"><span>All</span><span>All</span></button><button type="button" data-filter="robotics" aria-pressed="false" aria-label="Robotics"><span>Robotics</span><span>Robotics</span></button><button type="button" data-filter="vision" aria-pressed="false" aria-label="Vision &amp; UAVs"><span>Vision &amp; UAVs</span><span>UAVs</span></button><button type="button" data-filter="materials" aria-pressed="false" aria-label="Materials"><span>Materials</span><span>Materials</span></button><button type="button" data-filter="design" aria-pressed="false" aria-label="Design"><span>Design</span><span>Design</span></button></div>
+      </div>
+
+      <div id="wheel-story" data-group="robotics">
+        <div class="journal-intro">
+          <p class="eyebrow">Design journal　/　2026.11 – 12</p>
+          <h3><a href="wheel-en.html">Wheel-legged robots</a></h3>
+          <p>I wanted each wheel to lift independently. Folding the shin took up the space I needed for the drives. I explored three ways to fit them.</p>
+          <a class="journal-go" href="wheel-en.html">Follow the design process　→</a>
+        </div>
+        <div class="journal-paths">
+        <a class="path-parallel" href="wheel-en.html#parallel">
+          <img src="images/wheel/p-front.webp" alt="" width="110" height="104">
+          <span><strong>Parallel · servos</strong><em>V1.0 → V1.1C → P55</em><small>With the servos on the body, I had to make room for battery removal and a forward-facing camera.</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="path-servo" href="wheel-en.html#servo">
+          <img src="images/wheel/s-face.webp" alt="" width="110" height="104">
+          <span><strong>Serial · servos</strong><em>B-T1 → B-G1 → B-G2</em><small>A brace blocked the shin. I reshaped it, then checked the crouch and the battery door on the twin-ear design.</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="path-motor" href="wheel-en.html#motor">
+          <img src="images/wheel/m-final.webp" alt="" width="110" height="104">
+          <span><strong>Serial · motors</strong><em>R06B → R32 → R38</em><small>Moving the motors up crowded the springs and wiring. I checked the fold and planned a single-wheel trial.</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        </div>
       </div>
       <div class="grid">
     <details class="project" id="wave" data-group="robotics">
@@ -120,15 +146,15 @@
     </details>
     <details class="project" id="wheel" data-group="robotics">
       <summary aria-labelledby="wheel-name" aria-describedby="wheel-lead">
-        <span class="art wheel"><img loading="lazy" src="images/wheel/m-final.webp" alt=""><span class="field">Robotics</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-        <span class="title" id="wheel-name">Wheel-legged robots</span>
-        <span class="summary" id="wheel-lead">A brace I added to the hip blocked a squat. Follow three wheel-legged designs through the changes that came out of each check.</span>
+        <span class="art wheel"><img loading="lazy" src="images/wheel/p-low.webp" alt=""><span class="field">Hardware control</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+        <span class="title" id="wheel-name">Balancing a five-bar robot</span>
+        <span class="summary" id="wheel-lead">I tuned balance at different leg lengths on a five-bar prototype. Time in torque saturation fell from 77.3% to 6.7%.</span>
       </summary>
       <article>
-        <p class="eyebrow">Robotics</p>
-        <h2 id="wheel-heading">Wheel-legged robots</h2>
-        <p class="meta">Parallel servos · Serial servos · Serial motors</p>
-        <ul class="tags"><li>SOLIDWORKS</li><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul><div class="journal"><a href="wheel-en.html">Read the design journal →</a><div><a href="wheel-en.html#parallel">Parallel servos ↗</a><a href="wheel-en.html#servo">Serial servos ↗</a><a href="wheel-en.html#motor">Serial motors ↗</a></div></div>
+        <p class="eyebrow">Hardware control</p>
+        <h2 id="wheel-heading">Balancing a five-bar robot</h2>
+        <p class="meta">Simulation · Balance control · Hardware</p>
+        <ul class="tags"><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul><div class="journal"><a href="wheel-en.html">Read the design journal →</a><div><a href="wheel-en.html#parallel">Parallel · servos ↗</a><a href="wheel-en.html#servo">Serial · servos ↗</a><a href="wheel-en.html#motor">Serial · motors ↗</a></div></div>
         <h3>How did the five-bar prototype learn to balance?</h3>
         <p>The hardware results below belong to the five-bar prototype. Each design in the journal has its own validation history.</p><p>In MuJoCo I closed the five-bar linkage and checked wheel centers against CAD. Inverse kinematics and a 1 kHz joint PD loop tracked wheel targets. I ran a short PPO training trial in Gymnasium with PyTorch.</p><p>I implemented Linux CAN on a KICKPI K7C (RK3576) and integrated motors, bus servos, an IMU and an ELRS receiver. I tuned a five-state variable-leg-length LQR with Kalman filtering and inverse kinematics for standing up, height adjustment, differential steering and jumping.</p><p>After calibrating the IMU and identifying actuator dynamics, I deployed policy inference at 50 Hz using ONNX Runtime. Rescheduling sensor reads brought control-loop latency down to 10 ms.</p>
 <figure class="plot"><figcaption>Hardware · Time in torque saturation <strong></strong></figcaption><div class="measure"><span>Before</span><div aria-hidden="true"><i style="width:100.00%"></i></div><b>77.3%</b></div><div class="measure"><span>After</span><div aria-hidden="true"><i style="width:8.67%"></i></div><b>6.7%</b></div></figure>

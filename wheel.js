@@ -1,67 +1,75 @@
 'use strict';
 
-const one = q => document.querySelector(q);
-const all = q => [...document.querySelectorAll(q)];
-const tabs = all('nav a');
+const one = (q, root = document) => root.querySelector(q);
+const all = (q, root = document) => Array.from(root.querySelectorAll(q));
+const nav = all('nav a');
+const sections = nav.map(link => one(link.hash));
 const language = one('#language');
-const alt = language.getAttribute('href');
-const context = one('#context');
-const original = context.textContent;
-const zh = document.documentElement.lang.startsWith('zh');
-const notes = zh ? {
-  parallel:'舵机并联　/　从五杆屈伸、轮端闭合到前置视觉',
-  servo:'舵机串联　/　从单腿支撑、深蹲避让到外壳承力',
-  motor:'全电机串联　/　从单腿占位、整机试配到单轮对照'
-} : {
-  parallel:'Parallel servos  /  Five-bar motion, loop closure and a forward-facing camera',
-  servo:'Serial servos  /  Single-leg support, deep folds and load-bearing shells',
-  motor:'Serial motors  /  A mirrored leg, assembly fit and a single-wheel trial'
-};
+const otherEdition = language.href;
+const steps = all('article[id]');
 
-function selectRoute() {
-  const hash = location.hash;
-  const route = tabs.slice(1).some(tab => tab.hash === hash) ? hash.slice(1) : 'all';
-  for (const tab of tabs) {
-    if (tab.hash === '#' + route) tab.setAttribute('aria-current','true');
-    else tab.removeAttribute('aria-current');
+// Normal fragment links keep the full story available, even with JS disabled.
+function markChapter() {
+  const line = Math.min(170, innerHeight * .26);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  const current = atEnd ? sections.at(-1) :
+    sections.filter(s => s.getBoundingClientRect().top <= line).at(-1) || sections[0];
+  for (const link of nav) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
-  for (const item of all('.entry')) item.hidden = route !== 'all' && item.dataset.route !== route;
-  context.textContent = route === 'all' ? original : notes[route];
-  language.href = alt + (tabs.some(tab => tab.hash === hash) ? hash : '');
-  if (hash === '#all' || route !== 'all') {
-    window.scrollTo(0, one('.lead').offsetTop + one('.lead').offsetHeight);
-  } else if (hash && document.getElementById(hash.slice(1))) {
-    document.getElementById(hash.slice(1)).scrollIntoView();
-  }
+  const reading = steps.find(step => {
+    const rect = step.getBoundingClientRect();
+    return rect.top <= line && rect.bottom > line;
+  });
+  language.href = otherEdition + (scrollY < 70 ? '' : '#' + (reading || current).id);
 }
-for (const a of [...tabs,one('.go'),one('#again')]) {
-  a.addEventListener('click',event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (a.hash !== location.hash) history.pushState(null,'',a.hash);
-    selectRoute();
+let pending = false;
+function scheduleUpdate() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    markChapter();
+    pending = false;
   });
 }
-window.addEventListener('hashchange',selectRoute);
-selectRoute();
-if (tabs.some(tab => tab.hash === location.hash)) window.addEventListener('load',selectRoute,{once:true});
+for (const event of ['scroll', 'resize', 'pageshow', 'hashchange']) {
+  window.addEventListener(event, scheduleUpdate, {passive:true});
+}
+markChapter();
+
+for (const gallery of all('.compare')) {
+  const controls = one('.switch', gallery);
+  const buttons = all('button', controls);
+  const photos = all('figure', gallery);
+  controls.hidden = false;
+  one('.shots', gallery).setAttribute('aria-live', 'polite');
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    if (i === 0) delete gallery.dataset.mode;
+    else gallery.dataset.mode = 'solo';
+    photos.forEach((photo, n) => { photo.hidden = i > 0 && i !== n + 1; });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    scheduleUpdate();
+  }));
+}
 
 const viewer = one('dialog');
 let current = 0;
 let views;
 function show(i) {
   current = (i + views.length) % views.length;
-  const img = views[current].querySelector('img');
+  const img = one('img', views[current]);
   one('dialog img').src = img.src;
   one('dialog img').alt = img.alt;
   one('dialog span').textContent = img.alt;
 }
 if (viewer.showModal) {
-  for (const link of all('figure a')) {
-    link.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      views = all('figure a').filter(a => a.getClientRects().length);
+  for (const link of all('figure a, .face')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const group = link.closest('.gallery') || link.closest('.shots');
+      views = group && all('a', group).length > 1 ? all('a', group) : all('figure a, .face');
       show(views.indexOf(link));
       viewer.showModal();
     });
@@ -69,9 +77,9 @@ if (viewer.showModal) {
   one('#close').onclick = () => viewer.close();
   one('#prev').onclick = () => show(current - 1);
   one('#next').onclick = () => show(current + 1);
-  viewer.addEventListener('click',e => { if(e.target === viewer) viewer.close(); });
-  viewer.addEventListener('keydown',e => {
-    if (e.key === 'ArrowRight') show(current + 1);
-    if (e.key === 'ArrowLeft') show(current - 1);
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'ArrowLeft') show(current - 1);
   });
 }

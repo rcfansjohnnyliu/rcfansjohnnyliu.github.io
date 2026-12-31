@@ -15,6 +15,7 @@ for (const arrow of all('[data-direction]')) {
     const slide = figures[current];
     slide.hidden = false;
     one('.label').textContent = slide.dataset.title;
+    one('.label').href = one('.model', slide).getAttribute('href');
     one('.concept').textContent = slide.dataset.kind;
     one('.count').textContent = [current + 1, figures.length].map(n => String(n).padStart(2, '0')).join(' / ');
   });
@@ -86,9 +87,9 @@ if (dialog.showModal) {
       showProject(project, trigger);
     });
   }
-  for (const link of all('.model, .study')) {
+  for (const link of all('.model, .study, .caption .label')) {
     link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!link.getAttribute('href').startsWith('#') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       showProject(one(link.hash), link);
     });

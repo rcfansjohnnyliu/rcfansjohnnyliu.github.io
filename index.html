@@ -16,8 +16,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#projects">跳至项目</a>
@@ -44,15 +44,15 @@
           </div>
         </div>
         <div class="showcase" role="group" aria-label="项目展示图">
-          <div class="stage"><div class="figure" data-title="轮腿机器人 · R5" data-kind="装配渲染">
-              <a class="model" href="#wheel" aria-label="轮腿机器人 · R5 · 查看项目"><img src="images/wheel/s-face.webp" alt="轮腿机器人 · R5 · 装配渲染" fetchpriority="high"></a>
+          <div class="stage"><div class="figure" data-title="轮腿机器人 · 研发历程" data-kind="装配渲染">
+              <a class="model" href="wheel.html" aria-label="轮腿机器人 · 研发历程 · 查看项目"><img src="images/wheel/s-face.webp" alt="轮腿机器人 · 研发历程 · 装配渲染" fetchpriority="high"></a>
             </div><div class="figure" data-title="视觉跟随无人机" data-kind="概念图" hidden>
               <a class="model" href="#uav" aria-label="视觉跟随无人机 · 查看项目"><img src="images/vision.webp" alt="视觉跟随无人机 · 概念示意" loading="lazy"></a>
             </div><div class="figure" data-title="氮化硼晶格" data-kind="概念图" hidden>
               <a class="model" href="#epoxy" aria-label="氮化硼晶格 · 查看项目"><img src="images/bn.webp" alt="氮化硼晶格 · 概念示意" loading="lazy"></a>
             </div></div>
           <div class="controls">
-            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span class="label">轮腿机器人 · R5</span><span class="concept">装配渲染</span></div>
+            <div class="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><a class="label" href="wheel.html">轮腿机器人 · 研发历程</a><span class="concept">装配渲染</span></div>
             <div class="arrows" hidden>
               <button type="button" data-direction="-1" aria-label="上一张图"><svg class="icon icon-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
               <button type="button" data-direction="1" aria-label="下一张图"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -65,6 +65,32 @@
       <div class="section-head">
         <h2>项目经历</h2>
         <div class="filters" role="group" aria-label="筛选项目" hidden><button type="button" data-filter="all" aria-pressed="true" aria-label="全部"><span>全部</span><span>全部</span></button><button type="button" data-filter="robotics" aria-pressed="false" aria-label="机器人与控制"><span>机器人与控制</span><span>机器人</span></button><button type="button" data-filter="vision" aria-pressed="false" aria-label="视觉与无人机"><span>视觉与无人机</span><span>无人机</span></button><button type="button" data-filter="materials" aria-pressed="false" aria-label="材料研究"><span>材料研究</span><span>材料</span></button><button type="button" data-filter="design" aria-pressed="false" aria-label="工程设计"><span>工程设计</span><span>工程设计</span></button></div>
+      </div>
+
+      <div id="wheel-story" data-group="robotics">
+        <div class="journal-intro">
+          <p class="eyebrow">研发历程　/　2026.11 – 12</p>
+          <h3><a href="wheel.html">轮腿机器人</a></h3>
+          <p>我想让两个轮子能各自抬起来。腿一收，原本空着的地方就被小腿占了。驱动器该放在哪儿？我同时试了三种做法。</p>
+          <a class="journal-go" href="wheel.html">看完整迭代过程　→</a>
+        </div>
+        <div class="journal-paths">
+        <a class="path-parallel" href="wheel.html#parallel">
+          <img src="images/wheel/p-front.webp" alt="" width="110" height="104">
+          <span><strong>舵机并联</strong><em>V1.0 → V1.1C → P55</em><small>舵机挤占了换电空间。我重排电控，保留五杆，再转动设备仓让镜头朝前。</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="path-servo" href="wheel.html#servo">
+          <img src="images/wheel/s-face.webp" alt="" width="110" height="104">
+          <span><strong>舵机串联</strong><em>B-T1 → B-G1 → B-G2</em><small>加强梁挡住了小腿。我把梁改窄，逐度检查深蹲，再为双耳版留出换电空间。</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="path-motor" href="wheel.html#motor">
+          <img src="images/wheel/m-final.webp" alt="" width="110" height="104">
+          <span><strong>全电机串联</strong><em>R06B → R32 → R38</em><small>膝电机移到大腿根部后，我重新检查弹簧和走线。接下来准备单独试一只轮子。</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        </div>
       </div>
       <div class="grid">
     <details class="project" id="wave" data-group="robotics">
@@ -120,15 +146,15 @@
     </details>
     <details class="project" id="wheel" data-group="robotics">
       <summary aria-labelledby="wheel-name" aria-describedby="wheel-lead">
-        <span class="art wheel"><img loading="lazy" src="images/wheel/m-final.webp" alt=""><span class="field">机器人设计与控制</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-        <span class="title" id="wheel-name">轮腿机器人</span>
-        <span class="summary" id="wheel-lead">我给髋部加了一根梁，腿却蹲不下去了。从深蹲到换电，再到跨台阶，我把这些动作放进三套设计里逐一检查。</span>
+        <span class="art wheel"><img loading="lazy" src="images/wheel/p-low.webp" alt=""><span class="field">实机控制</span><span class="open-icon"><svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+        <span class="title" id="wheel-name">轮腿机器人 · 五杆样机控制</span>
+        <span class="summary" id="wheel-lead">我在五杆样机上调试变腿长平衡控制，把力矩饱和时间占比从 77.3% 降到 6.7%。</span>
       </summary>
       <article>
-        <p class="eyebrow">机器人设计与控制</p>
-        <h2 id="wheel-heading">轮腿机器人</h2>
-        <p class="meta">舵机并联 · 舵机串联 · 全电机串联</p>
-        <ul class="tags"><li>SOLIDWORKS</li><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul><div class="journal"><a href="wheel.html">阅读完整研发历程 →</a><div><a href="wheel.html#parallel">舵机并联 ↗</a><a href="wheel.html#servo">舵机串联 ↗</a><a href="wheel.html#motor">全电机串联 ↗</a></div></div>
+        <p class="eyebrow">实机控制</p>
+        <h2 id="wheel-heading">轮腿机器人 · 五杆样机控制</h2>
+        <p class="meta">运动仿真 · 平衡控制 · 实机部署</p>
+        <ul class="tags"><li>MuJoCo</li><li>LQR</li><li>ONNX Runtime</li></ul><div class="journal"><a href="wheel.html">阅读完整研发历程 →</a><div><a href="wheel.html#parallel">舵机并联 ↗</a><a href="wheel.html#servo">舵机串联 ↗</a><a href="wheel.html#motor">全电机串联 ↗</a></div></div>
         <h3>五杆样机是怎样站稳的？</h3>
         <p>下面的实机记录来自五杆样机。三条路线各有自己的装配和验证进度。</p><p>我在 MuJoCo 中闭合五杆机构，按 CAD 姿态校核轮心位置，通过逆运动学和 1 kHz 关节 PD 控制跟踪轮心目标，并在 Gymnasium 中用 PyTorch 试训 PPO 策略。</p><p>我在 KICKPI K7C（RK3576）上实现 Linux CAN 通信，接入电机、总线舵机、IMU 和 ELRS 遥控器。结合卡尔曼滤波与五杆逆运动学，我调试了五状态变腿长 LQR 控制器，实现自主起身、调节腿高、差速转向和跳跃。</p><p>完成 IMU 标定和执行器动态参数辨识后，我用 ONNX Runtime 在板端以 50 Hz 运行策略推理。重新调度传感器采集后，单次闭环耗时缩短至 10 ms。</p>
 <figure class="plot"><figcaption>实机 · 力矩饱和时间占比 <strong></strong></figcaption><div class="measure"><span>优化前</span><div aria-hidden="true"><i style="width:100.00%"></i></div><b>77.3%</b></div><div class="measure"><span>优化后</span><div aria-hidden="true"><i style="width:8.67%"></i></div><b>6.7%</b></div></figure>
